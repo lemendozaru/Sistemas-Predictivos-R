@@ -2,7 +2,7 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Sistemas Predictivos",
+    "title": "Sistemas Predictivos - Versión Estudiante",
     "section": "",
     "text": "Presentación del curso\nBienvenido a la asignatura de Sistemas Predictivos, correspondiente a la Ingeniería en Datos e Inteligencia Artificial.",
     "crumbs": [
@@ -12,7 +12,7 @@
   {
     "objectID": "index.html#propósito-de-aprendizaje",
     "href": "index.html#propósito-de-aprendizaje",
-    "title": "Sistemas Predictivos",
+    "title": "Sistemas Predictivos - Versión Estudiante",
     "section": "Propósito de aprendizaje",
     "text": "Propósito de aprendizaje\nEl estudiante implementará sistemas predictivos haciendo uso de diferentes técnicas probabilísticas, así como de herramientas de software para el análisis predictivo.",
     "crumbs": [
@@ -22,7 +22,7 @@
   {
     "objectID": "index.html#estructura-del-curso",
     "href": "index.html#estructura-del-curso",
-    "title": "Sistemas Predictivos",
+    "title": "Sistemas Predictivos - Versión Estudiante",
     "section": "Estructura del curso",
     "text": "Estructura del curso\nEl curso se organiza en tres unidades de aprendizaje:\n\n\n\n\n\n\n\n\nUnidad\nContenido\nHoras\n\n\n\n\nI. Conceptos básicos\nVariables aleatorias, distribuciones, proceso de análisis predictivo\n15\n\n\nII. Métodos probabilísticos\nFormulación probabilista, Teorema de Bayes, Redes Bayesianas, Cadenas de Markov, HMM\n30\n\n\nIII. Aplicación\nLDA, GMM, Author-Topic, herramientas de software\n30",
     "crumbs": [
@@ -32,7 +32,7 @@
   {
     "objectID": "index.html#cómo-usar-este-libro",
     "href": "index.html#cómo-usar-este-libro",
-    "title": "Sistemas Predictivos",
+    "title": "Sistemas Predictivos - Versión Estudiante",
     "section": "Cómo usar este libro",
     "text": "Cómo usar este libro\nEste libro está diseñado para ser ejecutable. Los bloques de código R y Python pueden ejecutarse directamente si tienes el entorno configurado. Consulta la sección de configuración del entorno para preparar tu equipo.",
     "crumbs": [
@@ -42,7 +42,7 @@
   {
     "objectID": "index.html#configuracion-entorno",
     "href": "index.html#configuracion-entorno",
-    "title": "Sistemas Predictivos",
+    "title": "Sistemas Predictivos - Versión Estudiante",
     "section": "Configuración del entorno",
     "text": "Configuración del entorno\nPara ejecutar los ejemplos de este libro necesitas:\n\nR (con los paquetes reticulate, knitr, rmarkdown)\nPython (gestionado por reticulate)\nQuarto CLI\nExtensión quarto_tikz\n\nConsulta la guía detallada en el capítulo de preliminares.",
     "crumbs": [
@@ -296,7 +296,7 @@
     "href": "01-unidad1/01-conceptos-basicos.html#ejercicios",
     "title": "1  Conceptos básicos del análisis predictivo",
     "section": "1.7 Ejercicios",
-    "text": "1.7 Ejercicios",
+    "text": "1.7 Ejercicios\n\nGenera 500 muestras de una distribución Binomial(20, 0.4) y calcula su media y varianza empíricas. Compáralas con los valores teóricos.\nSimula 1000 lanzamientos de un dado de 6 caras y estima la probabilidad de cada cara. ¿Qué ley garantiza que las estimaciones se acerquen a 1/6?\nExplica con tus palabras la diferencia entre correlación y causalidad, y da un ejemplo de cada una.",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Conceptos básicos del análisis predictivo</span>"
@@ -406,7 +406,7 @@
     "href": "01-unidad1/02-variables-aleatorias.html#ejercicios",
     "title": "2  Variables aleatorias y espacios muestrales",
     "section": "2.9 Ejercicios",
-    "text": "2.9 Ejercicios",
+    "text": "2.9 Ejercicios\n\nConsidera el lanzamiento de dos dados. Define el espacio muestral y calcula la probabilidad de que la suma sea 7.\nSimula 5000 lanzamientos de una moneda con probabilidad de cara \\(p = 0.3\\) y estima la probabilidad de obtener al menos 3 caras en 10 lanzamientos. Compara con el valor teórico.\nExplica con tus palabras la diferencia entre eventos mutuamente excluyentes y eventos independientes. Da un ejemplo de cada uno.\nGenera dos variables aleatorias con correlación positiva y calcula su coeficiente de correlación de Pearson. ¿Qué sucede con el coeficiente si aumentas el tamaño de muestra?",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
@@ -494,7 +494,7 @@
     "href": "01-unidad1/03-distribuciones-probabilisticas.html#ejercicios",
     "title": "3  Distribuciones probabilísticas",
     "section": "3.7 Ejercicios",
-    "text": "3.7 Ejercicios",
+    "text": "3.7 Ejercicios\n\nGenera 500 muestras de una distribución Binomial(20, 0.4) y calcula su media y varianza empíricas. Compáralas con los valores teóricos.\nSimula 1000 lanzamientos de un dado de 6 caras y estima la probabilidad de cada cara. ¿Qué ley garantiza que las estimaciones se acerquen a 1/6?\nGenera 1000 muestras de una distribución Normal(10, 2) y calcula la proporción de valores dentro de \\(\\mu \\pm \\sigma\\), \\(\\mu \\pm 2\\sigma\\) y \\(\\mu \\pm 3\\sigma\\). Compara con la regla empírica (68%, 95%, 99.7%).\nExplica con tus palabras la diferencia entre una distribución discreta y una continua, y da un ejemplo de cada una.",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Distribuciones probabilísticas</span>"
@@ -560,7 +560,7 @@
     "href": "01-unidad1/04-proceso-analisis-predictivo.html#ejercicios",
     "title": "4  Proceso de análisis predictivo",
     "section": "4.5 Ejercicios",
-    "text": "4.5 Ejercicios",
+    "text": "4.5 Ejercicios\n\nDescribe un problema de tu entorno (académico o laboral) que podría abordarse con análisis predictivo. Identifica la variable objetivo, las variables predictoras y la métrica de evaluación.\nSimula un conjunto de datos con valores faltantes y atípicos. Limpia los datos y documenta cada paso del proceso de limpieza.\nExplica por qué es importante dividir los datos en entrenamiento y prueba. ¿Qué sucede si entrenamos y evaluamos con los mismos datos?\nInvestiga un caso real de aplicación de análisis predictivo en una empresa o institución y describe las cinco fases del proceso en ese caso.",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Proceso de análisis predictivo</span>"
@@ -670,7 +670,7 @@
     "href": "01-unidad1/05-tipos-sistemas-prediccion.html#ejercicios",
     "title": "5  Tipos de sistemas de predicción",
     "section": "5.9 Ejercicios",
-    "text": "5.9 Ejercicios",
+    "text": "5.9 Ejercicios\n\nClasifica los siguientes sistemas como determinísticos o aleatorios: (a) el cálculo del pago mensual de un préstamo, (b) el número de clientes que visitan una tienda en un día, (c) la trayectoria de un satélite, (d) el tiempo de espera en una fila.\nClasifica los siguientes sistemas como continuos o discretos: (a) la temperatura ambiente, (b) el número de estudiantes en un aula, (c) el precio de una acción, (d) el número de fallas de un servidor en un mes.\nGenera 1000 muestras de un sistema aleatorio discreto (por ejemplo, lanzamiento de un dado) y describe su distribución. ¿Qué tipo de distribución sigue?\nExplica con tus palabras la diferencia entre un sistema determinístico y uno aleatorio. Da un ejemplo de cada uno en el contexto de tu formación profesional.",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tipos de sistemas de predicción</span>"
@@ -769,7 +769,7 @@
     "href": "02-unidad2/01-formulacion-probabilista.html#ejercicios",
     "title": "6  Formulación probabilista",
     "section": "6.8 Ejercicios",
-    "text": "6.8 Ejercicios",
+    "text": "6.8 Ejercicios\n\nSimula 10000 lanzamientos de dos dados y calcula \\(P(\\text{dado1} = 3 \\cap \\text{dado2} = 4)\\), \\(P(\\text{dado1} = 3)\\) y \\(P(\\text{dado1} = 3 | \\text{dado2} = 4)\\). Compara con los valores teóricos.\nDemuestra con código que \\(P(A \\cap B) = P(A | B) \\cdot P(B)\\) usando los datos del ejercicio anterior.\nSimula el lanzamiento de dos monedas y verifica si los eventos “cara en moneda 1” y “cara en moneda 2” son independientes.\nEn el ejemplo del diagnóstico médico, calcula \\(P(D | T)\\) manualmente usando el Teorema de Bayes y compara con el resultado del código.",
     "crumbs": [
       "Unidad II. Métodos Probabilísticos de Predicción",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Formulación probabilista</span>"
