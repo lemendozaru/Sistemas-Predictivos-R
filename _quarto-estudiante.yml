@@ -1,0 +1,7 @@
+book:
+  title: "Sistemas Predictivos - Versión Estudiante"
+
+format:
+  html:
+    theme: cosmo
+

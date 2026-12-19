@@ -1,0 +1,5 @@
+# 02-lda-gmm-author-topic
+
+::: {.callout-warning}
+Capítulo en construcción.
+:::

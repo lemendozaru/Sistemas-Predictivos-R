@@ -1,0 +1,53 @@
+# Presentación del curso {.unnumbered}
+
+## Datos de la asignatura
+
+| Campo | Valor |
+|---|---|
+| Programa educativo | Licenciatura en Ingeniería de Datos e Inteligencia Artificial |
+| Clave | E-SIP-3 |
+| Cuatrimestre | 8 |
+| Créditos | 4.69 |
+| Modalidad | Escolarizada |
+| Horas por semana | 5 |
+| Horas totales | 75 |
+
+## Competencia a la que contribuye
+
+Representar el comportamiento de los sistemas de información mediante las técnicas de manejo de datos, análisis y modelado, inteligencia de negocios, herramientas de inteligencia artificial, visualización e interpretación de resultados, herramientas de hardware y software, así como la normatividad de solución a problemas reales y contribuir a elevar la rentabilidad y el desarrollo de los sectores productivos de bienes y servicios.
+
+## Unidades de aprendizaje
+
+### Unidad I. Conceptos básicos de sistemas predictivos
+
+**Propósito esperado**: El estudiante comprenderá los conceptos básicos de probabilidad para poder llevar a cabo la generación de sistemas predictivos.
+
+**Temas**:
+- Conceptos básicos del análisis predictivo
+- Proceso de análisis predictivo
+- Tipos de sistemas de predicción
+
+### Unidad II. Métodos probabilísticos de predicción
+
+**Propósito esperado**: El estudiante vislumbrará los fundamentos para formular problemas de forma probabilística, haciendo uso de los principales métodos de predicción probabilísticos, para poder implementar estos métodos en sistemas predictivos.
+
+**Temas**:
+- Formulación probabilista
+- Redes Bayesianas
+- Cadenas de Markov
+
+### Unidad III. Aplicación de los sistemas predictivos
+
+**Propósito esperado**: El estudiante desarrollará una comprensión general de las aplicaciones que puede dársele a los sistemas predictivos para poder aplicar el conocimiento adquirido en el mundo real.
+
+**Temas**:
+- Aplicación de sistemas predictivos
+- Herramientas de sistemas predictivos
+
+## Proceso de evaluación
+
+| Resultado de aprendizaje | Evidencia | Instrumento |
+|---|---|---|
+| Exterioriza conceptos básicos de probabilidad | Ensayo con explicaciones de conceptos, medida de probabilidad y distribuciones | Caso práctico / Rúbrica |
+| Comprende fundamentos de formulación probabilística | Reporte con análisis, representación gráfica y justificación del método | Caso práctico / Rúbrica |
+| Comprende aplicaciones potenciales de sistemas predictivos | Reporte con análisis, representación gráfica, justificación y código fuente | Caso práctico / Rúbrica |

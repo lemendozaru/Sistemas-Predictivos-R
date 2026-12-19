@@ -1,0 +1,1810 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  spanish,
+  letterpaper,
+]{book}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Tabla de contenidos}
+\else
+  \newcommand\contentsname{Tabla de contenidos}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Listado de Figuras}
+\else
+  \newcommand\listfigurename{Listado de Figuras}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Listado de Tablas}
+\else
+  \newcommand\listtablename{Listado de Tablas}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figura}
+\else
+  \newcommand\figurename{Figura}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Tabla}
+\else
+  \newcommand\tablename{Tabla}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listado}
+\newcommand*\listoflistings{\listof{codelisting}{Listado de Listados}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Sistemas Predictivos - Versión Estudiante},
+  pdfauthor={Luis Enrique Mendoza},
+  pdflang={es},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Sistemas Predictivos - Versión Estudiante}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Ingeniería en Datos e Inteligencia Artificial}
+\author{Luis Enrique Mendoza}
+\date{}
+\begin{document}
+\frontmatter
+\maketitle
+
+\renewcommand*\contentsname{Tabla de contenidos}
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+
+\mainmatter
+\bookmarksetup{startatroot}
+
+\chapter*{Presentación del curso}\label{presentaciuxf3n-del-curso}
+\addcontentsline{toc}{chapter}{Presentación del curso}
+
+\markboth{Presentación del curso}{Presentación del curso}
+
+Bienvenido a la asignatura de \textbf{Sistemas Predictivos},
+correspondiente a la Ingeniería en Datos e Inteligencia Artificial.
+
+\section*{Propósito de aprendizaje}\label{propuxf3sito-de-aprendizaje}
+\addcontentsline{toc}{section}{Propósito de aprendizaje}
+
+\markright{Propósito de aprendizaje}
+
+El estudiante implementará sistemas predictivos haciendo uso de
+diferentes técnicas probabilísticas, así como de herramientas de
+software para el análisis predictivo.
+
+\section*{Estructura del curso}\label{estructura-del-curso}
+\addcontentsline{toc}{section}{Estructura del curso}
+
+\markright{Estructura del curso}
+
+El curso se organiza en tres unidades de aprendizaje:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Unidad
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contenido
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Horas
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{I. Conceptos básicos} & Variables aleatorias, distribuciones,
+proceso de análisis predictivo & 15 \\
+\textbf{II. Métodos probabilísticos} & Formulación probabilista, Teorema
+de Bayes, Redes Bayesianas, Cadenas de Markov, HMM & 30 \\
+\textbf{III. Aplicación} & LDA, GMM, Author-Topic, herramientas de
+software & 30 \\
+\end{longtable}
+}
+
+\section*{Cómo usar este libro}\label{cuxf3mo-usar-este-libro}
+\addcontentsline{toc}{section}{Cómo usar este libro}
+
+\markright{Cómo usar este libro}
+
+Este libro está diseñado para ser \textbf{ejecutable}. Los bloques de
+código R y Python pueden ejecutarse directamente si tienes el entorno
+configurado. Consulta la sección de
+\hyperref[configuracion-entorno]{configuración del entorno} para
+preparar tu equipo.
+
+\section*{Configuración del entorno}\label{configuracion-entorno}
+\addcontentsline{toc}{section}{Configuración del entorno}
+
+\markright{Configuración del entorno}
+
+Para ejecutar los ejemplos de este libro necesitas:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{R} (con los paquetes \texttt{reticulate}, \texttt{knitr},
+  \texttt{rmarkdown})
+\item
+  \textbf{Python} (gestionado por reticulate)
+\item
+  \textbf{Quarto CLI}
+\item
+  \textbf{Extensión quarto\_tikz}
+\end{enumerate}
+
+Consulta la guía detallada en el capítulo de
+\href{00-preliminares/configuracion-entorno.qmd}{preliminares}.
+
+\part{Preliminares}
+
+\chapter*{Presentación del curso}\label{presentaciuxf3n-del-curso-1}
+\addcontentsline{toc}{chapter}{Presentación del curso}
+
+\markboth{Presentación del curso}{Presentación del curso}
+
+\section*{Datos de la asignatura}\label{datos-de-la-asignatura}
+\addcontentsline{toc}{section}{Datos de la asignatura}
+
+\markright{Datos de la asignatura}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Campo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valor
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Programa educativo & Licenciatura en Ingeniería de Datos e Inteligencia
+Artificial \\
+Clave & E-SIP-3 \\
+Cuatrimestre & 8 \\
+Créditos & 4.69 \\
+Modalidad & Escolarizada \\
+Horas por semana & 5 \\
+Horas totales & 75 \\
+\end{longtable}
+}
+
+\section*{Competencia a la que
+contribuye}\label{competencia-a-la-que-contribuye}
+\addcontentsline{toc}{section}{Competencia a la que contribuye}
+
+\markright{Competencia a la que contribuye}
+
+Representar el comportamiento de los sistemas de información mediante
+las técnicas de manejo de datos, análisis y modelado, inteligencia de
+negocios, herramientas de inteligencia artificial, visualización e
+interpretación de resultados, herramientas de hardware y software, así
+como la normatividad de solución a problemas reales y contribuir a
+elevar la rentabilidad y el desarrollo de los sectores productivos de
+bienes y servicios.
+
+\section*{Unidades de aprendizaje}\label{unidades-de-aprendizaje}
+\addcontentsline{toc}{section}{Unidades de aprendizaje}
+
+\markright{Unidades de aprendizaje}
+
+\subsection*{Unidad I. Conceptos básicos de sistemas
+predictivos}\label{unidad-i.-conceptos-buxe1sicos-de-sistemas-predictivos}
+\addcontentsline{toc}{subsection}{Unidad I. Conceptos básicos de
+sistemas predictivos}
+
+\textbf{Propósito esperado}: El estudiante comprenderá los conceptos
+básicos de probabilidad para poder llevar a cabo la generación de
+sistemas predictivos.
+
+\textbf{Temas}: - Conceptos básicos del análisis predictivo - Proceso de
+análisis predictivo - Tipos de sistemas de predicción
+
+\subsection*{Unidad II. Métodos probabilísticos de
+predicción}\label{unidad-ii.-muxe9todos-probabiluxedsticos-de-predicciuxf3n}
+\addcontentsline{toc}{subsection}{Unidad II. Métodos probabilísticos de
+predicción}
+
+\textbf{Propósito esperado}: El estudiante vislumbrará los fundamentos
+para formular problemas de forma probabilística, haciendo uso de los
+principales métodos de predicción probabilísticos, para poder
+implementar estos métodos en sistemas predictivos.
+
+\textbf{Temas}: - Formulación probabilista - Redes Bayesianas - Cadenas
+de Markov
+
+\subsection*{Unidad III. Aplicación de los sistemas
+predictivos}\label{unidad-iii.-aplicaciuxf3n-de-los-sistemas-predictivos}
+\addcontentsline{toc}{subsection}{Unidad III. Aplicación de los sistemas
+predictivos}
+
+\textbf{Propósito esperado}: El estudiante desarrollará una comprensión
+general de las aplicaciones que puede dársele a los sistemas predictivos
+para poder aplicar el conocimiento adquirido en el mundo real.
+
+\textbf{Temas}: - Aplicación de sistemas predictivos - Herramientas de
+sistemas predictivos
+
+\section*{Proceso de evaluación}\label{proceso-de-evaluaciuxf3n}
+\addcontentsline{toc}{section}{Proceso de evaluación}
+
+\markright{Proceso de evaluación}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Resultado de aprendizaje
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidencia
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Instrumento
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Exterioriza conceptos básicos de probabilidad & Ensayo con explicaciones
+de conceptos, medida de probabilidad y distribuciones & Caso práctico /
+Rúbrica \\
+Comprende fundamentos de formulación probabilística & Reporte con
+análisis, representación gráfica y justificación del método & Caso
+práctico / Rúbrica \\
+Comprende aplicaciones potenciales de sistemas predictivos & Reporte con
+análisis, representación gráfica, justificación y código fuente & Caso
+práctico / Rúbrica \\
+\end{longtable}
+}
+
+\chapter*{Configuración del entorno}\label{configuracion-entorno}
+\addcontentsline{toc}{chapter}{Configuración del entorno}
+
+\markboth{Configuración del entorno}{Configuración del entorno}
+
+Este capítulo describe cómo preparar tu equipo para ejecutar los
+ejemplos de código R y Python del libro.
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Requisitos previos}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Esta guía asume que usas \textbf{ArchLinux} (o una distribución
+derivada). Si usas otro sistema operativo, los comandos de instalación
+cambian, pero la lógica es la misma: instalar R, Python, Quarto y la
+extensión TikZ.
+
+\end{tcolorbox}
+
+\section*{1. Instalar R}\label{instalar-r}
+\addcontentsline{toc}{section}{1. Instalar R}
+
+\markright{1. Instalar R}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sudo}\NormalTok{ pacman }\AttributeTok{{-}S}\NormalTok{ r}
+\end{Highlighting}
+\end{Shaded}
+
+Verifica la instalación:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{R} \AttributeTok{{-}{-}version}
+\end{Highlighting}
+\end{Shaded}
+
+\section*{2. Instalar los paquetes de R
+necesarios}\label{instalar-los-paquetes-de-r-necesarios}
+\addcontentsline{toc}{section}{2. Instalar los paquetes de R necesarios}
+
+\markright{2. Instalar los paquetes de R necesarios}
+
+Abre una consola de R y ejecuta:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{install.packages}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"reticulate"}\NormalTok{, }\StringTok{"knitr"}\NormalTok{, }\StringTok{"rmarkdown"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{reticulate}}: puente entre R y Python; Quarto lo usa
+  para ejecutar bloques de código Python.
+\item
+  \textbf{\texttt{knitr}} y \textbf{\texttt{rmarkdown}}: motores de
+  renderizado de Quarto.
+\end{itemize}
+
+Verifica que \texttt{reticulate} puede invocar Python:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(reticulate)}
+\FunctionTok{py\_config}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+Si \texttt{py\_config()} muestra la versión de Python, la configuración
+es correcta.
+
+\section*{3. Configurar Python para
+reticulate}\label{configurar-python-para-reticulate}
+\addcontentsline{toc}{section}{3. Configurar Python para reticulate}
+
+\markright{3. Configurar Python para reticulate}
+
+\texttt{reticulate} crea por defecto un entorno virtual aislado llamado
+\texttt{r-reticulate}. Si prefieres usar el Python del sistema:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{use\_python}\NormalTok{(}\StringTok{"/usr/bin/python3"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+O crear un entorno virtual dedicado:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{virtualenv\_create}\NormalTok{(}\StringTok{"r{-}reticulate"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\section*{4. Instalar los paquetes de Python
+necesarios}\label{instalar-los-paquetes-de-python-necesarios}
+\addcontentsline{toc}{section}{4. Instalar los paquetes de Python
+necesarios}
+
+\markright{4. Instalar los paquetes de Python necesarios}
+
+Desde R, instala los paquetes de Python que usan los ejemplos del libro:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{py\_install}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"numpy"}\NormalTok{, }\StringTok{"matplotlib"}\NormalTok{, }\StringTok{"scipy"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+Si más adelante necesitas más paquetes (por ejemplo
+\texttt{scikit-learn} para la Unidad III), instálalos con
+\texttt{py\_install("scikit-learn")}.
+
+El propio R sugerirá utilizar
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{py\_require}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"numpy"}\NormalTok{, }\StringTok{"matplotlib"}\NormalTok{, }\StringTok{"scipy"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+en lugar de \texttt{py\_install}, esto para mantener los paquetes.
+
+\section*{5. Instalar Quarto CLI}\label{instalar-quarto-cli}
+\addcontentsline{toc}{section}{5. Instalar Quarto CLI}
+
+\markright{5. Instalar Quarto CLI}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sudo}\NormalTok{ pacman }\AttributeTok{{-}S}\NormalTok{ quarto{-}cli}
+\end{Highlighting}
+\end{Shaded}
+
+Verifica la instalación:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{quarto}\NormalTok{ check}
+\end{Highlighting}
+\end{Shaded}
+
+\section*{6. Instalar la extensión
+TikZ}\label{instalar-la-extensiuxf3n-tikz}
+\addcontentsline{toc}{section}{6. Instalar la extensión TikZ}
+
+\markright{6. Instalar la extensión TikZ}
+
+En la raíz del proyecto del libro:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{quarto}\NormalTok{ add danmackinlay/quarto\_tikz}
+\end{Highlighting}
+\end{Shaded}
+
+Esto crea el directorio \texttt{\_extensions/}. Asegúrate de incluirlo
+en el control de versiones.
+
+\section*{7. Renderizar el libro}\label{renderizar-el-libro}
+\addcontentsline{toc}{section}{7. Renderizar el libro}
+
+\markright{7. Renderizar el libro}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Versión estudiante}
+\ExtensionTok{quarto}\NormalTok{ render }\AttributeTok{{-}{-}profile}\NormalTok{ estudiante}
+\end{Highlighting}
+\end{Shaded}
+
+Para vista previa en vivo (se recarga al guardar):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{quarto}\NormalTok{ preview }\AttributeTok{{-}{-}profile}\NormalTok{ estudiante}
+\end{Highlighting}
+\end{Shaded}
+
+\section*{8. Verificación final}\label{verificaciuxf3n-final}
+\addcontentsline{toc}{section}{8. Verificación final}
+
+\markright{8. Verificación final}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Comando & Resultado esperado \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{R\ -\/-version} & Muestra la versión de R \\
+\texttt{quarto\ check} & Todas las verificaciones en verde \\
+\texttt{library(reticulate);\ py\_config()} & Muestra la versión de
+Python \\
+\texttt{quarto\ render\ -\/-profile\ estudiante} & Genera
+\texttt{\_book/} sin errores \\
+\end{longtable}
+}
+
+\section*{Problemas comunes}\label{problemas-comunes}
+\addcontentsline{toc}{section}{Problemas comunes}
+
+\markright{Problemas comunes}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Síntoma
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Causa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Solución
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{reticulate} no encontrado & No se instaló el paquete de R &
+\texttt{install.packages("reticulate")} \\
+Error al ejecutar chunks de Python & Python no configurado en reticulate
+& \texttt{use\_python("/usr/bin/python3")} o
+\texttt{virtualenv\_create("r-reticulate")} \\
+Falta \texttt{numpy} o \texttt{matplotlib} & Paquetes de Python no
+instalados & \texttt{py\_install(c("numpy",\ "matplotlib"))} \\
+Error de extensión TikZ & \texttt{quarto\_tikz} no instalado &
+\texttt{quarto\ add\ danmackinlay/quarto\_tikz} \\
+Capítulo no encontrado al renderizar & Falta un archivo listado en
+\texttt{\_quarto.yml} & Crear el archivo placeholder correspondiente \\
+\end{longtable}
+}
+
+\part{Unidad I. Conceptos Básicos de Sistemas Predictivos}
+
+\chapter{Conceptos básicos del análisis
+predictivo}\label{conceptos-buxe1sicos-del-anuxe1lisis-predictivo}
+
+\section{¿Qué es un sistema
+predictivo?}\label{quuxe9-es-un-sistema-predictivo}
+
+Un \textbf{sistema predictivo} es un conjunto de técnicas estadísticas y
+de aprendizaje automático que permiten estimar el valor de una variable
+desconocida a partir de datos históricos y variables observables.
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Intuición}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Piensa en un sistema predictivo como un ``modelo mental'' que aprendemos
+de los datos. Si observamos suficiente historial de comportamiento de un
+cliente, podemos estimar la probabilidad de que compre un producto. Si
+observamos suficiente historial de fallas de una máquina, podemos
+estimar cuándo fallará la próxima vez.
+
+\end{tcolorbox}
+
+\section{Variables aleatorias}\label{variables-aleatorias}
+
+Una \textbf{variable aleatoria} es una función que asigna un valor
+numérico a cada resultado posible de un experimento aleatorio.
+
+\subsection{Variables aleatorias
+discretas}\label{variables-aleatorias-discretas}
+
+Una variable aleatoria es \textbf{discreta} si toma un número finito o
+contable de valores. Ejemplos: número de clientes que visitan una tienda
+en un día, número de fallas de un servidor en un mes.
+
+\subsection{Variables aleatorias
+continuas}\label{variables-aleatorias-continuas}
+
+Una variable aleatoria es \textbf{continua} si puede tomar cualquier
+valor dentro de un intervalo. Ejemplos: temperatura de un motor, tiempo
+de espera en una fila.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{42}\NormalTok{)}
+
+\CommentTok{\# Variable discreta: número de clientes por día (Poisson)}
+\NormalTok{discreta }\OtherTok{\textless{}{-}} \FunctionTok{rpois}\NormalTok{(}\DecValTok{1000}\NormalTok{, }\AttributeTok{lambda =} \DecValTok{10}\NormalTok{)}
+
+\CommentTok{\# Variable continua: temperatura de un motor (Normal)}
+\NormalTok{continua }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{1000}\NormalTok{, }\AttributeTok{mean =} \DecValTok{80}\NormalTok{, }\AttributeTok{sd =} \DecValTok{5}\NormalTok{)}
+
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+
+\CommentTok{\# Histograma de variable discreta}
+\FunctionTok{barplot}\NormalTok{(}\FunctionTok{table}\NormalTok{(discreta), }\AttributeTok{main =} \StringTok{"Variable discreta}\SpecialCharTok{\textbackslash{}n}\StringTok{(número de clientes)"}\NormalTok{,}
+        \AttributeTok{xlab =} \StringTok{"Clientes por día"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Frecuencia"}\NormalTok{, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{)}
+
+\CommentTok{\# Histograma de variable continua}
+\FunctionTok{hist}\NormalTok{(continua, }\AttributeTok{main =} \StringTok{"Variable continua}\SpecialCharTok{\textbackslash{}n}\StringTok{(temperatura del motor)"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Temperatura (°C)"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Frecuencia"}\NormalTok{, }\AttributeTok{col =} \StringTok{"coral"}\NormalTok{, }\AttributeTok{breaks =} \DecValTok{20}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/01-conceptos-basicos_files/figure-pdf/fig-variables-1.pdf}}
+
+}
+
+\caption{\label{fig-variables}Ejemplo de variable discreta (izquierda) y
+continua (derecha)}
+
+\end{figure}%
+
+\section{Variables independientes y
+correlacionadas}\label{variables-independientes-y-correlacionadas}
+
+\subsection{Variables independientes}\label{variables-independientes}
+
+Dos variables \(X\) y \(Y\) son \textbf{independientes} si el
+conocimiento de una no aporta información sobre la otra:
+
+\[P(X = x, Y = y) = P(X = x) \cdot P(Y = y)\]
+
+\subsection{Variables correlacionadas}\label{variables-correlacionadas}
+
+Dos variables están \textbf{correlacionadas} si existe una asociación
+estadística entre ellas. La correlación no implica causalidad.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{42}\NormalTok{)}
+
+\CommentTok{\# Correlación positiva}
+\NormalTok{x1 }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{200}\NormalTok{, }\AttributeTok{mean =} \DecValTok{50}\NormalTok{, }\AttributeTok{sd =} \DecValTok{10}\NormalTok{)}
+\NormalTok{y1 }\OtherTok{\textless{}{-}} \FloatTok{0.8} \SpecialCharTok{*}\NormalTok{ x1 }\SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{200}\NormalTok{, }\AttributeTok{mean =} \DecValTok{0}\NormalTok{, }\AttributeTok{sd =} \DecValTok{5}\NormalTok{)}
+
+\CommentTok{\# Correlación negativa}
+\NormalTok{x2 }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{200}\NormalTok{, }\AttributeTok{mean =} \DecValTok{50}\NormalTok{, }\AttributeTok{sd =} \DecValTok{10}\NormalTok{)}
+\NormalTok{y2 }\OtherTok{\textless{}{-}} \SpecialCharTok{{-}}\FloatTok{0.6} \SpecialCharTok{*}\NormalTok{ x2 }\SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{200}\NormalTok{, }\AttributeTok{mean =} \DecValTok{0}\NormalTok{, }\AttributeTok{sd =} \DecValTok{8}\NormalTok{)}
+
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\FunctionTok{plot}\NormalTok{(x1, y1, }\AttributeTok{main =} \FunctionTok{paste}\NormalTok{(}\StringTok{"Correlación positiva (r ="}\NormalTok{, }\FunctionTok{round}\NormalTok{(}\FunctionTok{cor}\NormalTok{(x1, y1), }\DecValTok{2}\NormalTok{), }\StringTok{")"}\NormalTok{),}
+     \AttributeTok{xlab =} \StringTok{"X"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Y"}\NormalTok{, }\AttributeTok{pch =} \DecValTok{19}\NormalTok{, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\FunctionTok{lm}\NormalTok{(y1 }\SpecialCharTok{\textasciitilde{}}\NormalTok{ x1), }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+
+\FunctionTok{plot}\NormalTok{(x2, y2, }\AttributeTok{main =} \FunctionTok{paste}\NormalTok{(}\StringTok{"Correlación negativa (r ="}\NormalTok{, }\FunctionTok{round}\NormalTok{(}\FunctionTok{cor}\NormalTok{(x2, y2), }\DecValTok{2}\NormalTok{), }\StringTok{")"}\NormalTok{),}
+     \AttributeTok{xlab =} \StringTok{"X"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Y"}\NormalTok{, }\AttributeTok{pch =} \DecValTok{19}\NormalTok{, }\AttributeTok{col =} \StringTok{"coral"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\FunctionTok{lm}\NormalTok{(y2 }\SpecialCharTok{\textasciitilde{}}\NormalTok{ x2), }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/01-conceptos-basicos_files/figure-pdf/fig-correlacion-1.pdf}}
+
+}
+
+\caption{\label{fig-correlacion}Correlación positiva (izquierda) y
+correlación negativa (derecha)}
+
+\end{figure}%
+
+\subsection{Influencia causal y
+correlación}\label{influencia-causal-y-correlaciuxf3n}
+
+La \textbf{correlación} indica que dos variables varían juntas. La
+\textbf{causalidad} indica que una variable produce un cambio en la
+otra. Un sistema predictivo puede explotar la correlación para predecir,
+pero no necesariamente implica que exista una relación causal.
+
+\section{Espacios muestrales y
+eventos}\label{espacios-muestrales-y-eventos}
+
+El \textbf{espacio muestral} \(\Omega\) es el conjunto de todos los
+resultados posibles de un experimento aleatorio. Un \textbf{evento}
+\(A\) es un subconjunto del espacio muestral.
+
+\subsection{Relaciones entre eventos}\label{relaciones-entre-eventos}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Unión} \(A \cup B\): ocurre \(A\) o \(B\) (o ambos)
+\item
+  \textbf{Intersección} \(A \cap B\): ocurren \(A\) y \(B\)
+  simultáneamente
+\item
+  \textbf{Complemento} \(A^c\): no ocurre \(A\)
+\item
+  \textbf{Eventos mutuamente excluyentes}: \(A \cap B = \emptyset\)
+\end{itemize}
+
+\section{Medida de probabilidad}\label{medida-de-probabilidad}
+
+Una \textbf{medida de probabilidad} \(P\) asigna a cada evento \(A\) un
+número entre 0 y 1, cumpliendo:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(P(\Omega) = 1\)
+\item
+  \(P(A) \geq 0\) para todo evento \(A\)
+\item
+  Si \(A\) y \(B\) son mutuamente excluyentes,
+  \(P(A \cup B) = P(A) + P(B)\)
+\end{enumerate}
+
+\subsection{Ejemplo con código}\label{ejemplo-con-cuxf3digo}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{import}\NormalTok{ numpy }\ImportTok{as}\NormalTok{ np}
+\ImportTok{import}\NormalTok{ matplotlib.pyplot }\ImportTok{as}\NormalTok{ plt}
+
+\NormalTok{np.random.seed(}\DecValTok{42}\NormalTok{)}
+\NormalTok{lanzamientos }\OperatorTok{=}\NormalTok{ np.random.choice([}\StringTok{\textquotesingle{}cara\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}cruz\textquotesingle{}}\NormalTok{], size}\OperatorTok{=}\DecValTok{1000}\NormalTok{)}
+
+\CommentTok{\# Frecuencia relativa acumulada de \textquotesingle{}cara\textquotesingle{}}
+\NormalTok{es\_cara }\OperatorTok{=}\NormalTok{ (lanzamientos }\OperatorTok{==} \StringTok{\textquotesingle{}cara\textquotesingle{}}\NormalTok{).astype(}\BuiltInTok{int}\NormalTok{)}
+\NormalTok{frecuencia\_acumulada }\OperatorTok{=}\NormalTok{ np.cumsum(es\_cara) }\OperatorTok{/}\NormalTok{ np.arange(}\DecValTok{1}\NormalTok{, }\BuiltInTok{len}\NormalTok{(es\_cara) }\OperatorTok{+} \DecValTok{1}\NormalTok{)}
+
+\NormalTok{plt.plot(frecuencia\_acumulada)}
+\NormalTok{plt.axhline(y}\OperatorTok{=}\FloatTok{0.5}\NormalTok{, color}\OperatorTok{=}\StringTok{\textquotesingle{}red\textquotesingle{}}\NormalTok{, linestyle}\OperatorTok{=}\StringTok{\textquotesingle{}{-}{-}\textquotesingle{}}\NormalTok{, label}\OperatorTok{=}\StringTok{\textquotesingle{}Probabilidad teórica (0.5)\textquotesingle{}}\NormalTok{)}
+\NormalTok{plt.xlabel(}\StringTok{\textquotesingle{}Número de lanzamientos\textquotesingle{}}\NormalTok{)}
+\NormalTok{plt.ylabel(}\StringTok{\textquotesingle{}Frecuencia relativa de cara\textquotesingle{}}\NormalTok{)}
+\NormalTok{plt.title(}\StringTok{\textquotesingle{}Ley de los grandes números\textquotesingle{}}\NormalTok{)}
+\NormalTok{plt.legend()}
+\NormalTok{plt.show()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/01-conceptos-basicos_files/figure-pdf/probabilidad-python-1.pdf}}
+
+}
+
+\caption{Estimación empírica de probabilidad con 1000 lanzamientos}
+
+\end{figure}%
+
+\section{Distribuciones
+probabilísticas}\label{distribuciones-probabiluxedsticas}
+
+Las distribuciones probabilísticas describen cómo se distribuyen los
+valores de una variable aleatoria. A continuación se presentan las más
+utilizadas en sistemas predictivos.
+
+\subsection{Bernoulli}\label{bernoulli}
+
+Modela un experimento con dos resultados posibles (éxito/fracaso) con
+probabilidad \(p\) de éxito.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{barplot}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FloatTok{0.7}\NormalTok{, }\FloatTok{0.3}\NormalTok{), }\AttributeTok{names.arg =} \FunctionTok{c}\NormalTok{(}\StringTok{"0 (fracaso)"}\NormalTok{, }\StringTok{"1 (éxito)"}\NormalTok{),}
+        \AttributeTok{main =} \StringTok{"Distribución Bernoulli (p = 0.3)"}\NormalTok{,}
+        \AttributeTok{ylab =} \StringTok{"Probabilidad"}\NormalTok{, }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"gray"}\NormalTok{, }\StringTok{"steelblue"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/01-conceptos-basicos_files/figure-pdf/bernoulli-3.pdf}}
+
+}
+
+\caption{Distribución Bernoulli con p = 0.3}
+
+\end{figure}%
+
+\subsection{Binomial}\label{binomial}
+
+Modela el número de éxitos en \(n\) ensayos independientes con
+probabilidad \(p\) de éxito.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \DecValTok{0}\SpecialCharTok{:}\DecValTok{10}
+\FunctionTok{barplot}\NormalTok{(}\FunctionTok{dbinom}\NormalTok{(x, }\AttributeTok{size =} \DecValTok{10}\NormalTok{, }\AttributeTok{prob =} \FloatTok{0.3}\NormalTok{), }\AttributeTok{names.arg =}\NormalTok{ x,}
+        \AttributeTok{main =} \StringTok{"Distribución Binomial (n = 10, p = 0.3)"}\NormalTok{,}
+        \AttributeTok{xlab =} \StringTok{"Número de éxitos"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Probabilidad"}\NormalTok{, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/01-conceptos-basicos_files/figure-pdf/binomial-1.pdf}}
+
+}
+
+\caption{Distribución Binomial con n = 10, p = 0.3}
+
+\end{figure}%
+
+\subsection{Poisson}\label{poisson}
+
+Modela el número de eventos que ocurren en un intervalo de tiempo o
+espacio, con tasa \(\lambda\).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \DecValTok{0}\SpecialCharTok{:}\DecValTok{15}
+\FunctionTok{barplot}\NormalTok{(}\FunctionTok{dpois}\NormalTok{(x, }\AttributeTok{lambda =} \DecValTok{3}\NormalTok{), }\AttributeTok{names.arg =}\NormalTok{ x,}
+        \AttributeTok{main =} \StringTok{"Distribución Poisson (λ = 3)"}\NormalTok{,}
+        \AttributeTok{xlab =} \StringTok{"Número de eventos"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Probabilidad"}\NormalTok{, }\AttributeTok{col =} \StringTok{"coral"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/01-conceptos-basicos_files/figure-pdf/poisson-1.pdf}}
+
+}
+
+\caption{Distribución Poisson con λ = 3}
+
+\end{figure}%
+
+\subsection{Normal}\label{normal}
+
+La distribución normal es la base de gran parte de la inferencia
+estadística.
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{index_files/mediabag/normal-curve.d13a4405.pdf}}
+
+}
+
+\caption{Curva de densidad normal estándar}
+
+\end{figure}%
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{4}\NormalTok{, }\DecValTok{4}\NormalTok{, }\AttributeTok{length.out =} \DecValTok{200}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(x, }\FunctionTok{dnorm}\NormalTok{(x, }\AttributeTok{mean =} \DecValTok{0}\NormalTok{, }\AttributeTok{sd =} \DecValTok{1}\NormalTok{), }\AttributeTok{type =} \StringTok{"l"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Distribución Normal (μ = 0, σ = 1)"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"x"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Densidad"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/01-conceptos-basicos_files/figure-pdf/normal-1.pdf}}
+
+}
+
+\caption{Distribución Normal con μ = 0, σ = 1}
+
+\end{figure}%
+
+\subsection{Exponencial}\label{exponencial}
+
+Modela el tiempo entre eventos en un proceso de Poisson, con tasa
+\(\lambda\).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{5}\NormalTok{, }\AttributeTok{length.out =} \DecValTok{200}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(x, }\FunctionTok{dexp}\NormalTok{(x, }\AttributeTok{rate =} \DecValTok{1}\NormalTok{), }\AttributeTok{type =} \StringTok{"l"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"coral"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Distribución Exponencial (λ = 1)"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"x"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Densidad"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/01-conceptos-basicos_files/figure-pdf/exponencial-1.pdf}}
+
+}
+
+\caption{Distribución Exponencial con λ = 1}
+
+\end{figure}%
+
+\subsection{Gamma}\label{gamma}
+
+Generaliza la distribución exponencial; modela tiempos de espera hasta
+el \(k\)-ésimo evento.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{10}\NormalTok{, }\AttributeTok{length.out =} \DecValTok{200}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(x, }\FunctionTok{dgamma}\NormalTok{(x, }\AttributeTok{shape =} \DecValTok{2}\NormalTok{, }\AttributeTok{rate =} \DecValTok{1}\NormalTok{), }\AttributeTok{type =} \StringTok{"l"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Distribución Gamma (forma = 2, tasa = 1)"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"x"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Densidad"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/01-conceptos-basicos_files/figure-pdf/gamma-1.pdf}}
+
+}
+
+\caption{Distribución Gamma con forma = 2, tasa = 1}
+
+\end{figure}%
+
+\subsection{Beta}\label{beta}
+
+Modela variables continuas en el intervalo \([0, 1]\), útil para modelar
+probabilidades.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\AttributeTok{length.out =} \DecValTok{200}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(x, }\FunctionTok{dbeta}\NormalTok{(x, }\AttributeTok{shape1 =} \DecValTok{2}\NormalTok{, }\AttributeTok{shape2 =} \DecValTok{5}\NormalTok{), }\AttributeTok{type =} \StringTok{"l"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"coral"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Distribución Beta (α = 2, β = 5)"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"x"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Densidad"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/01-conceptos-basicos_files/figure-pdf/beta-1.pdf}}
+
+}
+
+\caption{Distribución Beta con α = 2, β = 5}
+
+\end{figure}%
+
+\subsection{Categórica y Multinomial}\label{categuxf3rica-y-multinomial}
+
+La \textbf{categórica} modela una variable con \(k\) categorías
+mutuamente excluyentes. La \textbf{multinomial} generaliza la binomial a
+\(k\) categorías.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{barplot}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FloatTok{0.2}\NormalTok{, }\FloatTok{0.5}\NormalTok{, }\FloatTok{0.3}\NormalTok{), }\AttributeTok{names.arg =} \FunctionTok{c}\NormalTok{(}\StringTok{"A"}\NormalTok{, }\StringTok{"B"}\NormalTok{, }\StringTok{"C"}\NormalTok{),}
+        \AttributeTok{main =} \StringTok{"Distribución Categórica"}\NormalTok{,}
+        \AttributeTok{ylab =} \StringTok{"Probabilidad"}\NormalTok{, }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"steelblue"}\NormalTok{, }\StringTok{"coral"}\NormalTok{, }\StringTok{"gray"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/01-conceptos-basicos_files/figure-pdf/categorica-1.pdf}}
+
+}
+
+\caption{Distribución Categórica con probabilidades (0.2, 0.5, 0.3)}
+
+\end{figure}%
+
+\subsection{Dirichlet}\label{dirichlet}
+
+Generaliza la distribución Beta a múltiples categorías; útil como
+distribución previa en modelos de temas.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(MCMCpack)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Cargando paquete requerido: coda
+\end{verbatim}
+
+\begin{verbatim}
+Cargando paquete requerido: MASS
+\end{verbatim}
+
+\begin{verbatim}
+##
+## Markov Chain Monte Carlo Package (MCMCpack)
+\end{verbatim}
+
+\begin{verbatim}
+## Copyright (C) 2003-2026 Andrew D. Martin, Kevin M. Quinn, and Jong Hee Park
+\end{verbatim}
+
+\begin{verbatim}
+##
+## Support provided by the U.S. National Science Foundation
+\end{verbatim}
+
+\begin{verbatim}
+## (Grants SES-0350646 and SES-0350613)
+##
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{42}\NormalTok{)}
+\NormalTok{muestras }\OtherTok{\textless{}{-}} \FunctionTok{rdirichlet}\NormalTok{(}\DecValTok{1000}\NormalTok{, }\AttributeTok{alpha =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{))}
+\FunctionTok{barplot}\NormalTok{(}\FunctionTok{colMeans}\NormalTok{(muestras), }\AttributeTok{names.arg =} \FunctionTok{c}\NormalTok{(}\StringTok{"A"}\NormalTok{, }\StringTok{"B"}\NormalTok{, }\StringTok{"C"}\NormalTok{),}
+        \AttributeTok{main =} \StringTok{"Media de muestras Dirichlet(1, 1, 1)"}\NormalTok{,}
+        \AttributeTok{ylab =} \StringTok{"Proporción media"}\NormalTok{, }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"steelblue"}\NormalTok{, }\StringTok{"coral"}\NormalTok{, }\StringTok{"gray"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/01-conceptos-basicos_files/figure-pdf/dirichlet-1.pdf}}
+
+}
+
+\caption{Muestras de una distribución Dirichlet(1, 1, 1)}
+
+\end{figure}%
+
+\section{Ejercicios}\label{ejercicios}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Genera 500 muestras de una distribución Binomial(20, 0.4) y calcula su
+  media y varianza empíricas. Compáralas con los valores teóricos.
+\item
+  Simula 1000 lanzamientos de un dado de 6 caras y estima la
+  probabilidad de cada cara. ¿Qué ley garantiza que las estimaciones se
+  acerquen a 1/6?
+\item
+  Explica con tus palabras la diferencia entre correlación y causalidad,
+  y da un ejemplo de cada una.
+\end{enumerate}
+
+\chapter{Variables aleatorias y espacios
+muestrales}\label{variables-aleatorias-y-espacios-muestrales}
+
+\section{¿Qué es una variable
+aleatoria?}\label{quuxe9-es-una-variable-aleatoria}
+
+Una \textbf{variable aleatoria} es una función que asigna un valor
+numérico a cada resultado posible de un experimento aleatorio.
+Formalmente, si \(\Omega\) es el espacio muestral, una variable
+aleatoria \(X\) es una función \(X: \Omega \to \mathbb{R}\).
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Intuición}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Piensa en lanzar un dado. El espacio muestral es
+\(\Omega = \{1, 2, 3, 4, 5, 6\}\). Una variable aleatoria podría ser
+\(X =\) ``número que sale''. Otra podría ser \(Y =\) ``1 si sale par, 0
+si sale impar''. Ambas asignan un número a cada resultado posible.
+
+\end{tcolorbox}
+
+\section{Espacios muestrales}\label{espacios-muestrales}
+
+El \textbf{espacio muestral} \(\Omega\) es el conjunto de todos los
+resultados posibles de un experimento aleatorio.
+
+\subsection{Tipos de espacios
+muestrales}\label{tipos-de-espacios-muestrales}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Discreto}: el conjunto de resultados es finito o contable.
+  Ejemplo: lanzar un dado, \(\Omega = \{1, 2, 3, 4, 5, 6\}\).
+\item
+  \textbf{Continuo}: el conjunto de resultados es un intervalo de
+  números reales. Ejemplo: tiempo de espera en una fila,
+  \(\Omega = [0, \infty)\).
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+
+\CommentTok{\# Espacio discreto: lanzamiento de un dado}
+\FunctionTok{plot}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\DecValTok{6}\NormalTok{, }\FunctionTok{rep}\NormalTok{(}\FloatTok{0.5}\NormalTok{, }\DecValTok{6}\NormalTok{), }\AttributeTok{pch =} \DecValTok{19}\NormalTok{, }\AttributeTok{cex =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{,}
+     \AttributeTok{xlim =} \FunctionTok{c}\NormalTok{(}\FloatTok{0.5}\NormalTok{, }\FloatTok{6.5}\NormalTok{), }\AttributeTok{ylim =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{),}
+     \AttributeTok{main =} \StringTok{"Espacio muestral discreto}\SpecialCharTok{\textbackslash{}n}\StringTok{(lanzamiento de un dado)"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Resultado"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{""}\NormalTok{)}
+\FunctionTok{text}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\DecValTok{6}\NormalTok{, }\FunctionTok{rep}\NormalTok{(}\FloatTok{0.7}\NormalTok{, }\DecValTok{6}\NormalTok{), }\AttributeTok{labels =} \DecValTok{1}\SpecialCharTok{:}\DecValTok{6}\NormalTok{, }\AttributeTok{cex =} \FloatTok{1.2}\NormalTok{)}
+
+\CommentTok{\# Espacio continuo: tiempo de espera}
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{5}\NormalTok{, }\AttributeTok{length.out =} \DecValTok{200}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(x, }\FunctionTok{dexp}\NormalTok{(x, }\AttributeTok{rate =} \DecValTok{1}\NormalTok{), }\AttributeTok{type =} \StringTok{"l"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"coral"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Espacio muestral continuo}\SpecialCharTok{\textbackslash{}n}\StringTok{(tiempo de espera)"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Tiempo (min)"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Densidad"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/02-variables-aleatorias_files/figure-pdf/fig-espacios-1.pdf}}
+
+}
+
+\caption{\label{fig-espacios}Espacio muestral discreto (izquierda) y
+continuo (derecha)}
+
+\end{figure}%
+
+\section{Eventos}\label{eventos}
+
+Un \textbf{evento} \(A\) es un subconjunto del espacio muestral:
+\(A \subseteq \Omega\).
+
+\subsection{Operaciones entre eventos}\label{operaciones-entre-eventos}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Operación & Notación & Significado \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Unión & \(A \cup B\) & Ocurre \(A\) o \(B\) (o ambos) \\
+Intersección & \(A \cap B\) & Ocurren \(A\) y \(B\) simultáneamente \\
+Complemento & \(A^c\) & No ocurre \(A\) \\
+Diferencia & \(A \setminus B\) & Ocurre \(A\) pero no \(B\) \\
+\end{longtable}
+}
+
+\subsection{Eventos mutuamente
+excluyentes}\label{eventos-mutuamente-excluyentes}
+
+Dos eventos \(A\) y \(B\) son \textbf{mutuamente excluyentes} si no
+pueden ocurrir simultáneamente: \(A \cap B = \emptyset\).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Diagrama de Venn simple con R base}
+\FunctionTok{plot}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\AttributeTok{type =} \StringTok{"n"}\NormalTok{, }\AttributeTok{xlim =} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{2}\NormalTok{, }\DecValTok{2}\NormalTok{), }\AttributeTok{ylim =} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{1.5}\NormalTok{, }\FloatTok{1.5}\NormalTok{),}
+     \AttributeTok{asp =} \DecValTok{1}\NormalTok{, }\AttributeTok{axes =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{xlab =} \StringTok{""}\NormalTok{, }\AttributeTok{ylab =} \StringTok{""}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Unión e intersección de eventos"}\NormalTok{)}
+
+\CommentTok{\# Círculo A}
+\NormalTok{theta }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{2}\SpecialCharTok{*}\NormalTok{pi, }\AttributeTok{length.out =} \DecValTok{100}\NormalTok{)}
+\FunctionTok{polygon}\NormalTok{(}\FunctionTok{cos}\NormalTok{(theta) }\SpecialCharTok{{-}} \FloatTok{0.5}\NormalTok{, }\FunctionTok{sin}\NormalTok{(theta), }\AttributeTok{col =} \FunctionTok{rgb}\NormalTok{(}\FloatTok{0.2}\NormalTok{, }\FloatTok{0.4}\NormalTok{, }\FloatTok{0.8}\NormalTok{, }\FloatTok{0.4}\NormalTok{), }\AttributeTok{border =} \StringTok{"steelblue"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+
+\CommentTok{\# Círculo B}
+\FunctionTok{polygon}\NormalTok{(}\FunctionTok{cos}\NormalTok{(theta) }\SpecialCharTok{+} \FloatTok{0.5}\NormalTok{, }\FunctionTok{sin}\NormalTok{(theta), }\AttributeTok{col =} \FunctionTok{rgb}\NormalTok{(}\FloatTok{0.8}\NormalTok{, }\FloatTok{0.3}\NormalTok{, }\FloatTok{0.3}\NormalTok{, }\FloatTok{0.4}\NormalTok{), }\AttributeTok{border =} \StringTok{"coral"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+
+\CommentTok{\# Etiquetas}
+\FunctionTok{text}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{1.2}\NormalTok{, }\FloatTok{0.8}\NormalTok{, }\StringTok{"A"}\NormalTok{, }\AttributeTok{cex =} \FloatTok{1.5}\NormalTok{, }\AttributeTok{font =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{text}\NormalTok{(}\FloatTok{1.2}\NormalTok{, }\FloatTok{0.8}\NormalTok{, }\StringTok{"B"}\NormalTok{, }\AttributeTok{cex =} \FloatTok{1.5}\NormalTok{, }\AttributeTok{font =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{text}\NormalTok{(}\DecValTok{0}\NormalTok{, }\SpecialCharTok{{-}}\FloatTok{1.2}\NormalTok{, }\StringTok{"A ∪ B (unión)"}\NormalTok{, }\AttributeTok{cex =} \FloatTok{1.1}\NormalTok{)}
+\FunctionTok{text}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FloatTok{1.2}\NormalTok{, }\StringTok{"A ∩ B (intersección)"}\NormalTok{, }\AttributeTok{cex =} \FloatTok{1.1}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/02-variables-aleatorias_files/figure-pdf/fig-eventos-1.pdf}}
+
+}
+
+\caption{\label{fig-eventos}Diagrama de Venn: unión e intersección de
+eventos}
+
+\end{figure}%
+
+\section{Variables aleatorias discretas y
+continuas}\label{variables-aleatorias-discretas-y-continuas}
+
+\subsection{Variables aleatorias
+discretas}\label{variables-aleatorias-discretas-1}
+
+Una variable aleatoria es \textbf{discreta} si toma un número finito o
+contable de valores. Se describe mediante una \textbf{función de
+probabilidad} \(P(X = x)\).
+
+Ejemplo: lanzar una moneda 3 veces. \(X =\) número de caras.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \DecValTok{0}\SpecialCharTok{:}\DecValTok{3}
+\NormalTok{prob }\OtherTok{\textless{}{-}} \FunctionTok{dbinom}\NormalTok{(x, }\AttributeTok{size =} \DecValTok{3}\NormalTok{, }\AttributeTok{prob =} \FloatTok{0.5}\NormalTok{)}
+\FunctionTok{barplot}\NormalTok{(prob, }\AttributeTok{names.arg =}\NormalTok{ x, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{,}
+        \AttributeTok{main =} \StringTok{"Distribución Binomial (n = 3, p = 0.5)"}\NormalTok{,}
+        \AttributeTok{xlab =} \StringTok{"Número de caras"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Probabilidad"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/02-variables-aleatorias_files/figure-pdf/fig-discreta-1.pdf}}
+
+}
+
+\caption{\label{fig-discreta}Función de probabilidad de X = número de
+caras en 3 lanzamientos}
+
+\end{figure}%
+
+\subsection{Variables aleatorias
+continuas}\label{variables-aleatorias-continuas-1}
+
+Una variable aleatoria es \textbf{continua} si puede tomar cualquier
+valor dentro de un intervalo. Se describe mediante una \textbf{función
+de densidad} \(f(x)\), y la probabilidad se calcula como el área bajo la
+curva:
+
+\[P(a \leq X \leq b) = \int_a^b f(x) \, dx\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{4}\NormalTok{, }\DecValTok{4}\NormalTok{, }\AttributeTok{length.out =} \DecValTok{200}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(x, }\FunctionTok{dnorm}\NormalTok{(x), }\AttributeTok{type =} \StringTok{"l"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Densidad Normal Estándar"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"x"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"f(x)"}\NormalTok{)}
+\FunctionTok{polygon}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, x[x }\SpecialCharTok{\textgreater{}=} \SpecialCharTok{{-}}\DecValTok{1} \SpecialCharTok{\&}\NormalTok{ x }\SpecialCharTok{\textless{}=} \DecValTok{1}\NormalTok{], }\DecValTok{1}\NormalTok{), }\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FunctionTok{dnorm}\NormalTok{(x[x }\SpecialCharTok{\textgreater{}=} \SpecialCharTok{{-}}\DecValTok{1} \SpecialCharTok{\&}\NormalTok{ x }\SpecialCharTok{\textless{}=} \DecValTok{1}\NormalTok{]), }\DecValTok{0}\NormalTok{),}
+        \AttributeTok{col =} \FunctionTok{rgb}\NormalTok{(}\FloatTok{0.2}\NormalTok{, }\FloatTok{0.4}\NormalTok{, }\FloatTok{0.8}\NormalTok{, }\FloatTok{0.3}\NormalTok{), }\AttributeTok{border =} \ConstantTok{NA}\NormalTok{)}
+\FunctionTok{text}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FloatTok{0.2}\NormalTok{, }\StringTok{"P({-}1 ≤ X ≤ 1) ≈ 0.68"}\NormalTok{, }\AttributeTok{cex =} \FloatTok{1.1}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/02-variables-aleatorias_files/figure-pdf/fig-continua-1.pdf}}
+
+}
+
+\caption{\label{fig-continua}Función de densidad de una variable normal
+estándar}
+
+\end{figure}%
+
+\subsection{Variables aleatorias
+mixtas}\label{variables-aleatorias-mixtas}
+
+Una variable aleatoria puede ser \textbf{mixta}: tiene una parte
+discreta y una parte continua. Ejemplo: el tiempo de espera en una fila
+donde hay una probabilidad \(p\) de que el servicio sea inmediato
+(tiempo 0) y una probabilidad \(1-p\) de esperar un tiempo continuo.
+
+\section{Medida de probabilidad}\label{medida-de-probabilidad-1}
+
+Una \textbf{medida de probabilidad} \(P\) asigna a cada evento \(A\) un
+número entre 0 y 1, cumpliendo los axiomas de Kolmogorov:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{No negatividad}: \(P(A) \geq 0\) para todo evento \(A\)
+\item
+  \textbf{Normalización}: \(P(\Omega) = 1\)
+\item
+  \textbf{Aditividad}: si \(A\) y \(B\) son mutuamente excluyentes,
+  \(P(A \cup B) = P(A) + P(B)\)
+\end{enumerate}
+
+\subsection{Propiedades derivadas}\label{propiedades-derivadas}
+
+\begin{itemize}
+\tightlist
+\item
+  \(P(\emptyset) = 0\)
+\item
+  \(P(A^c) = 1 - P(A)\)
+\item
+  \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\)
+\item
+  Si \(A \subseteq B\), entonces \(P(A) \leq P(B)\)
+\end{itemize}
+
+\subsection{Ejemplo con código}\label{ejemplo-con-cuxf3digo-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{import}\NormalTok{ numpy }\ImportTok{as}\NormalTok{ np}
+\ImportTok{import}\NormalTok{ matplotlib.pyplot }\ImportTok{as}\NormalTok{ plt}
+
+\NormalTok{np.random.seed(}\DecValTok{42}\NormalTok{)}
+\NormalTok{lanzamientos }\OperatorTok{=}\NormalTok{ np.random.choice([}\StringTok{\textquotesingle{}cara\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}cruz\textquotesingle{}}\NormalTok{], size}\OperatorTok{=}\DecValTok{1000}\NormalTok{)}
+
+\NormalTok{es\_cara }\OperatorTok{=}\NormalTok{ (lanzamientos }\OperatorTok{==} \StringTok{\textquotesingle{}cara\textquotesingle{}}\NormalTok{).astype(}\BuiltInTok{int}\NormalTok{)}
+\NormalTok{frecuencia\_acumulada }\OperatorTok{=}\NormalTok{ np.cumsum(es\_cara) }\OperatorTok{/}\NormalTok{ np.arange(}\DecValTok{1}\NormalTok{, }\BuiltInTok{len}\NormalTok{(es\_cara) }\OperatorTok{+} \DecValTok{1}\NormalTok{)}
+
+\NormalTok{plt.plot(frecuencia\_acumulada)}
+\NormalTok{plt.axhline(y}\OperatorTok{=}\FloatTok{0.5}\NormalTok{, color}\OperatorTok{=}\StringTok{\textquotesingle{}red\textquotesingle{}}\NormalTok{, linestyle}\OperatorTok{=}\StringTok{\textquotesingle{}{-}{-}\textquotesingle{}}\NormalTok{, label}\OperatorTok{=}\StringTok{\textquotesingle{}Probabilidad teórica (0.5)\textquotesingle{}}\NormalTok{)}
+\NormalTok{plt.xlabel(}\StringTok{\textquotesingle{}Número de lanzamientos\textquotesingle{}}\NormalTok{)}
+\NormalTok{plt.ylabel(}\StringTok{\textquotesingle{}Frecuencia relativa de cara\textquotesingle{}}\NormalTok{)}
+\NormalTok{plt.title(}\StringTok{\textquotesingle{}Ley de los grandes números\textquotesingle{}}\NormalTok{)}
+\NormalTok{plt.legend()}
+\NormalTok{plt.show()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/02-variables-aleatorias_files/figure-pdf/probabilidad-python-1.pdf}}
+
+}
+
+\caption{Estimación empírica de probabilidad con 1000 lanzamientos}
+
+\end{figure}%
+
+\section{Relaciones entre eventos}\label{relaciones-entre-eventos-1}
+
+\subsection{Probabilidad condicional}\label{probabilidad-condicional}
+
+La \textbf{probabilidad condicional} de \(A\) dado \(B\) es:
+
+\[P(A | B) = \frac{P(A \cap B)}{P(B)}, \quad P(B) > 0\]
+
+\subsection{Independencia}\label{independencia}
+
+Dos eventos \(A\) y \(B\) son \textbf{independientes} si:
+
+\[P(A \cap B) = P(A) \cdot P(B)\]
+
+Equivalentemente, \(P(A | B) = P(A)\).
+
+\subsection{Ejemplo con código}\label{ejemplo-con-cuxf3digo-2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{42}\NormalTok{)}
+
+\CommentTok{\# Simular 10000 lanzamientos de dos monedas}
+\NormalTok{n }\OtherTok{\textless{}{-}} \DecValTok{10000}
+\NormalTok{moneda1 }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"cara"}\NormalTok{, }\StringTok{"cruz"}\NormalTok{), n, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{moneda2 }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"cara"}\NormalTok{, }\StringTok{"cruz"}\NormalTok{), n, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{)}
+
+\CommentTok{\# Frecuencias}
+\NormalTok{p\_cara1 }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(moneda1 }\SpecialCharTok{==} \StringTok{"cara"}\NormalTok{)}
+\NormalTok{p\_cara2 }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(moneda2 }\SpecialCharTok{==} \StringTok{"cara"}\NormalTok{)}
+\NormalTok{p\_ambas }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(moneda1 }\SpecialCharTok{==} \StringTok{"cara"} \SpecialCharTok{\&}\NormalTok{ moneda2 }\SpecialCharTok{==} \StringTok{"cara"}\NormalTok{)}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"P(cara en moneda 1) ="}\NormalTok{, p\_cara1, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+P(cara en moneda 1) = 0.5016 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"P(cara en moneda 2) ="}\NormalTok{, p\_cara2, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+P(cara en moneda 2) = 0.5035 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"P(cara en ambas)   ="}\NormalTok{, p\_ambas, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+P(cara en ambas)   = 0.2578 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"P(cara1) * P(cara2) ="}\NormalTok{, p\_cara1 }\SpecialCharTok{*}\NormalTok{ p\_cara2, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+P(cara1) * P(cara2) = 0.2525556 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"¿Independientes?    ="}\NormalTok{, }\FunctionTok{abs}\NormalTok{(p\_ambas }\SpecialCharTok{{-}}\NormalTok{ p\_cara1 }\SpecialCharTok{*}\NormalTok{ p\_cara2) }\SpecialCharTok{\textless{}} \FloatTok{0.02}\NormalTok{, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+¿Independientes?    = TRUE 
+\end{verbatim}
+
+\section{Variables independientes y
+correlacionadas}\label{variables-independientes-y-correlacionadas-1}
+
+\subsection{Variables independientes}\label{variables-independientes-1}
+
+Dos variables \(X\) y \(Y\) son \textbf{independientes} si el
+conocimiento de una no aporta información sobre la otra:
+
+\[P(X = x, Y = y) = P(X = x) \cdot P(Y = y)\]
+
+\subsection{Variables
+correlacionadas}\label{variables-correlacionadas-1}
+
+Dos variables están \textbf{correlacionadas} si existe una asociación
+estadística entre ellas. La correlación no implica causalidad.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{42}\NormalTok{)}
+
+\NormalTok{x1 }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{200}\NormalTok{, }\AttributeTok{mean =} \DecValTok{50}\NormalTok{, }\AttributeTok{sd =} \DecValTok{10}\NormalTok{)}
+\NormalTok{y1 }\OtherTok{\textless{}{-}} \FloatTok{0.8} \SpecialCharTok{*}\NormalTok{ x1 }\SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{200}\NormalTok{, }\AttributeTok{mean =} \DecValTok{0}\NormalTok{, }\AttributeTok{sd =} \DecValTok{5}\NormalTok{)}
+
+\NormalTok{x2 }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{200}\NormalTok{, }\AttributeTok{mean =} \DecValTok{50}\NormalTok{, }\AttributeTok{sd =} \DecValTok{10}\NormalTok{)}
+\NormalTok{y2 }\OtherTok{\textless{}{-}} \SpecialCharTok{{-}}\FloatTok{0.6} \SpecialCharTok{*}\NormalTok{ x2 }\SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{200}\NormalTok{, }\AttributeTok{mean =} \DecValTok{0}\NormalTok{, }\AttributeTok{sd =} \DecValTok{8}\NormalTok{)}
+
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\FunctionTok{plot}\NormalTok{(x1, y1, }\AttributeTok{main =} \FunctionTok{paste}\NormalTok{(}\StringTok{"Correlación positiva (r ="}\NormalTok{, }\FunctionTok{round}\NormalTok{(}\FunctionTok{cor}\NormalTok{(x1, y1), }\DecValTok{2}\NormalTok{), }\StringTok{")"}\NormalTok{),}
+     \AttributeTok{xlab =} \StringTok{"X"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Y"}\NormalTok{, }\AttributeTok{pch =} \DecValTok{19}\NormalTok{, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\FunctionTok{lm}\NormalTok{(y1 }\SpecialCharTok{\textasciitilde{}}\NormalTok{ x1), }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+
+\FunctionTok{plot}\NormalTok{(x2, y2, }\AttributeTok{main =} \FunctionTok{paste}\NormalTok{(}\StringTok{"Correlación negativa (r ="}\NormalTok{, }\FunctionTok{round}\NormalTok{(}\FunctionTok{cor}\NormalTok{(x2, y2), }\DecValTok{2}\NormalTok{), }\StringTok{")"}\NormalTok{),}
+     \AttributeTok{xlab =} \StringTok{"X"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Y"}\NormalTok{, }\AttributeTok{pch =} \DecValTok{19}\NormalTok{, }\AttributeTok{col =} \StringTok{"coral"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\FunctionTok{lm}\NormalTok{(y2 }\SpecialCharTok{\textasciitilde{}}\NormalTok{ x2), }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/02-variables-aleatorias_files/figure-pdf/fig-correlacion-1.pdf}}
+
+}
+
+\caption{\label{fig-correlacion}Correlación positiva (izquierda) y
+correlación negativa (derecha)}
+
+\end{figure}%
+
+\subsection{Influencia causal y
+correlación}\label{influencia-causal-y-correlaciuxf3n-1}
+
+La \textbf{correlación} indica que dos variables varían juntas. La
+\textbf{causalidad} indica que una variable produce un cambio en la
+otra. Un sistema predictivo puede explotar la correlación para predecir,
+pero no necesariamente implica que exista una relación causal.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{42}\NormalTok{)}
+\NormalTok{temperatura }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(}\DecValTok{15}\NormalTok{, }\DecValTok{35}\NormalTok{, }\AttributeTok{length.out =} \DecValTok{100}\NormalTok{)}
+\NormalTok{helado }\OtherTok{\textless{}{-}} \DecValTok{50} \SpecialCharTok{+} \DecValTok{3} \SpecialCharTok{*}\NormalTok{ temperatura }\SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{100}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{5}\NormalTok{)}
+\NormalTok{ahogamientos }\OtherTok{\textless{}{-}} \DecValTok{10} \SpecialCharTok{+} \DecValTok{2} \SpecialCharTok{*}\NormalTok{ temperatura }\SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{100}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{3}\NormalTok{)}
+
+\FunctionTok{plot}\NormalTok{(helado, ahogamientos, }\AttributeTok{pch =} \DecValTok{19}\NormalTok{, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Correlación sin causalidad"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Consumo de helado"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Ahogamientos"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\FunctionTok{lm}\NormalTok{(ahogamientos }\SpecialCharTok{\textasciitilde{}}\NormalTok{ helado), }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{text}\NormalTok{(}\FunctionTok{mean}\NormalTok{(helado), }\FunctionTok{max}\NormalTok{(ahogamientos), }\StringTok{"Ambos aumentan con la temperatura"}\NormalTok{, }\AttributeTok{cex =} \FloatTok{0.9}\NormalTok{, }\AttributeTok{col =} \StringTok{"darkred"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{01-unidad1/02-variables-aleatorias_files/figure-pdf/fig-causalidad-1.pdf}}
+
+}
+
+\caption{\label{fig-causalidad}Correlación sin causalidad: consumo de
+helado y ahogamientos}
+
+\end{figure}%
+
+\section{Resumen}\label{resumen}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Concepto
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Definición
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Variable aleatoria & Función que asigna un valor numérico a cada
+resultado posible \\
+Espacio muestral & Conjunto de todos los resultados posibles \\
+Evento & Subconjunto del espacio muestral \\
+Medida de probabilidad & Función que asigna probabilidades a eventos,
+cumpliendo los axiomas de Kolmogorov \\
+Probabilidad condicional & \(P(A|B) = P(A \cap B) / P(B)\) \\
+Independencia & \(P(A \cap B) = P(A) \cdot P(B)\) \\
+Correlación & Asociación estadística entre dos variables (no implica
+causalidad) \\
+\end{longtable}
+}
+
+\section{Ejercicios}\label{ejercicios-1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Considera el lanzamiento de dos dados. Define el espacio muestral y
+  calcula la probabilidad de que la suma sea 7.
+\item
+  Simula 5000 lanzamientos de una moneda con probabilidad de cara
+  \(p = 0.3\) y estima la probabilidad de obtener al menos 3 caras en 10
+  lanzamientos. Compara con el valor teórico.
+\item
+  Explica con tus palabras la diferencia entre eventos mutuamente
+  excluyentes y eventos independientes. Da un ejemplo de cada uno.
+\item
+  Genera dos variables aleatorias con correlación positiva y calcula su
+  coeficiente de correlación de Pearson. ¿Qué sucede con el coeficiente
+  si aumentas el tamaño de muestra?
+\end{enumerate}
+
+\chapter{03-distribuciones-probabilisticas}\label{distribuciones-probabilisticas}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Advertencia}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Capítulo en construcción.
+
+\end{tcolorbox}
+
+\chapter{04-proceso-analisis-predictivo}\label{proceso-analisis-predictivo}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Advertencia}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Capítulo en construcción.
+
+\end{tcolorbox}
+
+\chapter{05-tipos-sistemas-prediccion}\label{tipos-sistemas-prediccion}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Advertencia}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Capítulo en construcción.
+
+\end{tcolorbox}
+
+\part{Unidad II. Métodos Probabilísticos de Predicción}
+
+\chapter{01-formulacion-probabilista}\label{formulacion-probabilista}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Advertencia}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Capítulo en construcción.
+
+\end{tcolorbox}
+
+\chapter{02-teorema-bayes}\label{teorema-bayes}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Advertencia}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Capítulo en construcción.
+
+\end{tcolorbox}
+
+\chapter{03-redes-bayesianas}\label{redes-bayesianas}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Advertencia}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Capítulo en construcción.
+
+\end{tcolorbox}
+
+\chapter{04-inferencia-redes-bayesianas}\label{inferencia-redes-bayesianas}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Advertencia}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Capítulo en construcción.
+
+\end{tcolorbox}
+
+\chapter{05-cadenas-markov}\label{cadenas-markov}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Advertencia}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Capítulo en construcción.
+
+\end{tcolorbox}
+
+\chapter{06-modelos-ocultos-markov}\label{modelos-ocultos-markov}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Advertencia}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Capítulo en construcción.
+
+\end{tcolorbox}
+
+\part{Unidad III. Aplicación de los Sistemas Predictivos}
+
+\chapter{01-modelos-aplicacion}\label{modelos-aplicacion}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Advertencia}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Capítulo en construcción.
+
+\end{tcolorbox}
+
+\chapter{02-lda-gmm-author-topic}\label{lda-gmm-author-topic}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Advertencia}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Capítulo en construcción.
+
+\end{tcolorbox}
+
+\chapter{03-herramientas-sistemas-predictivos}\label{herramientas-sistemas-predictivos}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Advertencia}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Capítulo en construcción.
+
+\end{tcolorbox}
+
+\chapter{04-caso-practico-integral}\label{caso-practico-integral}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Advertencia}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Capítulo en construcción.
+
+\end{tcolorbox}
+
+\bookmarksetup{startatroot}
+
+\chapter{referencias}\label{referencias}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Advertencia}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Capítulo en construcción.
+
+\end{tcolorbox}
+
+
+\backmatter
+
+
+\end{document}

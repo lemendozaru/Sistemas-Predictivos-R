@@ -1,0 +1,263 @@
+# Formulación probabilista
+
+## ¿Qué es la formulación probabilista?
+
+La **formulación probabilista** es el proceso de expresar un problema en términos de probabilidades, identificando los eventos relevantes y sus relaciones. Es el punto de partida para construir sistemas predictivos basados en probabilidad.
+
+::: {.callout-note}
+## Intuición
+
+Piensa en la formulación probabilista como "traducir" un problema del mundo real a un lenguaje que las máquinas pueden procesar: ¿cuáles son las variables? ¿qué eventos pueden ocurrir? ¿cómo se relacionan? Una vez que tienes esta formulación, puedes aplicar métodos como el Teorema de Bayes o las Redes Bayesianas.
+:::
+
+## Probabilidad conjunta
+
+La **probabilidad conjunta** $P(A \cap B)$ es la probabilidad de que dos eventos $A$ y $B$ ocurran simultáneamente.
+
+$$P(A \cap B) = P(A \text{ y } B)$$
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-conjunta
+#| fig-cap: "Probabilidad conjunta: lanzamiento de dos dados"
+#| fig-width: 8
+#| fig-height: 4
+
+set.seed(42)
+n <- 10000
+dado1 <- sample(1:6, n, replace = TRUE)
+dado2 <- sample(1:6, n, replace = TRUE)
+
+# P(dado1 = 3 y dado2 = 4)
+p_conjunta <- mean(dado1 == 3 & dado2 == 4)
+cat("P(dado1 = 3 y dado2 = 4) =", p_conjunta, "\n")
+cat("Valor teórico = 1/36 =", 1/36, "\n")
+
+# Tabla de contingencia
+tabla <- table(dado1, dado2)
+barplot(tabla, main = "Frecuencia conjunta de dos dados",
+        xlab = "Dado 1", ylab = "Dado 2", col = "steelblue")
+```
+
+## Probabilidad marginal
+
+La **probabilidad marginal** $P(A)$ es la probabilidad de que un evento $A$ ocurra, sin considerar otros eventos. Se obtiene sumando (o integrando) sobre las variables no relevantes.
+
+$$P(A) = \sum_{b} P(A \cap B = b)$$
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-marginal
+#| fig-cap: "Probabilidad marginal: suma sobre una variable"
+#| fig-width: 8
+#| fig-height: 4
+
+set.seed(42)
+n <- 10000
+dado1 <- sample(1:6, n, replace = TRUE)
+dado2 <- sample(1:6, n, replace = TRUE)
+
+# P(dado1 = 3) marginal
+p_marginal <- mean(dado1 == 3)
+cat("P(dado1 = 3) =", p_marginal, "\n")
+cat("Valor teórico = 1/6 =", 1/6, "\n")
+
+# Distribución marginal de dado1
+barplot(table(dado1) / n, names.arg = 1:6,
+        main = "Distribución marginal de dado1",
+        xlab = "Cara", ylab = "Probabilidad", col = "coral")
+```
+
+## Probabilidad condicional
+
+La **probabilidad condicional** $P(A | B)$ es la probabilidad de que ocurra $A$ dado que $B$ ya ocurrió.
+
+$$P(A | B) = \frac{P(A \cap B)}{P(B)}, \quad P(B) > 0$$
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-condicional
+#| fig-cap: "Probabilidad condicional: P(dado1 = 3 | dado2 = 4)"
+#| fig-width: 8
+#| fig-height: 4
+
+set.seed(42)
+n <- 10000
+dado1 <- sample(1:6, n, replace = TRUE)
+dado2 <- sample(1:6, n, replace = TRUE)
+
+# P(dado1 = 3 | dado2 = 4)
+p_condicional <- mean(dado1[dado2 == 4] == 3)
+cat("P(dado1 = 3 | dado2 = 4) =", p_condicional, "\n")
+cat("Valor teórico = 1/6 =", 1/6, "\n")
+
+# Comparación: P(dado1 = 3) vs P(dado1 = 3 | dado2 = 4)
+p_marginal <- mean(dado1 == 3)
+cat("\nP(dado1 = 3) =", p_marginal, "\n")
+cat("P(dado1 = 3 | dado2 = 4) =", p_condicional, "\n")
+cat("¿Son iguales? =", abs(p_condicional - p_marginal) < 0.02, "\n")
+```
+
+### Relación entre probabilidades
+
+$$P(A \cap B) = P(A | B) \cdot P(B) = P(B | A) \cdot P(A)$$
+
+Esta relación es la base del Teorema de Bayes, que se estudia en el siguiente capítulo.
+
+```{r}
+#| label: fig-relacion
+#| fig-cap: "Relación entre probabilidad conjunta, marginal y condicional"
+#| fig-width: 8
+#| fig-height: 4
+
+set.seed(42)
+n <- 10000
+dado1 <- sample(1:6, n, replace = TRUE)
+dado2 <- sample(1:6, n, replace = TRUE)
+
+p_conjunta <- mean(dado1 == 3 & dado2 == 4)
+p_b <- mean(dado2 == 4)
+p_a_dado_b <- mean(dado1[dado2 == 4] == 3)
+
+cat("P(A ∩ B) =", p_conjunta, "\n")
+cat("P(A | B) * P(B) =", p_a_dado_b * p_b, "\n")
+cat("¿Son iguales? =", abs(p_conjunta - p_a_dado_b * p_b) < 0.001, "\n")
+```
+
+## Eventos independientes
+
+Dos eventos $A$ y $B$ son **independientes** si la ocurrencia de uno no afecta la probabilidad del otro.
+
+$$P(A \cap B) = P(A) \cdot P(B)$$
+
+Equivalentemente, $P(A | B) = P(A)$.
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-independientes
+#| fig-cap: "Eventos independientes: lanzamiento de dos monedas"
+#| fig-width: 10
+#| fig-height: 4
+
+set.seed(42)
+n <- 10000
+moneda1 <- sample(c("cara", "cruz"), n, replace = TRUE)
+moneda2 <- sample(c("cara", "cruz"), n, replace = TRUE)
+
+p_cara1 <- mean(moneda1 == "cara")
+p_cara2 <- mean(moneda2 == "cara")
+p_ambas <- mean(moneda1 == "cara" & moneda2 == "cara")
+
+cat("P(cara en moneda 1) =", p_cara1, "\n")
+cat("P(cara en moneda 2) =", p_cara2, "\n")
+cat("P(cara en ambas)   =", p_ambas, "\n")
+cat("P(cara1) * P(cara2) =", p_cara1 * p_cara2, "\n")
+cat("¿Independientes?    =", abs(p_ambas - p_cara1 * p_cara2) < 0.02, "\n")
+
+# Visualización
+par(mfrow = c(1, 2))
+barplot(c(p_cara1, p_cara2), names.arg = c("Moneda 1", "Moneda 2"),
+        main = "Probabilidades marginales",
+        ylab = "Probabilidad", col = "steelblue")
+barplot(c(p_ambas, p_cara1 * p_cara2), names.arg = c("Observada", "Producto"),
+        main = "P(ambas caras): observada vs. producto",
+        ylab = "Probabilidad", col = c("coral", "steelblue"))
+```
+
+## Ejemplo integrador: diagnóstico médico
+
+Un ejemplo clásico de formulación probabilista es el diagnóstico médico. Supongamos que:
+
+- $D$: el paciente tiene una enfermedad (prevalencia $P(D) = 0.01$)
+- $T$: la prueba da positivo (sensibilidad $P(T | D) = 0.95$, especificidad $P(T^c | D^c) = 0.90$)
+
+```{r}
+#| label: fig-diagnostico
+#| fig-cap: "Formulación probabilista: diagnóstico médico"
+#| fig-width: 8
+#| fig-height: 4
+
+# Parámetros
+p_D <- 0.01        # prevalencia
+p_T_dado_D <- 0.95 # sensibilidad
+p_Tc_dado_Dc <- 0.90 # especificidad
+
+# Probabilidad de falso positivo
+p_T_dado_Dc <- 1 - p_Tc_dado_Dc
+
+# Probabilidad de positivo (marginal)
+p_T <- p_T_dado_D * p_D + p_T_dado_Dc * (1 - p_D)
+
+cat("P(D) =", p_D, "\n")
+cat("P(T | D) =", p_T_dado_D, "\n")
+cat("P(T | D^c) =", p_T_dado_Dc, "\n")
+cat("P(T) =", p_T, "\n")
+
+# Probabilidad de enfermedad dado positivo (Bayes)
+p_D_dado_T <- (p_T_dado_D * p_D) / p_T
+cat("\nP(D | T) =", p_D_dado_T, "\n")
+```
+
+### Visualización con TikZ
+
+```{.tikz}
+%%| filename: arbol-diagnostico
+%%| caption: Árbol de probabilidad para el diagnóstico médico
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=1.2cm,
+  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=1.5cm, minimum height=0.8cm, align=center},
+  arrow/.style={->, thick}
+]
+  \node[box] (root) {Paciente};
+  \node[box, below left=of root] (D) {Enfermo\\$P(D)=0.01$};
+  \node[box, below right=of root] (Dc) {Sano\\$P(D^c)=0.99$};
+  \node[box, below left=of D] (TD) {Positivo\\$P(T|D)=0.95$};
+  \node[box, below right=0.2cm and 0.2cm of D] (TcD) {Negativo\\$P(T^c|D)=0.05$};
+  \node[box, below left=2.5cm and 0.2cm of Dc] (TDc) {Positivo\\$P(T|D^c)=0.10$};
+  \node[box, below right=of Dc] (TcDc) {Negativo\\$P(T^c|D^c)=0.90$};
+
+  \draw[arrow] (root) -- (D);
+  \draw[arrow] (root) -- (Dc);
+  \draw[arrow] (D) -- (TD);
+  \draw[arrow] (D) -- (TcD);
+  \draw[arrow] (Dc) -- (TDc);
+  \draw[arrow] (Dc) -- (TcDc);
+\end{tikzpicture}
+```
+
+## Resumen
+
+| Concepto | Fórmula | Significado |
+|---|---|---|
+| Probabilidad conjunta | $P(A \cap B)$ | Probabilidad de que ocurran $A$ y $B$ |
+| Probabilidad marginal | $P(A) = \sum_b P(A \cap B = b)$ | Probabilidad de $A$ sin considerar $B$ |
+| Probabilidad condicional | $P(A | B) = \frac{P(A \cap B)}{P(B)}$ | Probabilidad de $A$ dado que ocurrió $B$ |
+| Independencia | $P(A \cap B) = P(A) \cdot P(B)$ | La ocurrencia de uno no afecta al otro |
+
+## Ejercicios
+
+::: {.content-visible when-profile="estudiante"}
+1. Simula 10000 lanzamientos de dos dados y calcula $P(\text{dado1} = 3 \cap \text{dado2} = 4)$, $P(\text{dado1} = 3)$ y $P(\text{dado1} = 3 | \text{dado2} = 4)$. Compara con los valores teóricos.
+2. Demuestra con código que $P(A \cap B) = P(A | B) \cdot P(B)$ usando los datos del ejercicio anterior.
+3. Simula el lanzamiento de dos monedas y verifica si los eventos "cara en moneda 1" y "cara en moneda 2" son independientes.
+4. En el ejemplo del diagnóstico médico, calcula $P(D | T)$ manualmente usando el Teorema de Bayes y compara con el resultado del código.
+:::
+
+::: {.content-visible when-profile="docente"}
+**Soluciones:**
+
+1. $P(\text{dado1} = 3 \cap \text{dado2} = 4) = 1/36 \approx 0.0278$; $P(\text{dado1} = 3) = 1/6 \approx 0.1667$; $P(\text{dado1} = 3 | \text{dado2} = 4) = 1/6 \approx 0.1667$.
+
+2. $P(A | B) \cdot P(B) = P(A \cap B)$ por definición de probabilidad condicional.
+
+3. Sí, son independientes: $P(\text{cara1} \cap \text{cara2}) = 0.25 = 0.5 \times 0.5$.
+
+4. $P(D | T) = \frac{P(T | D) P(D)}{P(T | D) P(D) + P(T | D^c) P(D^c)} = \frac{0.95 \times 0.01}{0.95 \times 0.01 + 0.10 \times 0.99} \approx 0.0876$.
+
+**Nota pedagógica**: El ejemplo del diagnóstico médico es contraintuitivo: incluso con una prueba con 95% de sensibilidad, si la enfermedad es rara (1%), la probabilidad de tener la enfermedad dado un positivo es solo 8.76%. Enfatizar que esto se debe a la baja prevalencia.
+:::

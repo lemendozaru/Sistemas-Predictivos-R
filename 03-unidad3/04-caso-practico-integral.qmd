@@ -1,0 +1,5 @@
+# 04-caso-practico-integral
+
+::: {.callout-warning}
+Capítulo en construcción.
+:::

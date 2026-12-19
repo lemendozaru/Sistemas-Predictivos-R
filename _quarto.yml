@@ -1,0 +1,56 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Sistemas Predictivos"
+  subtitle: "Ingeniería en Datos e Inteligencia Artificial"
+  author: "Luis Enrique Mendoza"
+  chapters:
+    - index.qmd
+    - part: "Preliminares"
+      chapters:
+        - 00-preliminares/presentacion.qmd
+        - 00-preliminares/configuracion-entorno.qmd
+    - part: "Unidad I. Conceptos Básicos de Sistemas Predictivos"
+      chapters:
+        - 01-unidad1/01-conceptos-basicos.qmd
+        - 01-unidad1/02-variables-aleatorias.qmd
+        - 01-unidad1/03-distribuciones-probabilisticas.qmd
+        - 01-unidad1/04-proceso-analisis-predictivo.qmd
+        - 01-unidad1/05-tipos-sistemas-prediccion.qmd
+    - part: "Unidad II. Métodos Probabilísticos de Predicción"
+      chapters:
+        - 02-unidad2/01-formulacion-probabilista.qmd
+        - 02-unidad2/02-teorema-bayes.qmd
+        - 02-unidad2/03-redes-bayesianas.qmd
+        - 02-unidad2/04-inferencia-redes-bayesianas.qmd
+        - 02-unidad2/05-cadenas-markov.qmd
+        - 02-unidad2/06-modelos-ocultos-markov.qmd
+    - part: "Unidad III. Aplicación de los Sistemas Predictivos"
+      chapters:
+        - 03-unidad3/01-modelos-aplicacion.qmd
+        - 03-unidad3/02-lda-gmm-author-topic.qmd
+        - 03-unidad3/03-herramientas-sistemas-predictivos.qmd
+        - 03-unidad3/04-caso-practico-integral.qmd
+    - 99-referencias/referencias.qmd
+
+filters:
+  - tikz
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    toc: true
+    code-fold: true
+    code-tools: true
+    number-sections: true
+
+lang: es
+code-overflow: wrap
+
+
+
+

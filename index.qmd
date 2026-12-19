@@ -1,0 +1,45 @@
+# Presentación del curso {.unnumbered}
+
+Bienvenido a la asignatura de **Sistemas Predictivos**, correspondiente a la Ingeniería en Datos e Inteligencia Artificial.
+
+## Propósito de aprendizaje
+
+El estudiante implementará sistemas predictivos haciendo uso de diferentes técnicas probabilísticas, así como de herramientas de software para el análisis predictivo.
+
+## Estructura del curso
+
+El curso se organiza en tres unidades de aprendizaje:
+
+| Unidad | Contenido | Horas |
+|---|---|---|
+| **I. Conceptos básicos** | Variables aleatorias, distribuciones, proceso de análisis predictivo | 15 |
+| **II. Métodos probabilísticos** | Formulación probabilista, Teorema de Bayes, Redes Bayesianas, Cadenas de Markov, HMM | 30 |
+| **III. Aplicación** | LDA, GMM, Author-Topic, herramientas de software | 30 |
+
+## Cómo usar este libro
+
+Este libro está diseñado para ser **ejecutable**. Los bloques de código R y Python pueden ejecutarse directamente si tienes el entorno configurado. Consulta la sección de [configuración del entorno](#configuracion-entorno) para preparar tu equipo.
+
+::: {.content-visible when-profile="docente"}
+## Nota para el docente
+
+Esta edición docente incluye notas pedagógicas, soluciones de ejercicios y sugerencias de conducción de clase. La edición estudiante oculta estos bloques.
+
+Para renderizar cada versión:
+
+```bash
+quarto render --profile estudiante
+quarto render --profile docente
+```
+:::
+
+## Configuración del entorno {#configuracion-entorno}
+
+Para ejecutar los ejemplos de este libro necesitas:
+
+1. **R** (con los paquetes `reticulate`, `knitr`, `rmarkdown`)
+2. **Python** (gestionado por reticulate)
+3. **Quarto CLI**
+4. **Extensión quarto_tikz**
+
+Consulta la guía detallada en el capítulo de [preliminares](00-preliminares/configuracion-entorno.qmd).

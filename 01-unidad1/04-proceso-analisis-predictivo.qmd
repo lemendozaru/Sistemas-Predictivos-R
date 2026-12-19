@@ -1,0 +1,308 @@
+---
+tikz:
+  cache: false
+  save-tex: true
+  tex-dir: tikz-tex
+---
+
+# Proceso de análisis predictivo
+
+## ¿Qué es el análisis predictivo?
+
+El **análisis predictivo** es el proceso de extraer información de los datos para predecir resultados futuros o desconocidos. Combina técnicas estadísticas, aprendizaje automático y minería de datos para identificar patrones y hacer predicciones.
+
+::: {.callout-note}
+## Intuición
+
+Piensa en el análisis predictivo como un "detective" que examina evidencias (datos históricos) para anticipar lo que va a pasar. Cuanta más evidencia y mejor procesada, más precisa será la predicción.
+:::
+
+## Fases del proceso de análisis predictivo
+
+El proceso de análisis predictivo se organiza en cinco fases principales:
+
+```{.tikz}
+%%| filename: proceso-predictivo
+%%| caption: Fases del proceso de análisis predictivo
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=1.2cm,
+  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=2.8cm, minimum height=1cm, align=center},
+  arrow/.style={->, thick}
+]
+  \node[box] (definir) {Definir\\proyecto};
+  \node[box, right=of definir] (recolectar) {Recolectar\\datos};
+  \node[box, right=of recolectar] (analizar) {Análisis\\de datos};
+  \node[box, right=of analizar] (modelar) {Modelado};
+  \node[box, below=of modelar] (desplegar) {Despliegue\\y control};
+
+  \draw[arrow] (definir) -- (recolectar);
+  \draw[arrow] (recolectar) -- (analizar);
+  \draw[arrow] (analizar) -- (modelar);
+  \draw[arrow] (modelar) -- (desplegar);
+  \draw[arrow, dashed] (desplegar) -- ++(-2,0) |- (definir);
+\end{tikzpicture}
+```
+
+### Fase 1: Definir el proyecto
+
+En esta fase se establecen los objetivos del análisis predictivo, las preguntas que se quieren responder y los criterios de éxito.
+
+**Actividades clave**:
+- Identificar el problema de negocio o de investigación
+- Definir las variables objetivo (qué se quiere predecir)
+- Establecer métricas de evaluación
+- Determinar los recursos y el cronograma
+
+**Ejemplo**: Un retailer quiere predecir qué clientes abandonarán en los próximos 3 meses. La variable objetivo es "abandono sí/no", y la métrica de evaluación es la precisión de la predicción.
+
+### Fase 2: Recolectar datos
+
+En esta fase se identifican, obtienen y preparan los datos necesarios para el análisis.
+
+**Actividades clave**:
+- Identificar fuentes de datos (bases de datos, APIs, archivos)
+- Extraer los datos relevantes
+- Limpiar y transformar los datos
+- Documentar la procedencia y calidad de los datos
+
+```{r}
+#| label: fig-recoleccion
+#| fig-cap: "Ejemplo de recolección y limpieza de datos"
+#| fig-width: 8
+#| fig-height: 4
+
+# Datos crudos con valores faltantes y atípicos
+datos_crudos <- data.frame(
+  cliente_id = 1:10,
+  edad = c(25, 32, NA, 45, 28, 35, NA, 50, 22, 40),
+  ingresos = c(30000, 45000, 50000, NA, 28000, 60000, 52000, 75000, 25000, 48000),
+  compras = c(2, 5, 3, 8, 1, 6, 4, 10, 2, 5)
+)
+
+cat("Datos crudos:\n")
+print(datos_crudos)
+
+# Limpieza: eliminar filas con NA
+datos_limpios <- na.omit(datos_crudos)
+cat("\nDatos limpios (sin NA):\n")
+print(datos_limpios)
+
+# Estadísticas descriptivas
+cat("\nResumen estadístico:\n")
+print(summary(datos_limpios[, c("edad", "ingresos", "compras")]))
+```
+
+### Fase 3: Análisis de datos
+
+En esta fase se exploran los datos para identificar patrones, relaciones y anomalías.
+
+**Actividades clave**:
+- Análisis exploratorio de datos (EDA)
+- Visualización de distribuciones y correlaciones
+- Detección de valores atípicos
+- Selección de características relevantes
+
+```{r}
+#| label: fig-eda
+#| fig-cap: "Análisis exploratorio: distribución de ingresos y relación con compras"
+#| fig-width: 10
+#| fig-height: 4
+
+set.seed(42)
+n <- 200
+datos <- data.frame(
+  edad = rnorm(n, mean = 35, sd = 10),
+  ingresos = rnorm(n, mean = 45000, sd = 15000),
+  compras = rpois(n, lambda = 4)
+)
+datos$compras <- pmax(0, datos$compras)
+
+par(mfrow = c(1, 2))
+
+# Distribución de ingresos
+hist(datos$ingresos, breaks = 20, col = "steelblue",
+     main = "Distribución de ingresos",
+     xlab = "Ingresos ($)", ylab = "Frecuencia")
+
+# Relación ingresos vs compras
+plot(datos$ingresos, datos$compras, pch = 19, col = rgb(0.2, 0.4, 0.8, 0.5),
+     main = "Ingresos vs. compras",
+     xlab = "Ingresos ($)", ylab = "Número de compras")
+abline(lm(compras ~ ingresos, data = datos), col = "red", lwd = 2)
+```
+
+### Fase 4: Modelado
+
+En esta fase se construyen, entrenan y evalúan los modelos predictivos.
+
+**Actividades clave**:
+- Seleccionar el algoritmo adecuado
+- Dividir los datos en entrenamiento y prueba
+- Entrenar el modelo
+- Evaluar el rendimiento con métricas
+- Ajustar hiperparámetros
+
+```{r}
+#| label: fig-modelado
+#| fig-cap: "Ejemplo de división de datos y evaluación de modelo"
+#| fig-width: 8
+#| fig-height: 4
+
+set.seed(42)
+n <- 300
+datos <- data.frame(
+  x1 = rnorm(n),
+  x2 = rnorm(n),
+  y = NA
+)
+datos$y <- 2 * datos$x1 + 1.5 * datos$x2 + rnorm(n, 0, 0.5)
+
+# División 70/30
+train_idx <- sample(1:n, size = 0.7 * n)
+train <- datos[train_idx, ]
+test <- datos[-train_idx, ]
+
+# Modelo de regresión lineal
+modelo <- lm(y ~ x1 + x2, data = train)
+
+# Predicciones
+pred <- predict(modelo, newdata = test)
+
+# Métricas
+rmse <- sqrt(mean((test$y - pred)^2))
+r2 <- 1 - sum((test$y - pred)^2) / sum((test$y - mean(test$y))^2)
+
+cat("RMSE:", round(rmse, 4), "\n")
+cat("R²:  ", round(r2, 4), "\n")
+```
+
+### Fase 5: Despliegue y control
+
+En esta fase se pone el modelo en producción y se monitorea su rendimiento.
+
+**Actividades clave**:
+- Integrar el modelo en el sistema productivo
+- Monitorear el rendimiento en producción
+- Actualizar el modelo periódicamente
+- Documentar el proceso y los resultados
+
+```{r}
+#| label: fig-despliegue
+#| fig-cap: "Monitoreo del rendimiento del modelo a lo largo del tiempo"
+#| fig-width: 8
+#| fig-height: 4
+
+set.seed(42)
+meses <- 1:12
+rendimiento <- 0.85 - 0.005 * meses + rnorm(12, 0, 0.02)
+
+plot(meses, rendimiento, type = "b", pch = 19, col = "steelblue",
+     main = "Monitoreo del rendimiento del modelo",
+     xlab = "Mes", ylab = "Precisión", ylim = c(0.7, 0.95))
+abline(h = 0.80, col = "red", lty = 2, lwd = 2)
+text(6, 0.78, "Umbral de reentrenamiento", col = "red")
+```
+
+## Roles del proceso predictivo
+
+El proceso de análisis predictivo involucra varios roles con responsabilidades específicas.
+
+### Analista de negocio
+
+**Responsabilidades**:
+- Traducir los objetivos de negocio en preguntas analíticas
+- Definir las métricas de éxito
+- Comunicar los resultados a los stakeholders
+- Priorizar los proyectos según el impacto
+
+### Estadista / Minero de datos
+
+**Responsabilidades**:
+- Explorar y limpiar los datos
+- Seleccionar y entrenar los modelos
+- Evaluar el rendimiento de los modelos
+- Interpretar los resultados estadísticos
+
+### Analista de TI
+
+**Responsabilidades**:
+- Gestionar la infraestructura de datos
+- Integrar los modelos en los sistemas productivos
+- Asegurar la calidad y disponibilidad de los datos
+- Implementar pipelines de datos
+
+### Administrador de proyecto
+
+**Responsabilidades**:
+- Coordinar el equipo y los recursos
+- Gestionar el cronograma y los riesgos
+- Comunicar el progreso a los stakeholders
+- Asegurar la entrega de resultados
+
+### Ejemplo de colaboración entre roles
+
+```{r}
+#| label: fig-roles
+#| fig-cap: "Flujo de colaboración entre roles en un proyecto predictivo"
+#| fig-width: 8
+#| fig-height: 5
+
+# Diagrama simple de roles y sus interacciones
+roles <- data.frame(
+  x = c(1, 2, 3, 4),
+  y = c(2, 2, 2, 2),
+  rol = c("Analista\nde negocio", "Estadista/\nMinero de datos",
+          "Analista\nde TI", "Admin.\nde proyecto")
+)
+
+plot(roles$x, roles$y, pch = 19, cex = 3, col = c("steelblue", "coral", "darkgreen", "purple"),
+     xlim = c(0.5, 4.5), ylim = c(1.5, 2.5), axes = FALSE,
+     xlab = "", ylab = "", main = "Roles del proceso predictivo")
+text(roles$x, roles$y - 0.15, labels = roles$rol, cex = 0.8)
+
+# Flechas de interacción
+arrows(1.2, 2, 1.8, 2, length = 0.1, lwd = 2)
+arrows(2.2, 2, 2.8, 2, length = 0.1, lwd = 2)
+arrows(3.2, 2, 3.8, 2, length = 0.1, lwd = 2)
+```
+
+## Resumen
+
+| Fase | Objetivo principal |
+|---|---|
+| Definir proyecto | Establecer objetivos y métricas |
+| Recolectar datos | Obtener y preparar los datos |
+| Análisis de datos | Explorar patrones y relaciones |
+| Modelado | Construir y evaluar modelos |
+| Despliegue y control | Poner en producción y monitorear |
+
+| Rol | Responsabilidad principal |
+|---|---|
+| Analista de negocio | Traducir objetivos en preguntas analíticas |
+| Estadista / Minero de datos | Explorar datos y entrenar modelos |
+| Analista de TI | Gestionar infraestructura e integrar modelos |
+| Administrador de proyecto | Coordinar equipo y recursos |
+
+## Ejercicios
+
+::: {.content-visible when-profile="estudiante"}
+1. Describe un problema de tu entorno (académico o laboral) que podría abordarse con análisis predictivo. Identifica la variable objetivo, las variables predictoras y la métrica de evaluación.
+2. Simula un conjunto de datos con valores faltantes y atípicos. Limpia los datos y documenta cada paso del proceso de limpieza.
+3. Explica por qué es importante dividir los datos en entrenamiento y prueba. ¿Qué sucede si entrenamos y evaluamos con los mismos datos?
+4. Investiga un caso real de aplicación de análisis predictivo en una empresa o institución y describe las cinco fases del proceso en ese caso.
+:::
+
+::: {.content-visible when-profile="docente"}
+**Soluciones:**
+
+1. Ejemplo: predecir el rendimiento académico de estudiantes de primer semestre. Variable objetivo: promedio del primer semestre. Variables predictoras: promedio de bachillerato, asistencia, horas de estudio. Métrica: RMSE o R².
+
+2. El proceso de limpieza debe documentar: identificación de valores faltantes, decisión de eliminar o imputar, identificación de atípicos, decisión de eliminar o mantener, y transformaciones aplicadas.
+
+3. Si entrenamos y evaluamos con los mismos datos, el modelo puede memorizar los datos (sobreajuste) y parecer mejor de lo que es. La división entrenamiento/prueba permite evaluar la capacidad de generalización.
+
+4. Caso real: predicción de churn en telecomunicaciones. Fase 1: definir el problema de abandono. Fase 2: recolectar datos de uso y facturación. Fase 3: analizar patrones de abandono. Fase 4: entrenar un modelo de clasificación. Fase 5: desplegar y monitorear.
+
+**Nota pedagógica**: El ejercicio 1 es clave para que los estudiantes conecten el proceso con problemas reales. Enfatizar que un buen análisis predictivo comienza con una buena definición del problema.
+:::

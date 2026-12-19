@@ -1,0 +1,127 @@
+# Configuración del entorno {#configuracion-entorno .unnumbered}
+
+Este capítulo describe cómo preparar tu equipo para ejecutar los ejemplos de código R y Python del libro.
+
+::: {.callout-note}
+## Requisitos previos
+
+Esta guía asume que usas **ArchLinux** (o una distribución derivada). Si usas otro sistema operativo, los comandos de instalación cambian, pero la lógica es la misma: instalar R, Python, Quarto y la extensión TikZ.
+:::
+
+## 1. Instalar R
+
+```bash
+sudo pacman -S r
+```
+
+Verifica la instalación:
+
+```bash
+R --version
+```
+
+## 2. Instalar los paquetes de R necesarios
+
+Abre una consola de R y ejecuta:
+
+```r
+install.packages(c("reticulate", "knitr", "rmarkdown"))
+```
+
+- **`reticulate`**: puente entre R y Python; Quarto lo usa para ejecutar bloques de código Python.
+- **`knitr`** y **`rmarkdown`**: motores de renderizado de Quarto.
+
+Verifica que `reticulate` puede invocar Python:
+
+```r
+library(reticulate)
+py_config()
+```
+
+Si `py_config()` muestra la versión de Python, la configuración es correcta.
+
+## 3. Configurar Python para reticulate
+
+`reticulate` crea por defecto un entorno virtual aislado llamado `r-reticulate`. Si prefieres usar el Python del sistema:
+
+```r
+use_python("/usr/bin/python3")
+```
+
+O crear un entorno virtual dedicado:
+
+```r
+virtualenv_create("r-reticulate")
+```
+
+## 4. Instalar los paquetes de Python necesarios
+
+Desde R, instala los paquetes de Python que usan los ejemplos del libro:
+
+```r
+py_install(c("numpy", "matplotlib", "scipy"))
+```
+
+Si más adelante necesitas más paquetes (por ejemplo `scikit-learn` para la Unidad III), instálalos con `py_install("scikit-learn")`.
+
+El propio R sugerirá utilizar 
+
+```r
+py_require(c("numpy", "matplotlib", "scipy"))
+```
+
+en lugar de `py_install`, esto para mantener los paquetes.
+
+## 5. Instalar Quarto CLI
+
+```bash
+sudo pacman -S quarto-cli
+```
+
+Verifica la instalación:
+
+```bash
+quarto check
+```
+
+## 6. Instalar la extensión TikZ
+
+En la raíz del proyecto del libro:
+
+```bash
+quarto add danmackinlay/quarto_tikz
+```
+
+Esto crea el directorio `_extensions/`. Asegúrate de incluirlo en el control de versiones.
+
+## 7. Renderizar el libro
+
+```bash
+# Versión estudiante
+quarto render --profile estudiante
+```
+
+Para vista previa en vivo (se recarga al guardar):
+
+```bash
+quarto preview --profile estudiante
+```
+
+## 8. Verificación final
+
+| Comando | Resultado esperado |
+|---|---|
+| `R --version` | Muestra la versión de R |
+| `quarto check` | Todas las verificaciones en verde |
+| `library(reticulate); py_config()` | Muestra la versión de Python |
+| `quarto render --profile estudiante` | Genera `_book/` sin errores |
+
+## Problemas comunes
+
+| Síntoma | Causa | Solución |
+|---|---|---|
+| `reticulate` no encontrado | No se instaló el paquete de R | `install.packages("reticulate")` |
+| Error al ejecutar chunks de Python | Python no configurado en reticulate | `use_python("/usr/bin/python3")` o `virtualenv_create("r-reticulate")` |
+| Falta `numpy` o `matplotlib` | Paquetes de Python no instalados | `py_install(c("numpy", "matplotlib"))` |
+| Error de extensión TikZ | `quarto_tikz` no instalado | `quarto add danmackinlay/quarto_tikz` |
+| Capítulo no encontrado al renderizar | Falta un archivo listado en `_quarto.yml` | Crear el archivo placeholder correspondiente |

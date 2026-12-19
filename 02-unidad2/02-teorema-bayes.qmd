@@ -1,0 +1,5 @@
+# 02-teorema-bayes
+
+::: {.callout-warning}
+Capítulo en construcción.
+:::

@@ -1,0 +1,259 @@
+# Tipos de sistemas de predicción
+
+## ¿Qué es un sistema de predicción?
+
+Un **sistema de predicción** es un conjunto de técnicas y modelos que permiten estimar el valor de una variable desconocida a partir de datos históricos y variables observables. Los sistemas de predicción se clasifican según la naturaleza de sus variables y de sus relaciones.
+
+::: {.callout-note}
+## Intuición
+
+Piensa en un sistema de predicción como una "máquina de adivinar" que recibe datos de entrada y produce una estimación. La forma en que la máquina procesa los datos (determinística o aleatoriamente, con variables continuas o discretas) determina el tipo del sistema.
+:::
+
+## Clasificación de los sistemas de predicción
+
+Los sistemas de predicción se clasifican en cuatro tipos principales según dos dimensiones: **determinísticos vs. aleatorios** y **continuos vs. discretos**.
+
+```{.tikz}
+%%| filename: tipos-sistemas
+%%| caption: Clasificación de los sistemas de predicción
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=1.5cm,
+  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=2.5cm, minimum height=1cm, align=center},
+  arrow/.style={->, thick}
+]
+
+  \node[box] (root) {Sistemas de\\predicción};
+  \node[box, below left=of root] (det) {Determinísticos};
+  \node[box, below right=of root] (ale) {Aleatorios};
+  \node[box, below left=1.5cm and 0.5cm of det] (det-cont) {Continuos};
+  \node[box, below right=2.0cm and 1.5cm of det] (det-disc) {Discretos};
+  \node[box, below left=0.5cm and 0.2cm of ale] (ale-cont) {Continuos};
+  \node[box, below right=1.5cm and 0.5cm of ale] (ale-disc) {Discretos};
+
+  \draw[arrow] (root) -- (det);
+  \draw[arrow] (root) -- (ale);
+  \draw[arrow] (det) -- (det-cont);
+  \draw[arrow] (det) -- (det-disc);
+  \draw[arrow] (ale) -- (ale-cont);
+  \draw[arrow] (ale) -- (ale-disc);
+\end{tikzpicture}
+```
+
+## Sistemas determinísticos
+
+Un **sistema determinístico** es aquel en el que el resultado está completamente determinado por las entradas y las reglas del sistema. No hay incertidumbre: dado el mismo conjunto de entradas, el sistema siempre produce la misma salida.
+
+### Características
+
+- **Predecibilidad total**: el resultado es completamente predecible
+- **Sin incertidumbre**: no hay variabilidad aleatoria
+- **Reproducibilidad**: las mismas entradas producen siempre las mismas salidas
+
+### Ejemplos
+
+- **Ecuaciones físicas**: la trayectoria de un proyectil bajo gravedad conocida
+- **Sistemas de reglas**: un sistema experto con reglas lógicas
+- **Modelos matemáticos exactos**: el cálculo del interés compuesto
+
+```{r}
+#| label: fig-deterministico
+#| fig-cap: "Sistema determinístico: trayectoria de un proyectil"
+#| fig-width: 8
+#| fig-height: 4
+
+# Trayectoria de un proyectil (determinística)
+v0 <- 50       # velocidad inicial (m/s)
+angulo <- pi/4 # ángulo de lanzamiento (45°)
+g <- 9.81      # gravedad (m/s²)
+
+t <- seq(0, 2 * v0 * sin(angulo) / g, length.out = 100)
+x <- v0 * cos(angulo) * t
+y <- v0 * sin(angulo) * t - 0.5 * g * t^2
+
+plot(x, y, type = "l", lwd = 2, col = "steelblue",
+     main = "Trayectoria determinística de un proyectil",
+     xlab = "Distancia (m)", ylab = "Altura (m)")
+points(x[1], y[1], pch = 19, col = "darkgreen", cex = 1.5)
+points(x[length(x)], y[length(y)], pch = 19, col = "red", cex = 1.5)
+legend("topright", legend = c("Inicio", "Final"),
+       col = c("darkgreen", "red"), pch = 19)
+```
+
+## Sistemas aleatorios
+
+Un **sistema aleatorio** (o estocástico) es aquel en el que el resultado incluye un componente de incertidumbre. Dado el mismo conjunto de entradas, el sistema puede producir diferentes salidas.
+
+### Características
+
+- **Incertidumbre**: el resultado no es completamente predecible
+- **Variabilidad**: diferentes ejecuciones producen diferentes resultados
+- **Distribución de probabilidad**: el resultado se describe mediante una distribución
+
+### Ejemplos
+
+- **Lanzamiento de un dado**: el resultado es aleatorio
+- **Tiempo de llegada de un cliente**: sigue una distribución de probabilidad
+- **Precio de una acción**: tiene un componente aleatorio
+
+```{r}
+#| label: fig-aleatorio
+#| fig-cap: "Sistema aleatorio: simulación de lanzamientos de un dado"
+#| fig-width: 10
+#| fig-height: 4
+
+set.seed(42)
+
+# Simulación de lanzamientos de un dado
+n <- 1000
+lanzamientos <- sample(1:6, n, replace = TRUE)
+
+par(mfrow = c(1, 2))
+
+# Frecuencia de cada cara
+barplot(table(lanzamientos), col = "coral",
+        main = "Frecuencia de cada cara",
+        xlab = "Cara", ylab = "Frecuencia")
+
+# Frecuencia relativa acumulada
+frec_rel <- cumsum(table(lanzamientos)) / sum(table(lanzamientos))
+plot(1:6, frec_rel, type = "b", pch = 19, col = "steelblue",
+     main = "Frecuencia relativa acumulada",
+     xlab = "Cara", ylab = "Frecuencia relativa")
+abline(h = 1/6, col = "red", lty = 2)
+```
+
+## Sistemas continuos
+
+Un **sistema continuo** es aquel en el que las variables de entrada y salida pueden tomar cualquier valor dentro de un intervalo. Las variables son continuas.
+
+### Características
+
+- **Variables continuas**: los valores pueden ser cualquier número real
+- **Funciones de densidad**: la probabilidad se describe mediante funciones de densidad
+- **Integración**: las probabilidades se calculan mediante integrales
+
+### Ejemplos
+
+- **Temperatura de un motor**: variable continua
+- **Tiempo de espera en una fila**: variable continua
+- **Precio de un producto**: variable continua
+
+```{r}
+#| label: fig-continuo
+#| fig-cap: "Sistema continuo: distribución de temperatura de un motor"
+#| fig-width: 8
+#| fig-height: 4
+
+set.seed(42)
+temperaturas <- rnorm(1000, mean = 80, sd = 5)
+
+hist(temperaturas, breaks = 30, probability = TRUE,
+     col = "steelblue", border = "white",
+     main = "Distribución de temperatura de un motor",
+     xlab = "Temperatura (°C)", ylab = "Densidad")
+curve(dnorm(x, mean = 80, sd = 5), add = TRUE, col = "red", lwd = 2)
+legend("topright", legend = c("Datos", "Curva normal"),
+       col = c("steelblue", "red"), lwd = c(1, 2))
+```
+
+## Sistemas discretos
+
+Un **sistema discreto** es aquel en el que las variables de entrada y salida toman un número finito o contable de valores. Las variables son discretas.
+
+### Características
+
+- **Variables discretas**: los valores son finitos o contables
+- **Funciones de probabilidad**: la probabilidad se describe mediante funciones de probabilidad
+- **Sumatorias**: las probabilidades se calculan mediante sumatorias
+
+### Ejemplos
+
+- **Número de clientes en un día**: variable discreta
+- **Número de fallas de un servidor**: variable discreta
+- **Número de compras de un cliente**: variable discreta
+
+```{r}
+#| label: fig-discreto
+#| fig-cap: "Sistema discreto: distribución de número de compras"
+#| fig-width: 8
+#| fig-height: 4
+
+set.seed(42)
+compras <- rpois(1000, lambda = 4)
+
+barplot(table(compras), col = "steelblue",
+        main = "Distribución de número de compras",
+        xlab = "Número de compras", ylab = "Frecuencia")
+```
+
+## Combinaciones de los tipos
+
+Los sistemas de predicción pueden combinar estas dimensiones:
+
+| Tipo | Variables | Comportamiento | Ejemplo |
+|---|---|---|---|
+| Determinístico continuo | Continuas | Predecible | Trayectoria de proyectil |
+| Determinístico discreto | Discretas | Predecible | Cálculo de interés con reglas |
+| Aleatorio continuo | Continuas | Con incertidumbre | Temperatura de un motor |
+| Aleatorio discreto | Discretas | Con incertidumbre | Número de compras |
+
+### Ejemplo comparativo
+
+```{r}
+#| label: fig-comparacion-tipos
+#| fig-cap: "Comparación de sistemas determinísticos y aleatorios"
+#| fig-width: 10
+#| fig-height: 4
+
+set.seed(42)
+
+par(mfrow = c(1, 2))
+
+# Sistema determinístico: y = 2x
+x <- seq(0, 10, length.out = 100)
+y_det <- 2 * x
+plot(x, y_det, type = "l", lwd = 2, col = "steelblue",
+     main = "Determinístico: y = 2x",
+     xlab = "x", ylab = "y")
+
+# Sistema aleatorio: y = 2x + ruido
+y_ale <- 2 * x + rnorm(100, 0, 2)
+plot(x, y_ale, pch = 19, col = rgb(0.8, 0.3, 0.3, 0.5),
+     main = "Aleatorio: y = 2x + ruido",
+     xlab = "x", ylab = "y")
+abline(lm(y_ale ~ x), col = "red", lwd = 2)
+```
+
+## Resumen
+
+| Tipo | Característica principal | Ejemplo |
+|---|---|---|
+| Determinístico | Resultado completamente predecible | Trayectoria de un proyectil |
+| Aleatorio | Resultado con incertidumbre | Lanzamiento de un dado |
+| Continuo | Variables continuas | Temperatura de un motor |
+| Discreto | Variables discretas | Número de compras |
+
+## Ejercicios
+
+::: {.content-visible when-profile="estudiante"}
+1. Clasifica los siguientes sistemas como determinísticos o aleatorios: (a) el cálculo del pago mensual de un préstamo, (b) el número de clientes que visitan una tienda en un día, (c) la trayectoria de un satélite, (d) el tiempo de espera en una fila.
+2. Clasifica los siguientes sistemas como continuos o discretos: (a) la temperatura ambiente, (b) el número de estudiantes en un aula, (c) el precio de una acción, (d) el número de fallas de un servidor en un mes.
+3. Genera 1000 muestras de un sistema aleatorio discreto (por ejemplo, lanzamiento de un dado) y describe su distribución. ¿Qué tipo de distribución sigue?
+4. Explica con tus palabras la diferencia entre un sistema determinístico y uno aleatorio. Da un ejemplo de cada uno en el contexto de tu formación profesional.
+:::
+
+::: {.content-visible when-profile="docente"}
+**Soluciones:**
+
+1. (a) Determinístico, (b) Aleatorio, (c) Determinístico, (d) Aleatorio.
+
+2. (a) Continuo, (b) Discreto, (c) Continuo, (d) Discreto.
+
+3. La distribución de frecuencias de los lanzamientos de un dado se acerca a una distribución uniforme discreta (cada cara con probabilidad 1/6). Con 1000 muestras, las frecuencias relativas deben acercarse a 1/6.
+
+4. Un sistema determinístico produce siempre la misma salida para las mismas entradas (ejemplo: cálculo de interés compuesto); un sistema aleatorio incluye un componente de incertidumbre (ejemplo: número de clientes en un día).
+
+**Nota pedagógica**: El ejercicio 4 es clave para que los estudiantes conecten los conceptos con su contexto profesional. Enfatizar que la mayoría de los sistemas predictivos en la práctica son aleatorios, porque los datos reales tienen incertidumbre.
+:::
