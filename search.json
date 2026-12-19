@@ -1,0 +1,887 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Sistemas Predictivos",
+    "section": "",
+    "text": "Presentación del curso\nBienvenido a la asignatura de Sistemas Predictivos, correspondiente a la Ingeniería en Datos e Inteligencia Artificial.",
+    "crumbs": [
+      "Presentación del curso"
+    ]
+  },
+  {
+    "objectID": "index.html#propósito-de-aprendizaje",
+    "href": "index.html#propósito-de-aprendizaje",
+    "title": "Sistemas Predictivos",
+    "section": "Propósito de aprendizaje",
+    "text": "Propósito de aprendizaje\nEl estudiante implementará sistemas predictivos haciendo uso de diferentes técnicas probabilísticas, así como de herramientas de software para el análisis predictivo.",
+    "crumbs": [
+      "Presentación del curso"
+    ]
+  },
+  {
+    "objectID": "index.html#estructura-del-curso",
+    "href": "index.html#estructura-del-curso",
+    "title": "Sistemas Predictivos",
+    "section": "Estructura del curso",
+    "text": "Estructura del curso\nEl curso se organiza en tres unidades de aprendizaje:\n\n\n\n\n\n\n\n\nUnidad\nContenido\nHoras\n\n\n\n\nI. Conceptos básicos\nVariables aleatorias, distribuciones, proceso de análisis predictivo\n15\n\n\nII. Métodos probabilísticos\nFormulación probabilista, Teorema de Bayes, Redes Bayesianas, Cadenas de Markov, HMM\n30\n\n\nIII. Aplicación\nLDA, GMM, Author-Topic, herramientas de software\n30",
+    "crumbs": [
+      "Presentación del curso"
+    ]
+  },
+  {
+    "objectID": "index.html#cómo-usar-este-libro",
+    "href": "index.html#cómo-usar-este-libro",
+    "title": "Sistemas Predictivos",
+    "section": "Cómo usar este libro",
+    "text": "Cómo usar este libro\nEste libro está diseñado para ser ejecutable. Los bloques de código R y Python pueden ejecutarse directamente si tienes el entorno configurado. Consulta la sección de configuración del entorno para preparar tu equipo.",
+    "crumbs": [
+      "Presentación del curso"
+    ]
+  },
+  {
+    "objectID": "index.html#configuracion-entorno",
+    "href": "index.html#configuracion-entorno",
+    "title": "Sistemas Predictivos",
+    "section": "Configuración del entorno",
+    "text": "Configuración del entorno\nPara ejecutar los ejemplos de este libro necesitas:\n\nR (con los paquetes reticulate, knitr, rmarkdown)\nPython (gestionado por reticulate)\nQuarto CLI\nExtensión quarto_tikz\n\nConsulta la guía detallada en el capítulo de preliminares.",
+    "crumbs": [
+      "Presentación del curso"
+    ]
+  },
+  {
+    "objectID": "00-preliminares/presentacion.html",
+    "href": "00-preliminares/presentacion.html",
+    "title": "Presentación del curso",
+    "section": "",
+    "text": "Datos de la asignatura",
+    "crumbs": [
+      "Preliminares",
+      "Presentación del curso"
+    ]
+  },
+  {
+    "objectID": "00-preliminares/presentacion.html#datos-de-la-asignatura",
+    "href": "00-preliminares/presentacion.html#datos-de-la-asignatura",
+    "title": "Presentación del curso",
+    "section": "",
+    "text": "Campo\nValor\n\n\n\n\nPrograma educativo\nLicenciatura en Ingeniería de Datos e Inteligencia Artificial\n\n\nClave\nE-SIP-3\n\n\nCuatrimestre\n8\n\n\nCréditos\n4.69\n\n\nModalidad\nEscolarizada\n\n\nHoras por semana\n5\n\n\nHoras totales\n75",
+    "crumbs": [
+      "Preliminares",
+      "Presentación del curso"
+    ]
+  },
+  {
+    "objectID": "00-preliminares/presentacion.html#competencia-a-la-que-contribuye",
+    "href": "00-preliminares/presentacion.html#competencia-a-la-que-contribuye",
+    "title": "Presentación del curso",
+    "section": "Competencia a la que contribuye",
+    "text": "Competencia a la que contribuye\nRepresentar el comportamiento de los sistemas de información mediante las técnicas de manejo de datos, análisis y modelado, inteligencia de negocios, herramientas de inteligencia artificial, visualización e interpretación de resultados, herramientas de hardware y software, así como la normatividad de solución a problemas reales y contribuir a elevar la rentabilidad y el desarrollo de los sectores productivos de bienes y servicios.",
+    "crumbs": [
+      "Preliminares",
+      "Presentación del curso"
+    ]
+  },
+  {
+    "objectID": "00-preliminares/presentacion.html#unidades-de-aprendizaje",
+    "href": "00-preliminares/presentacion.html#unidades-de-aprendizaje",
+    "title": "Presentación del curso",
+    "section": "Unidades de aprendizaje",
+    "text": "Unidades de aprendizaje\n\nUnidad I. Conceptos básicos de sistemas predictivos\nPropósito esperado: El estudiante comprenderá los conceptos básicos de probabilidad para poder llevar a cabo la generación de sistemas predictivos.\nTemas: - Conceptos básicos del análisis predictivo - Proceso de análisis predictivo - Tipos de sistemas de predicción\n\n\nUnidad II. Métodos probabilísticos de predicción\nPropósito esperado: El estudiante vislumbrará los fundamentos para formular problemas de forma probabilística, haciendo uso de los principales métodos de predicción probabilísticos, para poder implementar estos métodos en sistemas predictivos.\nTemas: - Formulación probabilista - Redes Bayesianas - Cadenas de Markov\n\n\nUnidad III. Aplicación de los sistemas predictivos\nPropósito esperado: El estudiante desarrollará una comprensión general de las aplicaciones que puede dársele a los sistemas predictivos para poder aplicar el conocimiento adquirido en el mundo real.\nTemas: - Aplicación de sistemas predictivos - Herramientas de sistemas predictivos",
+    "crumbs": [
+      "Preliminares",
+      "Presentación del curso"
+    ]
+  },
+  {
+    "objectID": "00-preliminares/presentacion.html#proceso-de-evaluación",
+    "href": "00-preliminares/presentacion.html#proceso-de-evaluación",
+    "title": "Presentación del curso",
+    "section": "Proceso de evaluación",
+    "text": "Proceso de evaluación\n\n\n\n\n\n\n\n\nResultado de aprendizaje\nEvidencia\nInstrumento\n\n\n\n\nExterioriza conceptos básicos de probabilidad\nEnsayo con explicaciones de conceptos, medida de probabilidad y distribuciones\nCaso práctico / Rúbrica\n\n\nComprende fundamentos de formulación probabilística\nReporte con análisis, representación gráfica y justificación del método\nCaso práctico / Rúbrica\n\n\nComprende aplicaciones potenciales de sistemas predictivos\nReporte con análisis, representación gráfica, justificación y código fuente\nCaso práctico / Rúbrica",
+    "crumbs": [
+      "Preliminares",
+      "Presentación del curso"
+    ]
+  },
+  {
+    "objectID": "00-preliminares/configuracion-entorno.html",
+    "href": "00-preliminares/configuracion-entorno.html",
+    "title": "Configuración del entorno",
+    "section": "",
+    "text": "1. Instalar R\nEste capítulo describe cómo preparar tu equipo para ejecutar los ejemplos de código R y Python del libro.\nVerifica la instalación:",
+    "crumbs": [
+      "Preliminares",
+      "Configuración del entorno"
+    ]
+  },
+  {
+    "objectID": "00-preliminares/configuracion-entorno.html#instalar-r",
+    "href": "00-preliminares/configuracion-entorno.html#instalar-r",
+    "title": "Configuración del entorno",
+    "section": "",
+    "text": "sudo pacman -S r\n\nR --version",
+    "crumbs": [
+      "Preliminares",
+      "Configuración del entorno"
+    ]
+  },
+  {
+    "objectID": "00-preliminares/configuracion-entorno.html#instalar-los-paquetes-de-r-necesarios",
+    "href": "00-preliminares/configuracion-entorno.html#instalar-los-paquetes-de-r-necesarios",
+    "title": "Configuración del entorno",
+    "section": "2. Instalar los paquetes de R necesarios",
+    "text": "2. Instalar los paquetes de R necesarios\nAbre una consola de R y ejecuta:\ninstall.packages(c(\"reticulate\", \"knitr\", \"rmarkdown\"))\n\nreticulate: puente entre R y Python; Quarto lo usa para ejecutar bloques de código Python.\nknitr y rmarkdown: motores de renderizado de Quarto.\n\nVerifica que reticulate puede invocar Python:\nlibrary(reticulate)\npy_config()\nSi py_config() muestra la versión de Python, la configuración es correcta.",
+    "crumbs": [
+      "Preliminares",
+      "Configuración del entorno"
+    ]
+  },
+  {
+    "objectID": "00-preliminares/configuracion-entorno.html#configurar-python-para-reticulate",
+    "href": "00-preliminares/configuracion-entorno.html#configurar-python-para-reticulate",
+    "title": "Configuración del entorno",
+    "section": "3. Configurar Python para reticulate",
+    "text": "3. Configurar Python para reticulate\nreticulate crea por defecto un entorno virtual aislado llamado r-reticulate. Si prefieres usar el Python del sistema:\nuse_python(\"/usr/bin/python3\")\nO crear un entorno virtual dedicado:\nvirtualenv_create(\"r-reticulate\")",
+    "crumbs": [
+      "Preliminares",
+      "Configuración del entorno"
+    ]
+  },
+  {
+    "objectID": "00-preliminares/configuracion-entorno.html#instalar-los-paquetes-de-python-necesarios",
+    "href": "00-preliminares/configuracion-entorno.html#instalar-los-paquetes-de-python-necesarios",
+    "title": "Configuración del entorno",
+    "section": "4. Instalar los paquetes de Python necesarios",
+    "text": "4. Instalar los paquetes de Python necesarios\nDesde R, instala los paquetes de Python que usan los ejemplos del libro:\npy_install(c(\"numpy\", \"matplotlib\", \"scipy\"))\nSi más adelante necesitas más paquetes (por ejemplo scikit-learn para la Unidad III), instálalos con py_install(\"scikit-learn\").\nEl propio R sugerirá utilizar\npy_require(c(\"numpy\", \"matplotlib\", \"scipy\"))\nen lugar de py_install, esto para mantener los paquetes.",
+    "crumbs": [
+      "Preliminares",
+      "Configuración del entorno"
+    ]
+  },
+  {
+    "objectID": "00-preliminares/configuracion-entorno.html#instalar-quarto-cli",
+    "href": "00-preliminares/configuracion-entorno.html#instalar-quarto-cli",
+    "title": "Configuración del entorno",
+    "section": "5. Instalar Quarto CLI",
+    "text": "5. Instalar Quarto CLI\nsudo pacman -S quarto-cli\nVerifica la instalación:\nquarto check",
+    "crumbs": [
+      "Preliminares",
+      "Configuración del entorno"
+    ]
+  },
+  {
+    "objectID": "00-preliminares/configuracion-entorno.html#instalar-la-extensión-tikz",
+    "href": "00-preliminares/configuracion-entorno.html#instalar-la-extensión-tikz",
+    "title": "Configuración del entorno",
+    "section": "6. Instalar la extensión TikZ",
+    "text": "6. Instalar la extensión TikZ\nEn la raíz del proyecto del libro:\nquarto add danmackinlay/quarto_tikz\nEsto crea el directorio _extensions/. Asegúrate de incluirlo en el control de versiones.",
+    "crumbs": [
+      "Preliminares",
+      "Configuración del entorno"
+    ]
+  },
+  {
+    "objectID": "00-preliminares/configuracion-entorno.html#renderizar-el-libro",
+    "href": "00-preliminares/configuracion-entorno.html#renderizar-el-libro",
+    "title": "Configuración del entorno",
+    "section": "7. Renderizar el libro",
+    "text": "7. Renderizar el libro\n# Versión estudiante\nquarto render --profile estudiante\nPara vista previa en vivo (se recarga al guardar):\nquarto preview --profile estudiante",
+    "crumbs": [
+      "Preliminares",
+      "Configuración del entorno"
+    ]
+  },
+  {
+    "objectID": "00-preliminares/configuracion-entorno.html#verificación-final",
+    "href": "00-preliminares/configuracion-entorno.html#verificación-final",
+    "title": "Configuración del entorno",
+    "section": "8. Verificación final",
+    "text": "8. Verificación final\n\n\n\nComando\nResultado esperado\n\n\n\n\nR --version\nMuestra la versión de R\n\n\nquarto check\nTodas las verificaciones en verde\n\n\nlibrary(reticulate); py_config()\nMuestra la versión de Python\n\n\nquarto render --profile estudiante\nGenera _book/ sin errores",
+    "crumbs": [
+      "Preliminares",
+      "Configuración del entorno"
+    ]
+  },
+  {
+    "objectID": "00-preliminares/configuracion-entorno.html#problemas-comunes",
+    "href": "00-preliminares/configuracion-entorno.html#problemas-comunes",
+    "title": "Configuración del entorno",
+    "section": "Problemas comunes",
+    "text": "Problemas comunes\n\n\n\n\n\n\n\n\nSíntoma\nCausa\nSolución\n\n\n\n\nreticulate no encontrado\nNo se instaló el paquete de R\ninstall.packages(\"reticulate\")\n\n\nError al ejecutar chunks de Python\nPython no configurado en reticulate\nuse_python(\"/usr/bin/python3\") o virtualenv_create(\"r-reticulate\")\n\n\nFalta numpy o matplotlib\nPaquetes de Python no instalados\npy_install(c(\"numpy\", \"matplotlib\"))\n\n\nError de extensión TikZ\nquarto_tikz no instalado\nquarto add danmackinlay/quarto_tikz\n\n\nCapítulo no encontrado al renderizar\nFalta un archivo listado en _quarto.yml\nCrear el archivo placeholder correspondiente",
+    "crumbs": [
+      "Preliminares",
+      "Configuración del entorno"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/01-conceptos-basicos.html",
+    "href": "01-unidad1/01-conceptos-basicos.html",
+    "title": "1  Conceptos básicos del análisis predictivo",
+    "section": "",
+    "text": "1.1 ¿Qué es un sistema predictivo?\nUn sistema predictivo es un conjunto de técnicas estadísticas y de aprendizaje automático que permiten estimar el valor de una variable desconocida a partir de datos históricos y variables observables.",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Conceptos básicos del análisis predictivo</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/01-conceptos-basicos.html#qué-es-un-sistema-predictivo",
+    "href": "01-unidad1/01-conceptos-basicos.html#qué-es-un-sistema-predictivo",
+    "title": "1  Conceptos básicos del análisis predictivo",
+    "section": "",
+    "text": "NotaIntuición\n\n\n\nPiensa en un sistema predictivo como un “modelo mental” que aprendemos de los datos. Si observamos suficiente historial de comportamiento de un cliente, podemos estimar la probabilidad de que compre un producto. Si observamos suficiente historial de fallas de una máquina, podemos estimar cuándo fallará la próxima vez.",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Conceptos básicos del análisis predictivo</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/01-conceptos-basicos.html#variables-aleatorias",
+    "href": "01-unidad1/01-conceptos-basicos.html#variables-aleatorias",
+    "title": "1  Conceptos básicos del análisis predictivo",
+    "section": "1.2 Variables aleatorias",
+    "text": "1.2 Variables aleatorias\nUna variable aleatoria es una función que asigna un valor numérico a cada resultado posible de un experimento aleatorio.\n\n1.2.1 Variables aleatorias discretas\nUna variable aleatoria es discreta si toma un número finito o contable de valores. Ejemplos: número de clientes que visitan una tienda en un día, número de fallas de un servidor en un mes.\n\n\n1.2.2 Variables aleatorias continuas\nUna variable aleatoria es continua si puede tomar cualquier valor dentro de un intervalo. Ejemplos: temperatura de un motor, tiempo de espera en una fila.\n\n\nCódigo\nset.seed(42)\n\n# Variable discreta: número de clientes por día (Poisson)\ndiscreta &lt;- rpois(1000, lambda = 10)\n\n# Variable continua: temperatura de un motor (Normal)\ncontinua &lt;- rnorm(1000, mean = 80, sd = 5)\n\npar(mfrow = c(1, 2))\n\n# Histograma de variable discreta\nbarplot(table(discreta), main = \"Variable discreta\\n(número de clientes)\",\n        xlab = \"Clientes por día\", ylab = \"Frecuencia\", col = \"steelblue\")\n\n# Histograma de variable continua\nhist(continua, main = \"Variable continua\\n(temperatura del motor)\",\n     xlab = \"Temperatura (°C)\", ylab = \"Frecuencia\", col = \"coral\", breaks = 20)\n\n\n\n\n\n\n\n\nFigura 1.1: Ejemplo de variable discreta (izquierda) y continua (derecha)",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Conceptos básicos del análisis predictivo</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/01-conceptos-basicos.html#variables-independientes-y-correlacionadas",
+    "href": "01-unidad1/01-conceptos-basicos.html#variables-independientes-y-correlacionadas",
+    "title": "1  Conceptos básicos del análisis predictivo",
+    "section": "1.3 Variables independientes y correlacionadas",
+    "text": "1.3 Variables independientes y correlacionadas\n\n1.3.1 Variables independientes\nDos variables \\(X\\) y \\(Y\\) son independientes si el conocimiento de una no aporta información sobre la otra:\n\\[P(X = x, Y = y) = P(X = x) \\cdot P(Y = y)\\]\n\n\n1.3.2 Variables correlacionadas\nDos variables están correlacionadas si existe una asociación estadística entre ellas. La correlación no implica causalidad.\n\n\nCódigo\nset.seed(42)\n\n# Correlación positiva\nx1 &lt;- rnorm(200, mean = 50, sd = 10)\ny1 &lt;- 0.8 * x1 + rnorm(200, mean = 0, sd = 5)\n\n# Correlación negativa\nx2 &lt;- rnorm(200, mean = 50, sd = 10)\ny2 &lt;- -0.6 * x2 + rnorm(200, mean = 0, sd = 8)\n\npar(mfrow = c(1, 2))\nplot(x1, y1, main = paste(\"Correlación positiva (r =\", round(cor(x1, y1), 2), \")\"),\n     xlab = \"X\", ylab = \"Y\", pch = 19, col = \"steelblue\")\nabline(lm(y1 ~ x1), col = \"red\", lwd = 2)\n\nplot(x2, y2, main = paste(\"Correlación negativa (r =\", round(cor(x2, y2), 2), \")\"),\n     xlab = \"X\", ylab = \"Y\", pch = 19, col = \"coral\")\nabline(lm(y2 ~ x2), col = \"red\", lwd = 2)\n\n\n\n\n\n\n\n\nFigura 1.2: Correlación positiva (izquierda) y correlación negativa (derecha)\n\n\n\n\n\n\n\n1.3.3 Influencia causal y correlación\nLa correlación indica que dos variables varían juntas. La causalidad indica que una variable produce un cambio en la otra. Un sistema predictivo puede explotar la correlación para predecir, pero no necesariamente implica que exista una relación causal.",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Conceptos básicos del análisis predictivo</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/01-conceptos-basicos.html#espacios-muestrales-y-eventos",
+    "href": "01-unidad1/01-conceptos-basicos.html#espacios-muestrales-y-eventos",
+    "title": "1  Conceptos básicos del análisis predictivo",
+    "section": "1.4 Espacios muestrales y eventos",
+    "text": "1.4 Espacios muestrales y eventos\nEl espacio muestral \\(\\Omega\\) es el conjunto de todos los resultados posibles de un experimento aleatorio. Un evento \\(A\\) es un subconjunto del espacio muestral.\n\n1.4.1 Relaciones entre eventos\n\nUnión \\(A \\cup B\\): ocurre \\(A\\) o \\(B\\) (o ambos)\nIntersección \\(A \\cap B\\): ocurren \\(A\\) y \\(B\\) simultáneamente\nComplemento \\(A^c\\): no ocurre \\(A\\)\nEventos mutuamente excluyentes: \\(A \\cap B = \\emptyset\\)",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Conceptos básicos del análisis predictivo</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/01-conceptos-basicos.html#medida-de-probabilidad",
+    "href": "01-unidad1/01-conceptos-basicos.html#medida-de-probabilidad",
+    "title": "1  Conceptos básicos del análisis predictivo",
+    "section": "1.5 Medida de probabilidad",
+    "text": "1.5 Medida de probabilidad\nUna medida de probabilidad \\(P\\) asigna a cada evento \\(A\\) un número entre 0 y 1, cumpliendo:\n\n\\(P(\\Omega) = 1\\)\n\\(P(A) \\geq 0\\) para todo evento \\(A\\)\nSi \\(A\\) y \\(B\\) son mutuamente excluyentes, \\(P(A \\cup B) = P(A) + P(B)\\)\n\n\n1.5.1 Ejemplo con código\n\n\nCódigo\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nnp.random.seed(42)\nlanzamientos = np.random.choice(['cara', 'cruz'], size=1000)\n\n# Frecuencia relativa acumulada de 'cara'\nes_cara = (lanzamientos == 'cara').astype(int)\nfrecuencia_acumulada = np.cumsum(es_cara) / np.arange(1, len(es_cara) + 1)\n\nplt.plot(frecuencia_acumulada)\nplt.axhline(y=0.5, color='red', linestyle='--', label='Probabilidad teórica (0.5)')\nplt.xlabel('Número de lanzamientos')\nplt.ylabel('Frecuencia relativa de cara')\nplt.title('Ley de los grandes números')\nplt.legend()\nplt.show()\n\n\n\n\n\nEstimación empírica de probabilidad con 1000 lanzamientos",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Conceptos básicos del análisis predictivo</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/01-conceptos-basicos.html#distribuciones-probabilísticas",
+    "href": "01-unidad1/01-conceptos-basicos.html#distribuciones-probabilísticas",
+    "title": "1  Conceptos básicos del análisis predictivo",
+    "section": "1.6 Distribuciones probabilísticas",
+    "text": "1.6 Distribuciones probabilísticas\nLas distribuciones probabilísticas describen cómo se distribuyen los valores de una variable aleatoria. A continuación se presentan las más utilizadas en sistemas predictivos.\n\n1.6.1 Bernoulli\nModela un experimento con dos resultados posibles (éxito/fracaso) con probabilidad \\(p\\) de éxito.\n\n\nCódigo\nbarplot(c(0.7, 0.3), names.arg = c(\"0 (fracaso)\", \"1 (éxito)\"),\n        main = \"Distribución Bernoulli (p = 0.3)\",\n        ylab = \"Probabilidad\", col = c(\"gray\", \"steelblue\"))\n\n\n\n\n\nDistribución Bernoulli con p = 0.3\n\n\n\n\n\n\n1.6.2 Binomial\nModela el número de éxitos en \\(n\\) ensayos independientes con probabilidad \\(p\\) de éxito.\n\n\nCódigo\nx &lt;- 0:10\nbarplot(dbinom(x, size = 10, prob = 0.3), names.arg = x,\n        main = \"Distribución Binomial (n = 10, p = 0.3)\",\n        xlab = \"Número de éxitos\", ylab = \"Probabilidad\", col = \"steelblue\")\n\n\n\n\n\nDistribución Binomial con n = 10, p = 0.3\n\n\n\n\n\n\n1.6.3 Poisson\nModela el número de eventos que ocurren en un intervalo de tiempo o espacio, con tasa \\(\\lambda\\).\n\n\nCódigo\nx &lt;- 0:15\nbarplot(dpois(x, lambda = 3), names.arg = x,\n        main = \"Distribución Poisson (λ = 3)\",\n        xlab = \"Número de eventos\", ylab = \"Probabilidad\", col = \"coral\")\n\n\n\n\n\nDistribución Poisson con λ = 3\n\n\n\n\n\n\n1.6.4 Normal\nLa distribución normal es la base de gran parte de la inferencia estadística.\n\n\n\nCurva de densidad normal estándar\n\n\n\n\nCódigo\nx &lt;- seq(-4, 4, length.out = 200)\nplot(x, dnorm(x, mean = 0, sd = 1), type = \"l\", lwd = 2, col = \"steelblue\",\n     main = \"Distribución Normal (μ = 0, σ = 1)\",\n     xlab = \"x\", ylab = \"Densidad\")\n\n\n\n\n\nDistribución Normal con μ = 0, σ = 1\n\n\n\n\n\n\n1.6.5 Exponencial\nModela el tiempo entre eventos en un proceso de Poisson, con tasa \\(\\lambda\\).\n\n\nCódigo\nx &lt;- seq(0, 5, length.out = 200)\nplot(x, dexp(x, rate = 1), type = \"l\", lwd = 2, col = \"coral\",\n     main = \"Distribución Exponencial (λ = 1)\",\n     xlab = \"x\", ylab = \"Densidad\")\n\n\n\n\n\nDistribución Exponencial con λ = 1\n\n\n\n\n\n\n1.6.6 Gamma\nGeneraliza la distribución exponencial; modela tiempos de espera hasta el \\(k\\)-ésimo evento.\n\n\nCódigo\nx &lt;- seq(0, 10, length.out = 200)\nplot(x, dgamma(x, shape = 2, rate = 1), type = \"l\", lwd = 2, col = \"steelblue\",\n     main = \"Distribución Gamma (forma = 2, tasa = 1)\",\n     xlab = \"x\", ylab = \"Densidad\")\n\n\n\n\n\nDistribución Gamma con forma = 2, tasa = 1\n\n\n\n\n\n\n1.6.7 Beta\nModela variables continuas en el intervalo \\([0, 1]\\), útil para modelar probabilidades.\n\n\nCódigo\nx &lt;- seq(0, 1, length.out = 200)\nplot(x, dbeta(x, shape1 = 2, shape2 = 5), type = \"l\", lwd = 2, col = \"coral\",\n     main = \"Distribución Beta (α = 2, β = 5)\",\n     xlab = \"x\", ylab = \"Densidad\")\n\n\n\n\n\nDistribución Beta con α = 2, β = 5\n\n\n\n\n\n\n1.6.8 Categórica y Multinomial\nLa categórica modela una variable con \\(k\\) categorías mutuamente excluyentes. La multinomial generaliza la binomial a \\(k\\) categorías.\n\n\nCódigo\nbarplot(c(0.2, 0.5, 0.3), names.arg = c(\"A\", \"B\", \"C\"),\n        main = \"Distribución Categórica\",\n        ylab = \"Probabilidad\", col = c(\"steelblue\", \"coral\", \"gray\"))\n\n\n\n\n\nDistribución Categórica con probabilidades (0.2, 0.5, 0.3)\n\n\n\n\n\n\n1.6.9 Dirichlet\nGeneraliza la distribución Beta a múltiples categorías; útil como distribución previa en modelos de temas.\n\n\nCódigo\nlibrary(MCMCpack)\n\n\nCargando paquete requerido: coda\n\n\nCargando paquete requerido: MASS\n\n\n##\n## Markov Chain Monte Carlo Package (MCMCpack)\n\n\n## Copyright (C) 2003-2026 Andrew D. Martin, Kevin M. Quinn, and Jong Hee Park\n\n\n##\n## Support provided by the U.S. National Science Foundation\n\n\n## (Grants SES-0350646 and SES-0350613)\n##\n\n\nCódigo\nset.seed(42)\nmuestras &lt;- rdirichlet(1000, alpha = c(1, 1, 1))\nbarplot(colMeans(muestras), names.arg = c(\"A\", \"B\", \"C\"),\n        main = \"Media de muestras Dirichlet(1, 1, 1)\",\n        ylab = \"Proporción media\", col = c(\"steelblue\", \"coral\", \"gray\"))\n\n\n\n\n\nMuestras de una distribución Dirichlet(1, 1, 1)",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Conceptos básicos del análisis predictivo</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/01-conceptos-basicos.html#ejercicios",
+    "href": "01-unidad1/01-conceptos-basicos.html#ejercicios",
+    "title": "1  Conceptos básicos del análisis predictivo",
+    "section": "1.7 Ejercicios",
+    "text": "1.7 Ejercicios",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Conceptos básicos del análisis predictivo</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/02-variables-aleatorias.html",
+    "href": "01-unidad1/02-variables-aleatorias.html",
+    "title": "2  Variables aleatorias y espacios muestrales",
+    "section": "",
+    "text": "2.1 ¿Qué es una variable aleatoria?\nUna variable aleatoria es una función que asigna un valor numérico a cada resultado posible de un experimento aleatorio. Formalmente, si \\(\\Omega\\) es el espacio muestral, una variable aleatoria \\(X\\) es una función \\(X: \\Omega \\to \\mathbb{R}\\).",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/02-variables-aleatorias.html#qué-es-una-variable-aleatoria",
+    "href": "01-unidad1/02-variables-aleatorias.html#qué-es-una-variable-aleatoria",
+    "title": "2  Variables aleatorias y espacios muestrales",
+    "section": "",
+    "text": "NotaIntuición\n\n\n\nPiensa en lanzar un dado. El espacio muestral es \\(\\Omega = \\{1, 2, 3, 4, 5, 6\\}\\). Una variable aleatoria podría ser \\(X =\\) “número que sale”. Otra podría ser \\(Y =\\) “1 si sale par, 0 si sale impar”. Ambas asignan un número a cada resultado posible.",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/02-variables-aleatorias.html#espacios-muestrales",
+    "href": "01-unidad1/02-variables-aleatorias.html#espacios-muestrales",
+    "title": "2  Variables aleatorias y espacios muestrales",
+    "section": "2.2 Espacios muestrales",
+    "text": "2.2 Espacios muestrales\nEl espacio muestral \\(\\Omega\\) es el conjunto de todos los resultados posibles de un experimento aleatorio.\n\n2.2.1 Tipos de espacios muestrales\n\nDiscreto: el conjunto de resultados es finito o contable. Ejemplo: lanzar un dado, \\(\\Omega = \\{1, 2, 3, 4, 5, 6\\}\\).\nContinuo: el conjunto de resultados es un intervalo de números reales. Ejemplo: tiempo de espera en una fila, \\(\\Omega = [0, \\infty)\\).\n\n\n\nCódigo\npar(mfrow = c(1, 2))\n\n# Espacio discreto: lanzamiento de un dado\nplot(1:6, rep(0.5, 6), pch = 19, cex = 2, col = \"steelblue\",\n     xlim = c(0.5, 6.5), ylim = c(0, 1),\n     main = \"Espacio muestral discreto\\n(lanzamiento de un dado)\",\n     xlab = \"Resultado\", ylab = \"\")\ntext(1:6, rep(0.7, 6), labels = 1:6, cex = 1.2)\n\n# Espacio continuo: tiempo de espera\nx &lt;- seq(0, 5, length.out = 200)\nplot(x, dexp(x, rate = 1), type = \"l\", lwd = 2, col = \"coral\",\n     main = \"Espacio muestral continuo\\n(tiempo de espera)\",\n     xlab = \"Tiempo (min)\", ylab = \"Densidad\")\n\n\n\n\n\n\n\n\nFigura 2.1: Espacio muestral discreto (izquierda) y continuo (derecha)",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/02-variables-aleatorias.html#eventos",
+    "href": "01-unidad1/02-variables-aleatorias.html#eventos",
+    "title": "2  Variables aleatorias y espacios muestrales",
+    "section": "2.3 Eventos",
+    "text": "2.3 Eventos\nUn evento \\(A\\) es un subconjunto del espacio muestral: \\(A \\subseteq \\Omega\\).\n\n2.3.1 Operaciones entre eventos\n\n\n\nOperación\nNotación\nSignificado\n\n\n\n\nUnión\n\\(A \\cup B\\)\nOcurre \\(A\\) o \\(B\\) (o ambos)\n\n\nIntersección\n\\(A \\cap B\\)\nOcurren \\(A\\) y \\(B\\) simultáneamente\n\n\nComplemento\n\\(A^c\\)\nNo ocurre \\(A\\)\n\n\nDiferencia\n\\(A \\setminus B\\)\nOcurre \\(A\\) pero no \\(B\\)\n\n\n\n\n\n2.3.2 Eventos mutuamente excluyentes\nDos eventos \\(A\\) y \\(B\\) son mutuamente excluyentes si no pueden ocurrir simultáneamente: \\(A \\cap B = \\emptyset\\).\n\n\nCódigo\n# Diagrama de Venn simple con R base\nplot(0, 0, type = \"n\", xlim = c(-2, 2), ylim = c(-1.5, 1.5),\n     asp = 1, axes = FALSE, xlab = \"\", ylab = \"\",\n     main = \"Unión e intersección de eventos\")\n\n# Círculo A\ntheta &lt;- seq(0, 2*pi, length.out = 100)\npolygon(cos(theta) - 0.5, sin(theta), col = rgb(0.2, 0.4, 0.8, 0.4), border = \"steelblue\", lwd = 2)\n\n# Círculo B\npolygon(cos(theta) + 0.5, sin(theta), col = rgb(0.8, 0.3, 0.3, 0.4), border = \"coral\", lwd = 2)\n\n# Etiquetas\ntext(-1.2, 0.8, \"A\", cex = 1.5, font = 2)\ntext(1.2, 0.8, \"B\", cex = 1.5, font = 2)\ntext(0, -1.2, \"A ∪ B (unión)\", cex = 1.1)\ntext(0, 1.2, \"A ∩ B (intersección)\", cex = 1.1)\n\n\n\n\n\n\n\n\nFigura 2.2: Diagrama de Venn: unión e intersección de eventos",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/02-variables-aleatorias.html#variables-aleatorias-discretas-y-continuas",
+    "href": "01-unidad1/02-variables-aleatorias.html#variables-aleatorias-discretas-y-continuas",
+    "title": "2  Variables aleatorias y espacios muestrales",
+    "section": "2.4 Variables aleatorias discretas y continuas",
+    "text": "2.4 Variables aleatorias discretas y continuas\n\n2.4.1 Variables aleatorias discretas\nUna variable aleatoria es discreta si toma un número finito o contable de valores. Se describe mediante una función de probabilidad \\(P(X = x)\\).\nEjemplo: lanzar una moneda 3 veces. \\(X =\\) número de caras.\n\n\nCódigo\nx &lt;- 0:3\nprob &lt;- dbinom(x, size = 3, prob = 0.5)\nbarplot(prob, names.arg = x, col = \"steelblue\",\n        main = \"Distribución Binomial (n = 3, p = 0.5)\",\n        xlab = \"Número de caras\", ylab = \"Probabilidad\")\n\n\n\n\n\n\n\n\nFigura 2.3: Función de probabilidad de X = número de caras en 3 lanzamientos\n\n\n\n\n\n\n\n2.4.2 Variables aleatorias continuas\nUna variable aleatoria es continua si puede tomar cualquier valor dentro de un intervalo. Se describe mediante una función de densidad \\(f(x)\\), y la probabilidad se calcula como el área bajo la curva:\n\\[P(a \\leq X \\leq b) = \\int_a^b f(x) \\, dx\\]\n\n\nCódigo\nx &lt;- seq(-4, 4, length.out = 200)\nplot(x, dnorm(x), type = \"l\", lwd = 2, col = \"steelblue\",\n     main = \"Densidad Normal Estándar\",\n     xlab = \"x\", ylab = \"f(x)\")\npolygon(c(-1, x[x &gt;= -1 & x &lt;= 1], 1), c(0, dnorm(x[x &gt;= -1 & x &lt;= 1]), 0),\n        col = rgb(0.2, 0.4, 0.8, 0.3), border = NA)\ntext(0, 0.2, \"P(-1 ≤ X ≤ 1) ≈ 0.68\", cex = 1.1)\n\n\n\n\n\n\n\n\nFigura 2.4: Función de densidad de una variable normal estándar\n\n\n\n\n\n\n\n2.4.3 Variables aleatorias mixtas\nUna variable aleatoria puede ser mixta: tiene una parte discreta y una parte continua. Ejemplo: el tiempo de espera en una fila donde hay una probabilidad \\(p\\) de que el servicio sea inmediato (tiempo 0) y una probabilidad \\(1-p\\) de esperar un tiempo continuo.",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/02-variables-aleatorias.html#medida-de-probabilidad",
+    "href": "01-unidad1/02-variables-aleatorias.html#medida-de-probabilidad",
+    "title": "2  Variables aleatorias y espacios muestrales",
+    "section": "2.5 Medida de probabilidad",
+    "text": "2.5 Medida de probabilidad\nUna medida de probabilidad \\(P\\) asigna a cada evento \\(A\\) un número entre 0 y 1, cumpliendo los axiomas de Kolmogorov:\n\nNo negatividad: \\(P(A) \\geq 0\\) para todo evento \\(A\\)\nNormalización: \\(P(\\Omega) = 1\\)\nAditividad: si \\(A\\) y \\(B\\) son mutuamente excluyentes, \\(P(A \\cup B) = P(A) + P(B)\\)\n\n\n2.5.1 Propiedades derivadas\n\n\\(P(\\emptyset) = 0\\)\n\\(P(A^c) = 1 - P(A)\\)\n\\(P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\)\nSi \\(A \\subseteq B\\), entonces \\(P(A) \\leq P(B)\\)\n\n\n\n2.5.2 Ejemplo con código\n\n\nCódigo\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nnp.random.seed(42)\nlanzamientos = np.random.choice(['cara', 'cruz'], size=1000)\n\nes_cara = (lanzamientos == 'cara').astype(int)\nfrecuencia_acumulada = np.cumsum(es_cara) / np.arange(1, len(es_cara) + 1)\n\nplt.plot(frecuencia_acumulada)\nplt.axhline(y=0.5, color='red', linestyle='--', label='Probabilidad teórica (0.5)')\nplt.xlabel('Número de lanzamientos')\nplt.ylabel('Frecuencia relativa de cara')\nplt.title('Ley de los grandes números')\nplt.legend()\nplt.show()\n\n\n\n\n\nEstimación empírica de probabilidad con 1000 lanzamientos",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/02-variables-aleatorias.html#relaciones-entre-eventos",
+    "href": "01-unidad1/02-variables-aleatorias.html#relaciones-entre-eventos",
+    "title": "2  Variables aleatorias y espacios muestrales",
+    "section": "2.6 Relaciones entre eventos",
+    "text": "2.6 Relaciones entre eventos\n\n2.6.1 Probabilidad condicional\nLa probabilidad condicional de \\(A\\) dado \\(B\\) es:\n\\[P(A | B) = \\frac{P(A \\cap B)}{P(B)}, \\quad P(B) &gt; 0\\]\n\n\n2.6.2 Independencia\nDos eventos \\(A\\) y \\(B\\) son independientes si:\n\\[P(A \\cap B) = P(A) \\cdot P(B)\\]\nEquivalentemente, \\(P(A | B) = P(A)\\).\n\n\n2.6.3 Ejemplo con código\n\n\nCódigo\nset.seed(42)\n\n# Simular 10000 lanzamientos de dos monedas\nn &lt;- 10000\nmoneda1 &lt;- sample(c(\"cara\", \"cruz\"), n, replace = TRUE)\nmoneda2 &lt;- sample(c(\"cara\", \"cruz\"), n, replace = TRUE)\n\n# Frecuencias\np_cara1 &lt;- mean(moneda1 == \"cara\")\np_cara2 &lt;- mean(moneda2 == \"cara\")\np_ambas &lt;- mean(moneda1 == \"cara\" & moneda2 == \"cara\")\n\ncat(\"P(cara en moneda 1) =\", p_cara1, \"\\n\")\n\n\nP(cara en moneda 1) = 0.5016 \n\n\nCódigo\ncat(\"P(cara en moneda 2) =\", p_cara2, \"\\n\")\n\n\nP(cara en moneda 2) = 0.5035 \n\n\nCódigo\ncat(\"P(cara en ambas)   =\", p_ambas, \"\\n\")\n\n\nP(cara en ambas)   = 0.2578 \n\n\nCódigo\ncat(\"P(cara1) * P(cara2) =\", p_cara1 * p_cara2, \"\\n\")\n\n\nP(cara1) * P(cara2) = 0.2525556 \n\n\nCódigo\ncat(\"¿Independientes?    =\", abs(p_ambas - p_cara1 * p_cara2) &lt; 0.02, \"\\n\")\n\n\n¿Independientes?    = TRUE",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/02-variables-aleatorias.html#variables-independientes-y-correlacionadas",
+    "href": "01-unidad1/02-variables-aleatorias.html#variables-independientes-y-correlacionadas",
+    "title": "2  Variables aleatorias y espacios muestrales",
+    "section": "2.7 Variables independientes y correlacionadas",
+    "text": "2.7 Variables independientes y correlacionadas\n\n2.7.1 Variables independientes\nDos variables \\(X\\) y \\(Y\\) son independientes si el conocimiento de una no aporta información sobre la otra:\n\\[P(X = x, Y = y) = P(X = x) \\cdot P(Y = y)\\]\n\n\n2.7.2 Variables correlacionadas\nDos variables están correlacionadas si existe una asociación estadística entre ellas. La correlación no implica causalidad.\n\n\nCódigo\nset.seed(42)\n\nx1 &lt;- rnorm(200, mean = 50, sd = 10)\ny1 &lt;- 0.8 * x1 + rnorm(200, mean = 0, sd = 5)\n\nx2 &lt;- rnorm(200, mean = 50, sd = 10)\ny2 &lt;- -0.6 * x2 + rnorm(200, mean = 0, sd = 8)\n\npar(mfrow = c(1, 2))\nplot(x1, y1, main = paste(\"Correlación positiva (r =\", round(cor(x1, y1), 2), \")\"),\n     xlab = \"X\", ylab = \"Y\", pch = 19, col = \"steelblue\")\nabline(lm(y1 ~ x1), col = \"red\", lwd = 2)\n\nplot(x2, y2, main = paste(\"Correlación negativa (r =\", round(cor(x2, y2), 2), \")\"),\n     xlab = \"X\", ylab = \"Y\", pch = 19, col = \"coral\")\nabline(lm(y2 ~ x2), col = \"red\", lwd = 2)\n\n\n\n\n\n\n\n\nFigura 2.5: Correlación positiva (izquierda) y correlación negativa (derecha)\n\n\n\n\n\n\n\n2.7.3 Influencia causal y correlación\nLa correlación indica que dos variables varían juntas. La causalidad indica que una variable produce un cambio en la otra. Un sistema predictivo puede explotar la correlación para predecir, pero no necesariamente implica que exista una relación causal.\n\n\nCódigo\nset.seed(42)\ntemperatura &lt;- seq(15, 35, length.out = 100)\nhelado &lt;- 50 + 3 * temperatura + rnorm(100, 0, 5)\nahogamientos &lt;- 10 + 2 * temperatura + rnorm(100, 0, 3)\n\nplot(helado, ahogamientos, pch = 19, col = \"steelblue\",\n     main = \"Correlación sin causalidad\",\n     xlab = \"Consumo de helado\", ylab = \"Ahogamientos\")\nabline(lm(ahogamientos ~ helado), col = \"red\", lwd = 2)\ntext(mean(helado), max(ahogamientos), \"Ambos aumentan con la temperatura\", cex = 0.9, col = \"darkred\")\n\n\n\n\n\n\n\n\nFigura 2.6: Correlación sin causalidad: consumo de helado y ahogamientos",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/02-variables-aleatorias.html#resumen",
+    "href": "01-unidad1/02-variables-aleatorias.html#resumen",
+    "title": "2  Variables aleatorias y espacios muestrales",
+    "section": "2.8 Resumen",
+    "text": "2.8 Resumen\n\n\n\n\n\n\n\nConcepto\nDefinición\n\n\n\n\nVariable aleatoria\nFunción que asigna un valor numérico a cada resultado posible\n\n\nEspacio muestral\nConjunto de todos los resultados posibles\n\n\nEvento\nSubconjunto del espacio muestral\n\n\nMedida de probabilidad\nFunción que asigna probabilidades a eventos, cumpliendo los axiomas de Kolmogorov\n\n\nProbabilidad condicional\n\\(P(A|B) = P(A \\cap B) / P(B)\\)\n\n\nIndependencia\n\\(P(A \\cap B) = P(A) \\cdot P(B)\\)\n\n\nCorrelación\nAsociación estadística entre dos variables (no implica causalidad)",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/02-variables-aleatorias.html#ejercicios",
+    "href": "01-unidad1/02-variables-aleatorias.html#ejercicios",
+    "title": "2  Variables aleatorias y espacios muestrales",
+    "section": "2.9 Ejercicios",
+    "text": "2.9 Ejercicios",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/03-distribuciones-probabilisticas.html",
+    "href": "01-unidad1/03-distribuciones-probabilisticas.html",
+    "title": "3  Distribuciones probabilísticas",
+    "section": "",
+    "text": "3.1 ¿Qué es una distribución probabilística?\nUna distribución probabilística describe cómo se distribuyen los valores de una variable aleatoria. Para variables discretas, se describe mediante una función de probabilidad \\(P(X = x)\\). Para variables continuas, mediante una función de densidad \\(f(x)\\).",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Distribuciones probabilísticas</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/03-distribuciones-probabilisticas.html#qué-es-una-distribución-probabilística",
+    "href": "01-unidad1/03-distribuciones-probabilisticas.html#qué-es-una-distribución-probabilística",
+    "title": "3  Distribuciones probabilísticas",
+    "section": "",
+    "text": "NotaIntuición\n\n\n\nPiensa en una distribución como un “mapa de frecuencias” que nos dice qué valores son más probables. Si lanzamos un dado muchas veces, cada cara aparece aproximadamente 1/6 de las veces; esa es su distribución. Si medimos la temperatura de un motor muchas veces, los valores se concentran alrededor de una media con cierta dispersión; esa es su distribución.",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Distribuciones probabilísticas</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/03-distribuciones-probabilisticas.html#distribuciones-discretas",
+    "href": "01-unidad1/03-distribuciones-probabilisticas.html#distribuciones-discretas",
+    "title": "3  Distribuciones probabilísticas",
+    "section": "3.2 Distribuciones discretas",
+    "text": "3.2 Distribuciones discretas\n\n3.2.1 Bernoulli\nModela un experimento con dos resultados posibles (éxito/fracaso) con probabilidad \\(p\\) de éxito.\n\\[P(X = 1) = p, \\quad P(X = 0) = 1 - p\\]\n\n\nCódigo\nbarplot(c(0.7, 0.3), names.arg = c(\"0 (fracaso)\", \"1 (éxito)\"),\n        main = \"Distribución Bernoulli (p = 0.3)\",\n        ylab = \"Probabilidad\", col = c(\"gray\", \"steelblue\"))\n\n\n\n\n\n\n\n\nFigura 3.1: Distribución Bernoulli con p = 0.3\n\n\n\n\n\n\n\n3.2.2 Binomial\nModela el número de éxitos en \\(n\\) ensayos independientes con probabilidad \\(p\\) de éxito.\n\\[P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}\\]\n\n\nCódigo\nx &lt;- 0:10\nbarplot(dbinom(x, size = 10, prob = 0.3), names.arg = x,\n        main = \"Distribución Binomial (n = 10, p = 0.3)\",\n        xlab = \"Número de éxitos\", ylab = \"Probabilidad\", col = \"steelblue\")\n\n\n\n\n\n\n\n\nFigura 3.2: Distribución Binomial con n = 10, p = 0.3\n\n\n\n\n\n\n\n3.2.3 Poisson\nModela el número de eventos que ocurren en un intervalo de tiempo o espacio, con tasa \\(\\lambda\\).\n\\[P(X = k) = \\frac{\\lambda^k e^{-\\lambda}}{k!}\\]\n\n\nCódigo\nx &lt;- 0:15\nbarplot(dpois(x, lambda = 3), names.arg = x,\n        main = \"Distribución Poisson (λ = 3)\",\n        xlab = \"Número de eventos\", ylab = \"Probabilidad\", col = \"coral\")\n\n\n\n\n\n\n\n\nFigura 3.3: Distribución Poisson con λ = 3\n\n\n\n\n\n\n\n3.2.4 Categórica\nModela una variable con \\(k\\) categorías mutuamente excluyentes, cada una con probabilidad \\(p_i\\).\n\\[P(X = i) = p_i, \\quad \\sum_{i=1}^k p_i = 1\\]\n\n\nCódigo\nbarplot(c(0.2, 0.5, 0.3), names.arg = c(\"A\", \"B\", \"C\"),\n        main = \"Distribución Categórica\",\n        ylab = \"Probabilidad\", col = c(\"steelblue\", \"coral\", \"gray\"))\n\n\n\n\n\n\n\n\nFigura 3.4: Distribución Categórica con probabilidades (0.2, 0.5, 0.3)\n\n\n\n\n\n\n\n3.2.5 Multinomial\nGeneraliza la binomial a \\(k\\) categorías. Modela el número de ocurrencias de cada categoría en \\(n\\) ensayos independientes.\n\\[P(X_1 = k_1, \\dots, X_m = k_m) = \\frac{n!}{k_1! \\cdots k_m!} p_1^{k_1} \\cdots p_m^{k_m}\\]\n\n\nCódigo\nset.seed(42)\nmuestras &lt;- rmultinom(100, size = 20, prob = c(0.2, 0.5, 0.3))\nbarplot(rowMeans(muestras), names.arg = c(\"A\", \"B\", \"C\"),\n        main = \"Media de 100 muestras Multinomial(20, (0.2, 0.5, 0.3))\",\n        ylab = \"Conteo medio\", col = c(\"steelblue\", \"coral\", \"gray\"))\n\n\n\n\n\n\n\n\nFigura 3.5: Muestras de una distribución Multinomial(n = 20, p = (0.2, 0.5, 0.3))",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Distribuciones probabilísticas</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/03-distribuciones-probabilisticas.html#distribuciones-continuas",
+    "href": "01-unidad1/03-distribuciones-probabilisticas.html#distribuciones-continuas",
+    "title": "3  Distribuciones probabilísticas",
+    "section": "3.3 Distribuciones continuas",
+    "text": "3.3 Distribuciones continuas\n\n3.3.1 Normal\nLa distribución normal es la base de gran parte de la inferencia estadística. Se caracteriza por su media \\(\\mu\\) y desviación estándar \\(\\sigma\\).\n\\[f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}\\]\n\n\n\nCurva de densidad normal estándar\n\n\n\n\nCódigo\nx &lt;- seq(-4, 4, length.out = 200)\nplot(x, dnorm(x, mean = 0, sd = 1), type = \"l\", lwd = 2, col = \"steelblue\",\n     main = \"Distribución Normal (μ = 0, σ = 1)\",\n     xlab = \"x\", ylab = \"Densidad\")\n\n\n\n\n\n\n\n\nFigura 3.6: Distribución Normal con μ = 0, σ = 1\n\n\n\n\n\n\n\n3.3.2 Exponencial\nModela el tiempo entre eventos en un proceso de Poisson, con tasa \\(\\lambda\\).\n\\[f(x) = \\lambda e^{-\\lambda x}, \\quad x \\geq 0\\]\n\n\nCódigo\nx &lt;- seq(0, 5, length.out = 200)\nplot(x, dexp(x, rate = 1), type = \"l\", lwd = 2, col = \"coral\",\n     main = \"Distribución Exponencial (λ = 1)\",\n     xlab = \"x\", ylab = \"Densidad\")\n\n\n\n\n\n\n\n\nFigura 3.7: Distribución Exponencial con λ = 1\n\n\n\n\n\n\n\n3.3.3 Gamma\nGeneraliza la distribución exponencial; modela tiempos de espera hasta el \\(k\\)-ésimo evento.\n\\[f(x) = \\frac{\\lambda^k x^{k-1} e^{-\\lambda x}}{\\Gamma(k)}, \\quad x &gt; 0\\]\n\n\nCódigo\nx &lt;- seq(0, 10, length.out = 200)\nplot(x, dgamma(x, shape = 2, rate = 1), type = \"l\", lwd = 2, col = \"steelblue\",\n     main = \"Distribución Gamma (forma = 2, tasa = 1)\",\n     xlab = \"x\", ylab = \"Densidad\")\n\n\n\n\n\n\n\n\nFigura 3.8: Distribución Gamma con forma = 2, tasa = 1\n\n\n\n\n\n\n\n3.3.4 Beta\nModela variables continuas en el intervalo \\([0, 1]\\), útil para modelar probabilidades.\n\\[f(x) = \\frac{x^{\\alpha-1}(1-x)^{\\beta-1}}{B(\\alpha, \\beta)}, \\quad 0 &lt; x &lt; 1\\]\n\n\nCódigo\nx &lt;- seq(0, 1, length.out = 200)\nplot(x, dbeta(x, shape1 = 2, shape2 = 5), type = \"l\", lwd = 2, col = \"coral\",\n     main = \"Distribución Beta (α = 2, β = 5)\",\n     xlab = \"x\", ylab = \"Densidad\")\n\n\n\n\n\n\n\n\nFigura 3.9: Distribución Beta con α = 2, β = 5\n\n\n\n\n\n\n\n3.3.5 Dirichlet\nGeneraliza la distribución Beta a múltiples categorías; útil como distribución previa en modelos de temas.\n\n\nCódigo\nlibrary(MCMCpack)\n\n\nCargando paquete requerido: coda\n\n\nCargando paquete requerido: MASS\n\n\n##\n## Markov Chain Monte Carlo Package (MCMCpack)\n\n\n## Copyright (C) 2003-2026 Andrew D. Martin, Kevin M. Quinn, and Jong Hee Park\n\n\n##\n## Support provided by the U.S. National Science Foundation\n\n\n## (Grants SES-0350646 and SES-0350613)\n##\n\n\nCódigo\nset.seed(42)\nmuestras &lt;- rdirichlet(1000, alpha = c(1, 1, 1))\nbarplot(colMeans(muestras), names.arg = c(\"A\", \"B\", \"C\"),\n        main = \"Media de muestras Dirichlet(1, 1, 1)\",\n        ylab = \"Proporción media\", col = c(\"steelblue\", \"coral\", \"gray\"))\n\n\n\n\n\n\n\n\nFigura 3.10: Muestras de una distribución Dirichlet(1, 1, 1)",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Distribuciones probabilísticas</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/03-distribuciones-probabilisticas.html#comparación-de-distribuciones",
+    "href": "01-unidad1/03-distribuciones-probabilisticas.html#comparación-de-distribuciones",
+    "title": "3  Distribuciones probabilísticas",
+    "section": "3.4 Comparación de distribuciones",
+    "text": "3.4 Comparación de distribuciones\n\n3.4.1 Discretas vs. continuas\n\n\n\n\n\n\n\n\nCaracterística\nDiscretas\nContinuas\n\n\n\n\nValores posibles\nFinitos o contables\nIntervalos de números reales\n\n\nFunción característica\nFunción de probabilidad \\(P(X = x)\\)\nFunción de densidad \\(f(x)\\)\n\n\nProbabilidad puntual\n\\(P(X = x) &gt; 0\\)\n\\(P(X = x) = 0\\)\n\n\nCálculo de probabilidad\nSuma\nIntegral\n\n\n\n\n\n3.4.2 Ejemplo comparativo con código\n\n\nCódigo\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy import stats\n\nfig, axes = plt.subplots(1, 2, figsize=(10, 4))\n\n# Discreta: Binomial\nx_bin = np.arange(0, 21)\naxes[0].bar(x_bin, stats.binom.pmf(x_bin, 20, 0.4), color='steelblue')\naxes[0].set_title('Binomial (n=20, p=0.4)')\naxes[0].set_xlabel('k')\naxes[0].set_ylabel('P(X = k)')\n\n# Continua: Normal\nx_norm = np.linspace(-4, 4, 200)\naxes[1].plot(x_norm, stats.norm.pdf(x_norm, 0, 1), color='coral', lw=2)\naxes[1].set_title('Normal (μ=0, σ=1)')\naxes[1].set_xlabel('x')\naxes[1].set_ylabel('f(x)')\n\nplt.tight_layout()\nplt.show()\n\n\n\n\n\nComparación visual: Binomial (discreta) vs Normal (continua)",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Distribuciones probabilísticas</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/03-distribuciones-probabilisticas.html#propiedades-de-las-distribuciones",
+    "href": "01-unidad1/03-distribuciones-probabilisticas.html#propiedades-de-las-distribuciones",
+    "title": "3  Distribuciones probabilísticas",
+    "section": "3.5 Propiedades de las distribuciones",
+    "text": "3.5 Propiedades de las distribuciones\n\n3.5.1 Media y varianza\n\n\n\n\n\n\n\n\nDistribución\nMedia\nVarianza\n\n\n\n\nBernoulli\\((p)\\)\n\\(p\\)\n\\(p(1-p)\\)\n\n\nBinomial\\((n, p)\\)\n\\(np\\)\n\\(np(1-p)\\)\n\n\nPoisson\\((\\lambda)\\)\n\\(\\lambda\\)\n\\(\\lambda\\)\n\n\nNormal\\((\\mu, \\sigma)\\)\n\\(\\mu\\)\n\\(\\sigma^2\\)\n\n\nExponencial\\((\\lambda)\\)\n\\(1/\\lambda\\)\n\\(1/\\lambda^2\\)\n\n\nGamma\\((k, \\lambda)\\)\n\\(k/\\lambda\\)\n\\(k/\\lambda^2\\)\n\n\nBeta\\((\\alpha, \\beta)\\)\n\\(\\frac{\\alpha}{\\alpha+\\beta}\\)\n\\(\\frac{\\alpha\\beta}{(\\alpha+\\beta)^2(\\alpha+\\beta+1)}\\)\n\n\n\n\n\n3.5.2 Ejemplo con código\n\n\nCódigo\nset.seed(42)\n\n# Binomial(10, 0.3)\nmuestras &lt;- rbinom(10000, size = 10, prob = 0.3)\ncat(\"Binomial(10, 0.3)\\n\")\n\n\nBinomial(10, 0.3)\n\n\nCódigo\ncat(\"  Media empírica:   \", mean(muestras), \"\\n\")\n\n\n  Media empírica:    2.9878 \n\n\nCódigo\ncat(\"  Media teórica:    \", 10 * 0.3, \"\\n\")\n\n\n  Media teórica:     3 \n\n\nCódigo\ncat(\"  Varianza empírica:\", var(muestras), \"\\n\")\n\n\n  Varianza empírica: 2.126464 \n\n\nCódigo\ncat(\"  Varianza teórica: \", 10 * 0.3 * 0.7, \"\\n\\n\")\n\n\n  Varianza teórica:  2.1 \n\n\nCódigo\n# Poisson(3)\nmuestras &lt;- rpois(10000, lambda = 3)\ncat(\"Poisson(3)\\n\")\n\n\nPoisson(3)\n\n\nCódigo\ncat(\"  Media empírica:   \", mean(muestras), \"\\n\")\n\n\n  Media empírica:    2.9781 \n\n\nCódigo\ncat(\"  Media teórica:    \", 3, \"\\n\")\n\n\n  Media teórica:     3 \n\n\nCódigo\ncat(\"  Varianza empírica:\", var(muestras), \"\\n\")\n\n\n  Varianza empírica: 3.051526 \n\n\nCódigo\ncat(\"  Varianza teórica: \", 3, \"\\n\")\n\n\n  Varianza teórica:  3",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Distribuciones probabilísticas</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/03-distribuciones-probabilisticas.html#resumen",
+    "href": "01-unidad1/03-distribuciones-probabilisticas.html#resumen",
+    "title": "3  Distribuciones probabilísticas",
+    "section": "3.6 Resumen",
+    "text": "3.6 Resumen\n\n\n\nDistribución\nTipo\nUso típico\n\n\n\n\nBernoulli\nDiscreta\nUn ensayo con dos resultados\n\n\nBinomial\nDiscreta\nNúmero de éxitos en \\(n\\) ensayos\n\n\nPoisson\nDiscreta\nNúmero de eventos en un intervalo\n\n\nCategórica\nDiscreta\nUna variable con \\(k\\) categorías\n\n\nMultinomial\nDiscreta\nConteo de \\(k\\) categorías en \\(n\\) ensayos\n\n\nNormal\nContinua\nDatos continuos con dispersión simétrica\n\n\nExponencial\nContinua\nTiempo entre eventos\n\n\nGamma\nContinua\nTiempo hasta \\(k\\) eventos\n\n\nBeta\nContinua\nProbabilidades en \\([0, 1]\\)\n\n\nDirichlet\nContinua\nProporciones en un simplex",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Distribuciones probabilísticas</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/03-distribuciones-probabilisticas.html#ejercicios",
+    "href": "01-unidad1/03-distribuciones-probabilisticas.html#ejercicios",
+    "title": "3  Distribuciones probabilísticas",
+    "section": "3.7 Ejercicios",
+    "text": "3.7 Ejercicios",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Distribuciones probabilísticas</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/04-proceso-analisis-predictivo.html",
+    "href": "01-unidad1/04-proceso-analisis-predictivo.html",
+    "title": "4  Proceso de análisis predictivo",
+    "section": "",
+    "text": "4.1 ¿Qué es el análisis predictivo?\nEl análisis predictivo es el proceso de extraer información de los datos para predecir resultados futuros o desconocidos. Combina técnicas estadísticas, aprendizaje automático y minería de datos para identificar patrones y hacer predicciones.",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Proceso de análisis predictivo</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/04-proceso-analisis-predictivo.html#qué-es-el-análisis-predictivo",
+    "href": "01-unidad1/04-proceso-analisis-predictivo.html#qué-es-el-análisis-predictivo",
+    "title": "4  Proceso de análisis predictivo",
+    "section": "",
+    "text": "NotaIntuición\n\n\n\nPiensa en el análisis predictivo como un “detective” que examina evidencias (datos históricos) para anticipar lo que va a pasar. Cuanta más evidencia y mejor procesada, más precisa será la predicción.",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Proceso de análisis predictivo</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/04-proceso-analisis-predictivo.html#fases-del-proceso-de-análisis-predictivo",
+    "href": "01-unidad1/04-proceso-analisis-predictivo.html#fases-del-proceso-de-análisis-predictivo",
+    "title": "4  Proceso de análisis predictivo",
+    "section": "4.2 Fases del proceso de análisis predictivo",
+    "text": "4.2 Fases del proceso de análisis predictivo\nEl proceso de análisis predictivo se organiza en cinco fases principales:\n\n\n\nFases del proceso de análisis predictivo\n\n\n\n4.2.1 Fase 1: Definir el proyecto\nEn esta fase se establecen los objetivos del análisis predictivo, las preguntas que se quieren responder y los criterios de éxito.\nActividades clave: - Identificar el problema de negocio o de investigación - Definir las variables objetivo (qué se quiere predecir) - Establecer métricas de evaluación - Determinar los recursos y el cronograma\nEjemplo: Un retailer quiere predecir qué clientes abandonarán en los próximos 3 meses. La variable objetivo es “abandono sí/no”, y la métrica de evaluación es la precisión de la predicción.\n\n\n4.2.2 Fase 2: Recolectar datos\nEn esta fase se identifican, obtienen y preparan los datos necesarios para el análisis.\nActividades clave: - Identificar fuentes de datos (bases de datos, APIs, archivos) - Extraer los datos relevantes - Limpiar y transformar los datos - Documentar la procedencia y calidad de los datos\n\n\nCódigo\n# Datos crudos con valores faltantes y atípicos\ndatos_crudos &lt;- data.frame(\n  cliente_id = 1:10,\n  edad = c(25, 32, NA, 45, 28, 35, NA, 50, 22, 40),\n  ingresos = c(30000, 45000, 50000, NA, 28000, 60000, 52000, 75000, 25000, 48000),\n  compras = c(2, 5, 3, 8, 1, 6, 4, 10, 2, 5)\n)\n\ncat(\"Datos crudos:\\n\")\n\n\nDatos crudos:\n\n\nCódigo\nprint(datos_crudos)\n\n\n   cliente_id edad ingresos compras\n1           1   25    30000       2\n2           2   32    45000       5\n3           3   NA    50000       3\n4           4   45       NA       8\n5           5   28    28000       1\n6           6   35    60000       6\n7           7   NA    52000       4\n8           8   50    75000      10\n9           9   22    25000       2\n10         10   40    48000       5\n\n\nCódigo\n# Limpieza: eliminar filas con NA\ndatos_limpios &lt;- na.omit(datos_crudos)\ncat(\"\\nDatos limpios (sin NA):\\n\")\n\n\n\nDatos limpios (sin NA):\n\n\nCódigo\nprint(datos_limpios)\n\n\n   cliente_id edad ingresos compras\n1           1   25    30000       2\n2           2   32    45000       5\n5           5   28    28000       1\n6           6   35    60000       6\n8           8   50    75000      10\n9           9   22    25000       2\n10         10   40    48000       5\n\n\nCódigo\n# Estadísticas descriptivas\ncat(\"\\nResumen estadístico:\\n\")\n\n\n\nResumen estadístico:\n\n\nCódigo\nprint(summary(datos_limpios[, c(\"edad\", \"ingresos\", \"compras\")]))\n\n\n      edad          ingresos        compras      \n Min.   :22.00   Min.   :25000   Min.   : 1.000  \n 1st Qu.:26.50   1st Qu.:29000   1st Qu.: 2.000  \n Median :32.00   Median :45000   Median : 5.000  \n Mean   :33.14   Mean   :44429   Mean   : 4.429  \n 3rd Qu.:37.50   3rd Qu.:54000   3rd Qu.: 5.500  \n Max.   :50.00   Max.   :75000   Max.   :10.000  \n\n\n\n\n4.2.3 Fase 3: Análisis de datos\nEn esta fase se exploran los datos para identificar patrones, relaciones y anomalías.\nActividades clave: - Análisis exploratorio de datos (EDA) - Visualización de distribuciones y correlaciones - Detección de valores atípicos - Selección de características relevantes\n\n\nCódigo\nset.seed(42)\nn &lt;- 200\ndatos &lt;- data.frame(\n  edad = rnorm(n, mean = 35, sd = 10),\n  ingresos = rnorm(n, mean = 45000, sd = 15000),\n  compras = rpois(n, lambda = 4)\n)\ndatos$compras &lt;- pmax(0, datos$compras)\n\npar(mfrow = c(1, 2))\n\n# Distribución de ingresos\nhist(datos$ingresos, breaks = 20, col = \"steelblue\",\n     main = \"Distribución de ingresos\",\n     xlab = \"Ingresos ($)\", ylab = \"Frecuencia\")\n\n# Relación ingresos vs compras\nplot(datos$ingresos, datos$compras, pch = 19, col = rgb(0.2, 0.4, 0.8, 0.5),\n     main = \"Ingresos vs. compras\",\n     xlab = \"Ingresos ($)\", ylab = \"Número de compras\")\nabline(lm(compras ~ ingresos, data = datos), col = \"red\", lwd = 2)\n\n\n\n\n\n\n\n\nFigura 4.1: Análisis exploratorio: distribución de ingresos y relación con compras\n\n\n\n\n\n\n\n4.2.4 Fase 4: Modelado\nEn esta fase se construyen, entrenan y evalúan los modelos predictivos.\nActividades clave: - Seleccionar el algoritmo adecuado - Dividir los datos en entrenamiento y prueba - Entrenar el modelo - Evaluar el rendimiento con métricas - Ajustar hiperparámetros\n\n\nCódigo\nset.seed(42)\nn &lt;- 300\ndatos &lt;- data.frame(\n  x1 = rnorm(n),\n  x2 = rnorm(n),\n  y = NA\n)\ndatos$y &lt;- 2 * datos$x1 + 1.5 * datos$x2 + rnorm(n, 0, 0.5)\n\n# División 70/30\ntrain_idx &lt;- sample(1:n, size = 0.7 * n)\ntrain &lt;- datos[train_idx, ]\ntest &lt;- datos[-train_idx, ]\n\n# Modelo de regresión lineal\nmodelo &lt;- lm(y ~ x1 + x2, data = train)\n\n# Predicciones\npred &lt;- predict(modelo, newdata = test)\n\n# Métricas\nrmse &lt;- sqrt(mean((test$y - pred)^2))\nr2 &lt;- 1 - sum((test$y - pred)^2) / sum((test$y - mean(test$y))^2)\n\ncat(\"RMSE:\", round(rmse, 4), \"\\n\")\n\n\nRMSE: 0.4806 \n\n\nCódigo\ncat(\"R²:  \", round(r2, 4), \"\\n\")\n\n\nR²:   0.9542 \n\n\n\n\n4.2.5 Fase 5: Despliegue y control\nEn esta fase se pone el modelo en producción y se monitorea su rendimiento.\nActividades clave: - Integrar el modelo en el sistema productivo - Monitorear el rendimiento en producción - Actualizar el modelo periódicamente - Documentar el proceso y los resultados\n\n\nCódigo\nset.seed(42)\nmeses &lt;- 1:12\nrendimiento &lt;- 0.85 - 0.005 * meses + rnorm(12, 0, 0.02)\n\nplot(meses, rendimiento, type = \"b\", pch = 19, col = \"steelblue\",\n     main = \"Monitoreo del rendimiento del modelo\",\n     xlab = \"Mes\", ylab = \"Precisión\", ylim = c(0.7, 0.95))\nabline(h = 0.80, col = \"red\", lty = 2, lwd = 2)\ntext(6, 0.78, \"Umbral de reentrenamiento\", col = \"red\")\n\n\n\n\n\n\n\n\nFigura 4.2: Monitoreo del rendimiento del modelo a lo largo del tiempo",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Proceso de análisis predictivo</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/04-proceso-analisis-predictivo.html#roles-del-proceso-predictivo",
+    "href": "01-unidad1/04-proceso-analisis-predictivo.html#roles-del-proceso-predictivo",
+    "title": "4  Proceso de análisis predictivo",
+    "section": "4.3 Roles del proceso predictivo",
+    "text": "4.3 Roles del proceso predictivo\nEl proceso de análisis predictivo involucra varios roles con responsabilidades específicas.\n\n4.3.1 Analista de negocio\nResponsabilidades: - Traducir los objetivos de negocio en preguntas analíticas - Definir las métricas de éxito - Comunicar los resultados a los stakeholders - Priorizar los proyectos según el impacto\n\n\n4.3.2 Estadista / Minero de datos\nResponsabilidades: - Explorar y limpiar los datos - Seleccionar y entrenar los modelos - Evaluar el rendimiento de los modelos - Interpretar los resultados estadísticos\n\n\n4.3.3 Analista de TI\nResponsabilidades: - Gestionar la infraestructura de datos - Integrar los modelos en los sistemas productivos - Asegurar la calidad y disponibilidad de los datos - Implementar pipelines de datos\n\n\n4.3.4 Administrador de proyecto\nResponsabilidades: - Coordinar el equipo y los recursos - Gestionar el cronograma y los riesgos - Comunicar el progreso a los stakeholders - Asegurar la entrega de resultados\n\n\n4.3.5 Ejemplo de colaboración entre roles\n\n\nCódigo\n# Diagrama simple de roles y sus interacciones\nroles &lt;- data.frame(\n  x = c(1, 2, 3, 4),\n  y = c(2, 2, 2, 2),\n  rol = c(\"Analista\\nde negocio\", \"Estadista/\\nMinero de datos\",\n          \"Analista\\nde TI\", \"Admin.\\nde proyecto\")\n)\n\nplot(roles$x, roles$y, pch = 19, cex = 3, col = c(\"steelblue\", \"coral\", \"darkgreen\", \"purple\"),\n     xlim = c(0.5, 4.5), ylim = c(1.5, 2.5), axes = FALSE,\n     xlab = \"\", ylab = \"\", main = \"Roles del proceso predictivo\")\ntext(roles$x, roles$y - 0.15, labels = roles$rol, cex = 0.8)\n\n# Flechas de interacción\narrows(1.2, 2, 1.8, 2, length = 0.1, lwd = 2)\narrows(2.2, 2, 2.8, 2, length = 0.1, lwd = 2)\narrows(3.2, 2, 3.8, 2, length = 0.1, lwd = 2)\n\n\n\n\n\n\n\n\nFigura 4.3: Flujo de colaboración entre roles en un proyecto predictivo",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Proceso de análisis predictivo</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/04-proceso-analisis-predictivo.html#resumen",
+    "href": "01-unidad1/04-proceso-analisis-predictivo.html#resumen",
+    "title": "4  Proceso de análisis predictivo",
+    "section": "4.4 Resumen",
+    "text": "4.4 Resumen\n\n\n\nFase\nObjetivo principal\n\n\n\n\nDefinir proyecto\nEstablecer objetivos y métricas\n\n\nRecolectar datos\nObtener y preparar los datos\n\n\nAnálisis de datos\nExplorar patrones y relaciones\n\n\nModelado\nConstruir y evaluar modelos\n\n\nDespliegue y control\nPoner en producción y monitorear\n\n\n\n\n\n\nRol\nResponsabilidad principal\n\n\n\n\nAnalista de negocio\nTraducir objetivos en preguntas analíticas\n\n\nEstadista / Minero de datos\nExplorar datos y entrenar modelos\n\n\nAnalista de TI\nGestionar infraestructura e integrar modelos\n\n\nAdministrador de proyecto\nCoordinar equipo y recursos",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Proceso de análisis predictivo</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/04-proceso-analisis-predictivo.html#ejercicios",
+    "href": "01-unidad1/04-proceso-analisis-predictivo.html#ejercicios",
+    "title": "4  Proceso de análisis predictivo",
+    "section": "4.5 Ejercicios",
+    "text": "4.5 Ejercicios",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Proceso de análisis predictivo</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/05-tipos-sistemas-prediccion.html",
+    "href": "01-unidad1/05-tipos-sistemas-prediccion.html",
+    "title": "5  Tipos de sistemas de predicción",
+    "section": "",
+    "text": "5.1 ¿Qué es un sistema de predicción?\nUn sistema de predicción es un conjunto de técnicas y modelos que permiten estimar el valor de una variable desconocida a partir de datos históricos y variables observables. Los sistemas de predicción se clasifican según la naturaleza de sus variables y de sus relaciones.",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tipos de sistemas de predicción</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/05-tipos-sistemas-prediccion.html#qué-es-un-sistema-de-predicción",
+    "href": "01-unidad1/05-tipos-sistemas-prediccion.html#qué-es-un-sistema-de-predicción",
+    "title": "5  Tipos de sistemas de predicción",
+    "section": "",
+    "text": "NotaIntuición\n\n\n\nPiensa en un sistema de predicción como una “máquina de adivinar” que recibe datos de entrada y produce una estimación. La forma en que la máquina procesa los datos (determinística o aleatoriamente, con variables continuas o discretas) determina el tipo del sistema.",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tipos de sistemas de predicción</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/05-tipos-sistemas-prediccion.html#clasificación-de-los-sistemas-de-predicción",
+    "href": "01-unidad1/05-tipos-sistemas-prediccion.html#clasificación-de-los-sistemas-de-predicción",
+    "title": "5  Tipos de sistemas de predicción",
+    "section": "5.2 Clasificación de los sistemas de predicción",
+    "text": "5.2 Clasificación de los sistemas de predicción\nLos sistemas de predicción se clasifican en cuatro tipos principales según dos dimensiones: determinísticos vs. aleatorios y continuos vs. discretos.\n\n\n\nClasificación de los sistemas de predicción",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tipos de sistemas de predicción</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/05-tipos-sistemas-prediccion.html#sistemas-determinísticos",
+    "href": "01-unidad1/05-tipos-sistemas-prediccion.html#sistemas-determinísticos",
+    "title": "5  Tipos de sistemas de predicción",
+    "section": "5.3 Sistemas determinísticos",
+    "text": "5.3 Sistemas determinísticos\nUn sistema determinístico es aquel en el que el resultado está completamente determinado por las entradas y las reglas del sistema. No hay incertidumbre: dado el mismo conjunto de entradas, el sistema siempre produce la misma salida.\n\n5.3.1 Características\n\nPredecibilidad total: el resultado es completamente predecible\nSin incertidumbre: no hay variabilidad aleatoria\nReproducibilidad: las mismas entradas producen siempre las mismas salidas\n\n\n\n5.3.2 Ejemplos\n\nEcuaciones físicas: la trayectoria de un proyectil bajo gravedad conocida\nSistemas de reglas: un sistema experto con reglas lógicas\nModelos matemáticos exactos: el cálculo del interés compuesto\n\n\n\nCódigo\n# Trayectoria de un proyectil (determinística)\nv0 &lt;- 50       # velocidad inicial (m/s)\nangulo &lt;- pi/4 # ángulo de lanzamiento (45°)\ng &lt;- 9.81      # gravedad (m/s²)\n\nt &lt;- seq(0, 2 * v0 * sin(angulo) / g, length.out = 100)\nx &lt;- v0 * cos(angulo) * t\ny &lt;- v0 * sin(angulo) * t - 0.5 * g * t^2\n\nplot(x, y, type = \"l\", lwd = 2, col = \"steelblue\",\n     main = \"Trayectoria determinística de un proyectil\",\n     xlab = \"Distancia (m)\", ylab = \"Altura (m)\")\npoints(x[1], y[1], pch = 19, col = \"darkgreen\", cex = 1.5)\npoints(x[length(x)], y[length(y)], pch = 19, col = \"red\", cex = 1.5)\nlegend(\"topright\", legend = c(\"Inicio\", \"Final\"),\n       col = c(\"darkgreen\", \"red\"), pch = 19)\n\n\n\n\n\n\n\n\nFigura 5.1: Sistema determinístico: trayectoria de un proyectil",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tipos de sistemas de predicción</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/05-tipos-sistemas-prediccion.html#sistemas-aleatorios",
+    "href": "01-unidad1/05-tipos-sistemas-prediccion.html#sistemas-aleatorios",
+    "title": "5  Tipos de sistemas de predicción",
+    "section": "5.4 Sistemas aleatorios",
+    "text": "5.4 Sistemas aleatorios\nUn sistema aleatorio (o estocástico) es aquel en el que el resultado incluye un componente de incertidumbre. Dado el mismo conjunto de entradas, el sistema puede producir diferentes salidas.\n\n5.4.1 Características\n\nIncertidumbre: el resultado no es completamente predecible\nVariabilidad: diferentes ejecuciones producen diferentes resultados\nDistribución de probabilidad: el resultado se describe mediante una distribución\n\n\n\n5.4.2 Ejemplos\n\nLanzamiento de un dado: el resultado es aleatorio\nTiempo de llegada de un cliente: sigue una distribución de probabilidad\nPrecio de una acción: tiene un componente aleatorio\n\n\n\nCódigo\nset.seed(42)\n\n# Simulación de lanzamientos de un dado\nn &lt;- 1000\nlanzamientos &lt;- sample(1:6, n, replace = TRUE)\n\npar(mfrow = c(1, 2))\n\n# Frecuencia de cada cara\nbarplot(table(lanzamientos), col = \"coral\",\n        main = \"Frecuencia de cada cara\",\n        xlab = \"Cara\", ylab = \"Frecuencia\")\n\n# Frecuencia relativa acumulada\nfrec_rel &lt;- cumsum(table(lanzamientos)) / sum(table(lanzamientos))\nplot(1:6, frec_rel, type = \"b\", pch = 19, col = \"steelblue\",\n     main = \"Frecuencia relativa acumulada\",\n     xlab = \"Cara\", ylab = \"Frecuencia relativa\")\nabline(h = 1/6, col = \"red\", lty = 2)\n\n\n\n\n\n\n\n\nFigura 5.2: Sistema aleatorio: simulación de lanzamientos de un dado",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tipos de sistemas de predicción</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/05-tipos-sistemas-prediccion.html#sistemas-continuos",
+    "href": "01-unidad1/05-tipos-sistemas-prediccion.html#sistemas-continuos",
+    "title": "5  Tipos de sistemas de predicción",
+    "section": "5.5 Sistemas continuos",
+    "text": "5.5 Sistemas continuos\nUn sistema continuo es aquel en el que las variables de entrada y salida pueden tomar cualquier valor dentro de un intervalo. Las variables son continuas.\n\n5.5.1 Características\n\nVariables continuas: los valores pueden ser cualquier número real\nFunciones de densidad: la probabilidad se describe mediante funciones de densidad\nIntegración: las probabilidades se calculan mediante integrales\n\n\n\n5.5.2 Ejemplos\n\nTemperatura de un motor: variable continua\nTiempo de espera en una fila: variable continua\nPrecio de un producto: variable continua\n\n\n\nCódigo\nset.seed(42)\ntemperaturas &lt;- rnorm(1000, mean = 80, sd = 5)\n\nhist(temperaturas, breaks = 30, probability = TRUE,\n     col = \"steelblue\", border = \"white\",\n     main = \"Distribución de temperatura de un motor\",\n     xlab = \"Temperatura (°C)\", ylab = \"Densidad\")\ncurve(dnorm(x, mean = 80, sd = 5), add = TRUE, col = \"red\", lwd = 2)\nlegend(\"topright\", legend = c(\"Datos\", \"Curva normal\"),\n       col = c(\"steelblue\", \"red\"), lwd = c(1, 2))\n\n\n\n\n\n\n\n\nFigura 5.3: Sistema continuo: distribución de temperatura de un motor",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tipos de sistemas de predicción</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/05-tipos-sistemas-prediccion.html#sistemas-discretos",
+    "href": "01-unidad1/05-tipos-sistemas-prediccion.html#sistemas-discretos",
+    "title": "5  Tipos de sistemas de predicción",
+    "section": "5.6 Sistemas discretos",
+    "text": "5.6 Sistemas discretos\nUn sistema discreto es aquel en el que las variables de entrada y salida toman un número finito o contable de valores. Las variables son discretas.\n\n5.6.1 Características\n\nVariables discretas: los valores son finitos o contables\nFunciones de probabilidad: la probabilidad se describe mediante funciones de probabilidad\nSumatorias: las probabilidades se calculan mediante sumatorias\n\n\n\n5.6.2 Ejemplos\n\nNúmero de clientes en un día: variable discreta\nNúmero de fallas de un servidor: variable discreta\nNúmero de compras de un cliente: variable discreta\n\n\n\nCódigo\nset.seed(42)\ncompras &lt;- rpois(1000, lambda = 4)\n\nbarplot(table(compras), col = \"steelblue\",\n        main = \"Distribución de número de compras\",\n        xlab = \"Número de compras\", ylab = \"Frecuencia\")\n\n\n\n\n\n\n\n\nFigura 5.4: Sistema discreto: distribución de número de compras",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tipos de sistemas de predicción</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/05-tipos-sistemas-prediccion.html#combinaciones-de-los-tipos",
+    "href": "01-unidad1/05-tipos-sistemas-prediccion.html#combinaciones-de-los-tipos",
+    "title": "5  Tipos de sistemas de predicción",
+    "section": "5.7 Combinaciones de los tipos",
+    "text": "5.7 Combinaciones de los tipos\nLos sistemas de predicción pueden combinar estas dimensiones:\n\n\n\n\n\n\n\n\n\nTipo\nVariables\nComportamiento\nEjemplo\n\n\n\n\nDeterminístico continuo\nContinuas\nPredecible\nTrayectoria de proyectil\n\n\nDeterminístico discreto\nDiscretas\nPredecible\nCálculo de interés con reglas\n\n\nAleatorio continuo\nContinuas\nCon incertidumbre\nTemperatura de un motor\n\n\nAleatorio discreto\nDiscretas\nCon incertidumbre\nNúmero de compras\n\n\n\n\n5.7.1 Ejemplo comparativo\n\n\nCódigo\nset.seed(42)\n\npar(mfrow = c(1, 2))\n\n# Sistema determinístico: y = 2x\nx &lt;- seq(0, 10, length.out = 100)\ny_det &lt;- 2 * x\nplot(x, y_det, type = \"l\", lwd = 2, col = \"steelblue\",\n     main = \"Determinístico: y = 2x\",\n     xlab = \"x\", ylab = \"y\")\n\n# Sistema aleatorio: y = 2x + ruido\ny_ale &lt;- 2 * x + rnorm(100, 0, 2)\nplot(x, y_ale, pch = 19, col = rgb(0.8, 0.3, 0.3, 0.5),\n     main = \"Aleatorio: y = 2x + ruido\",\n     xlab = \"x\", ylab = \"y\")\nabline(lm(y_ale ~ x), col = \"red\", lwd = 2)\n\n\n\n\n\n\n\n\nFigura 5.5: Comparación de sistemas determinísticos y aleatorios",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tipos de sistemas de predicción</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/05-tipos-sistemas-prediccion.html#resumen",
+    "href": "01-unidad1/05-tipos-sistemas-prediccion.html#resumen",
+    "title": "5  Tipos de sistemas de predicción",
+    "section": "5.8 Resumen",
+    "text": "5.8 Resumen\n\n\n\n\n\n\n\n\nTipo\nCaracterística principal\nEjemplo\n\n\n\n\nDeterminístico\nResultado completamente predecible\nTrayectoria de un proyectil\n\n\nAleatorio\nResultado con incertidumbre\nLanzamiento de un dado\n\n\nContinuo\nVariables continuas\nTemperatura de un motor\n\n\nDiscreto\nVariables discretas\nNúmero de compras",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tipos de sistemas de predicción</span>"
+    ]
+  },
+  {
+    "objectID": "01-unidad1/05-tipos-sistemas-prediccion.html#ejercicios",
+    "href": "01-unidad1/05-tipos-sistemas-prediccion.html#ejercicios",
+    "title": "5  Tipos de sistemas de predicción",
+    "section": "5.9 Ejercicios",
+    "text": "5.9 Ejercicios",
+    "crumbs": [
+      "Unidad I. Conceptos Básicos de Sistemas Predictivos",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tipos de sistemas de predicción</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/01-formulacion-probabilista.html",
+    "href": "02-unidad2/01-formulacion-probabilista.html",
+    "title": "6  Formulación probabilista",
+    "section": "",
+    "text": "6.1 ¿Qué es la formulación probabilista?\nLa formulación probabilista es el proceso de expresar un problema en términos de probabilidades, identificando los eventos relevantes y sus relaciones. Es el punto de partida para construir sistemas predictivos basados en probabilidad.",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Formulación probabilista</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/01-formulacion-probabilista.html#qué-es-la-formulación-probabilista",
+    "href": "02-unidad2/01-formulacion-probabilista.html#qué-es-la-formulación-probabilista",
+    "title": "6  Formulación probabilista",
+    "section": "",
+    "text": "NotaIntuición\n\n\n\nPiensa en la formulación probabilista como “traducir” un problema del mundo real a un lenguaje que las máquinas pueden procesar: ¿cuáles son las variables? ¿qué eventos pueden ocurrir? ¿cómo se relacionan? Una vez que tienes esta formulación, puedes aplicar métodos como el Teorema de Bayes o las Redes Bayesianas.",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Formulación probabilista</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/01-formulacion-probabilista.html#probabilidad-conjunta",
+    "href": "02-unidad2/01-formulacion-probabilista.html#probabilidad-conjunta",
+    "title": "6  Formulación probabilista",
+    "section": "6.2 Probabilidad conjunta",
+    "text": "6.2 Probabilidad conjunta\nLa probabilidad conjunta \\(P(A \\cap B)\\) es la probabilidad de que dos eventos \\(A\\) y \\(B\\) ocurran simultáneamente.\n\\[P(A \\cap B) = P(A \\text{ y } B)\\]\n\n6.2.1 Ejemplo con código\n\n\nCódigo\nset.seed(42)\nn &lt;- 10000\ndado1 &lt;- sample(1:6, n, replace = TRUE)\ndado2 &lt;- sample(1:6, n, replace = TRUE)\n\n# P(dado1 = 3 y dado2 = 4)\np_conjunta &lt;- mean(dado1 == 3 & dado2 == 4)\ncat(\"P(dado1 = 3 y dado2 = 4) =\", p_conjunta, \"\\n\")\n\n\nP(dado1 = 3 y dado2 = 4) = 0.0233 \n\n\nCódigo\ncat(\"Valor teórico = 1/36 =\", 1/36, \"\\n\")\n\n\nValor teórico = 1/36 = 0.02777778 \n\n\nCódigo\n# Tabla de contingencia\ntabla &lt;- table(dado1, dado2)\nbarplot(tabla, main = \"Frecuencia conjunta de dos dados\",\n        xlab = \"Dado 1\", ylab = \"Dado 2\", col = \"steelblue\")\n\n\n\n\n\n\n\n\nFigura 6.1: Probabilidad conjunta: lanzamiento de dos dados",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Formulación probabilista</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/01-formulacion-probabilista.html#probabilidad-marginal",
+    "href": "02-unidad2/01-formulacion-probabilista.html#probabilidad-marginal",
+    "title": "6  Formulación probabilista",
+    "section": "6.3 Probabilidad marginal",
+    "text": "6.3 Probabilidad marginal\nLa probabilidad marginal \\(P(A)\\) es la probabilidad de que un evento \\(A\\) ocurra, sin considerar otros eventos. Se obtiene sumando (o integrando) sobre las variables no relevantes.\n\\[P(A) = \\sum_{b} P(A \\cap B = b)\\]\n\n6.3.1 Ejemplo con código\n\n\nCódigo\nset.seed(42)\nn &lt;- 10000\ndado1 &lt;- sample(1:6, n, replace = TRUE)\ndado2 &lt;- sample(1:6, n, replace = TRUE)\n\n# P(dado1 = 3) marginal\np_marginal &lt;- mean(dado1 == 3)\ncat(\"P(dado1 = 3) =\", p_marginal, \"\\n\")\n\n\nP(dado1 = 3) = 0.1667 \n\n\nCódigo\ncat(\"Valor teórico = 1/6 =\", 1/6, \"\\n\")\n\n\nValor teórico = 1/6 = 0.1666667 \n\n\nCódigo\n# Distribución marginal de dado1\nbarplot(table(dado1) / n, names.arg = 1:6,\n        main = \"Distribución marginal de dado1\",\n        xlab = \"Cara\", ylab = \"Probabilidad\", col = \"coral\")\n\n\n\n\n\n\n\n\nFigura 6.2: Probabilidad marginal: suma sobre una variable",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Formulación probabilista</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/01-formulacion-probabilista.html#probabilidad-condicional",
+    "href": "02-unidad2/01-formulacion-probabilista.html#probabilidad-condicional",
+    "title": "6  Formulación probabilista",
+    "section": "6.4 Probabilidad condicional",
+    "text": "6.4 Probabilidad condicional\nLa probabilidad condicional \\(P(A | B)\\) es la probabilidad de que ocurra \\(A\\) dado que \\(B\\) ya ocurrió.\n\\[P(A | B) = \\frac{P(A \\cap B)}{P(B)}, \\quad P(B) &gt; 0\\]\n\n6.4.1 Ejemplo con código\n\n\nCódigo\nset.seed(42)\nn &lt;- 10000\ndado1 &lt;- sample(1:6, n, replace = TRUE)\ndado2 &lt;- sample(1:6, n, replace = TRUE)\n\n# P(dado1 = 3 | dado2 = 4)\np_condicional &lt;- mean(dado1[dado2 == 4] == 3)\ncat(\"P(dado1 = 3 | dado2 = 4) =\", p_condicional, \"\\n\")\n\n\nP(dado1 = 3 | dado2 = 4) = 0.1420732 \n\n\nCódigo\ncat(\"Valor teórico = 1/6 =\", 1/6, \"\\n\")\n\n\nValor teórico = 1/6 = 0.1666667 \n\n\nCódigo\n# Comparación: P(dado1 = 3) vs P(dado1 = 3 | dado2 = 4)\np_marginal &lt;- mean(dado1 == 3)\ncat(\"\\nP(dado1 = 3) =\", p_marginal, \"\\n\")\n\n\n\nP(dado1 = 3) = 0.1667 \n\n\nCódigo\ncat(\"P(dado1 = 3 | dado2 = 4) =\", p_condicional, \"\\n\")\n\n\nP(dado1 = 3 | dado2 = 4) = 0.1420732 \n\n\nCódigo\ncat(\"¿Son iguales? =\", abs(p_condicional - p_marginal) &lt; 0.02, \"\\n\")\n\n\n¿Son iguales? = FALSE \n\n\n\n\n6.4.2 Relación entre probabilidades\n\\[P(A \\cap B) = P(A | B) \\cdot P(B) = P(B | A) \\cdot P(A)\\]\nEsta relación es la base del Teorema de Bayes, que se estudia en el siguiente capítulo.\n\n\nCódigo\nset.seed(42)\nn &lt;- 10000\ndado1 &lt;- sample(1:6, n, replace = TRUE)\ndado2 &lt;- sample(1:6, n, replace = TRUE)\n\np_conjunta &lt;- mean(dado1 == 3 & dado2 == 4)\np_b &lt;- mean(dado2 == 4)\np_a_dado_b &lt;- mean(dado1[dado2 == 4] == 3)\n\ncat(\"P(A ∩ B) =\", p_conjunta, \"\\n\")\n\n\nP(A ∩ B) = 0.0233 \n\n\nCódigo\ncat(\"P(A | B) * P(B) =\", p_a_dado_b * p_b, \"\\n\")\n\n\nP(A | B) * P(B) = 0.0233 \n\n\nCódigo\ncat(\"¿Son iguales? =\", abs(p_conjunta - p_a_dado_b * p_b) &lt; 0.001, \"\\n\")\n\n\n¿Son iguales? = TRUE",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Formulación probabilista</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/01-formulacion-probabilista.html#eventos-independientes",
+    "href": "02-unidad2/01-formulacion-probabilista.html#eventos-independientes",
+    "title": "6  Formulación probabilista",
+    "section": "6.5 Eventos independientes",
+    "text": "6.5 Eventos independientes\nDos eventos \\(A\\) y \\(B\\) son independientes si la ocurrencia de uno no afecta la probabilidad del otro.\n\\[P(A \\cap B) = P(A) \\cdot P(B)\\]\nEquivalentemente, \\(P(A | B) = P(A)\\).\n\n6.5.1 Ejemplo con código\n\n\nCódigo\nset.seed(42)\nn &lt;- 10000\nmoneda1 &lt;- sample(c(\"cara\", \"cruz\"), n, replace = TRUE)\nmoneda2 &lt;- sample(c(\"cara\", \"cruz\"), n, replace = TRUE)\n\np_cara1 &lt;- mean(moneda1 == \"cara\")\np_cara2 &lt;- mean(moneda2 == \"cara\")\np_ambas &lt;- mean(moneda1 == \"cara\" & moneda2 == \"cara\")\n\ncat(\"P(cara en moneda 1) =\", p_cara1, \"\\n\")\n\n\nP(cara en moneda 1) = 0.5016 \n\n\nCódigo\ncat(\"P(cara en moneda 2) =\", p_cara2, \"\\n\")\n\n\nP(cara en moneda 2) = 0.5035 \n\n\nCódigo\ncat(\"P(cara en ambas)   =\", p_ambas, \"\\n\")\n\n\nP(cara en ambas)   = 0.2578 \n\n\nCódigo\ncat(\"P(cara1) * P(cara2) =\", p_cara1 * p_cara2, \"\\n\")\n\n\nP(cara1) * P(cara2) = 0.2525556 \n\n\nCódigo\ncat(\"¿Independientes?    =\", abs(p_ambas - p_cara1 * p_cara2) &lt; 0.02, \"\\n\")\n\n\n¿Independientes?    = TRUE \n\n\nCódigo\n# Visualización\npar(mfrow = c(1, 2))\nbarplot(c(p_cara1, p_cara2), names.arg = c(\"Moneda 1\", \"Moneda 2\"),\n        main = \"Probabilidades marginales\",\n        ylab = \"Probabilidad\", col = \"steelblue\")\nbarplot(c(p_ambas, p_cara1 * p_cara2), names.arg = c(\"Observada\", \"Producto\"),\n        main = \"P(ambas caras): observada vs. producto\",\n        ylab = \"Probabilidad\", col = c(\"coral\", \"steelblue\"))\n\n\n\n\n\n\n\n\nFigura 6.3: Eventos independientes: lanzamiento de dos monedas",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Formulación probabilista</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/01-formulacion-probabilista.html#ejemplo-integrador-diagnóstico-médico",
+    "href": "02-unidad2/01-formulacion-probabilista.html#ejemplo-integrador-diagnóstico-médico",
+    "title": "6  Formulación probabilista",
+    "section": "6.6 Ejemplo integrador: diagnóstico médico",
+    "text": "6.6 Ejemplo integrador: diagnóstico médico\nUn ejemplo clásico de formulación probabilista es el diagnóstico médico. Supongamos que:\n\n\\(D\\): el paciente tiene una enfermedad (prevalencia \\(P(D) = 0.01\\))\n\\(T\\): la prueba da positivo (sensibilidad \\(P(T | D) = 0.95\\), especificidad \\(P(T^c | D^c) = 0.90\\))\n\n\n\nCódigo\n# Parámetros\np_D &lt;- 0.01        # prevalencia\np_T_dado_D &lt;- 0.95 # sensibilidad\np_Tc_dado_Dc &lt;- 0.90 # especificidad\n\n# Probabilidad de falso positivo\np_T_dado_Dc &lt;- 1 - p_Tc_dado_Dc\n\n# Probabilidad de positivo (marginal)\np_T &lt;- p_T_dado_D * p_D + p_T_dado_Dc * (1 - p_D)\n\ncat(\"P(D) =\", p_D, \"\\n\")\n\n\nP(D) = 0.01 \n\n\nCódigo\ncat(\"P(T | D) =\", p_T_dado_D, \"\\n\")\n\n\nP(T | D) = 0.95 \n\n\nCódigo\ncat(\"P(T | D^c) =\", p_T_dado_Dc, \"\\n\")\n\n\nP(T | D^c) = 0.1 \n\n\nCódigo\ncat(\"P(T) =\", p_T, \"\\n\")\n\n\nP(T) = 0.1085 \n\n\nCódigo\n# Probabilidad de enfermedad dado positivo (Bayes)\np_D_dado_T &lt;- (p_T_dado_D * p_D) / p_T\ncat(\"\\nP(D | T) =\", p_D_dado_T, \"\\n\")\n\n\n\nP(D | T) = 0.0875576 \n\n\n\n6.6.1 Visualización con TikZ\n\n\n\nÁrbol de probabilidad para el diagnóstico médico",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Formulación probabilista</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/01-formulacion-probabilista.html#resumen",
+    "href": "02-unidad2/01-formulacion-probabilista.html#resumen",
+    "title": "6  Formulación probabilista",
+    "section": "6.7 Resumen",
+    "text": "6.7 Resumen\n\n\n\n\n\n\n\n\nConcepto\nFórmula\nSignificado\n\n\n\n\nProbabilidad conjunta\n\\(P(A \\cap B)\\)\nProbabilidad de que ocurran \\(A\\) y \\(B\\)\n\n\nProbabilidad marginal\n\\(P(A) = \\sum_b P(A \\cap B = b)\\)\nProbabilidad de \\(A\\) sin considerar \\(B\\)\n\n\nProbabilidad condicional\n\\(P(A | B) = \\frac{P(A \\cap B)}{P(B)}\\)\nProbabilidad de \\(A\\) dado que ocurrió \\(B\\)\n\n\nIndependencia\n\\(P(A \\cap B) = P(A) \\cdot P(B)\\)\nLa ocurrencia de uno no afecta al otro",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Formulación probabilista</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/01-formulacion-probabilista.html#ejercicios",
+    "href": "02-unidad2/01-formulacion-probabilista.html#ejercicios",
+    "title": "6  Formulación probabilista",
+    "section": "6.8 Ejercicios",
+    "text": "6.8 Ejercicios",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Formulación probabilista</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/02-teorema-bayes.html",
+    "href": "02-unidad2/02-teorema-bayes.html",
+    "title": "7  02-teorema-bayes",
+    "section": "",
+    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>02-teorema-bayes</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/03-redes-bayesianas.html",
+    "href": "02-unidad2/03-redes-bayesianas.html",
+    "title": "8  03-redes-bayesianas",
+    "section": "",
+    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>03-redes-bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/04-inferencia-redes-bayesianas.html",
+    "href": "02-unidad2/04-inferencia-redes-bayesianas.html",
+    "title": "9  04-inferencia-redes-bayesianas",
+    "section": "",
+    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>04-inferencia-redes-bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/05-cadenas-markov.html",
+    "href": "02-unidad2/05-cadenas-markov.html",
+    "title": "10  05-cadenas-markov",
+    "section": "",
+    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>05-cadenas-markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/06-modelos-ocultos-markov.html",
+    "href": "02-unidad2/06-modelos-ocultos-markov.html",
+    "title": "11  06-modelos-ocultos-markov",
+    "section": "",
+    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>06-modelos-ocultos-markov</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/01-modelos-aplicacion.html",
+    "href": "03-unidad3/01-modelos-aplicacion.html",
+    "title": "12  01-modelos-aplicacion",
+    "section": "",
+    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>01-modelos-aplicacion</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/02-lda-gmm-author-topic.html",
+    "href": "03-unidad3/02-lda-gmm-author-topic.html",
+    "title": "13  02-lda-gmm-author-topic",
+    "section": "",
+    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>02-lda-gmm-author-topic</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/03-herramientas-sistemas-predictivos.html",
+    "href": "03-unidad3/03-herramientas-sistemas-predictivos.html",
+    "title": "14  03-herramientas-sistemas-predictivos",
+    "section": "",
+    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>03-herramientas-sistemas-predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/04-caso-practico-integral.html",
+    "href": "03-unidad3/04-caso-practico-integral.html",
+    "title": "15  04-caso-practico-integral",
+    "section": "",
+    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>04-caso-practico-integral</span>"
+    ]
+  },
+  {
+    "objectID": "99-referencias/referencias.html",
+    "href": "99-referencias/referencias.html",
+    "title": "16  referencias",
+    "section": "",
+    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "crumbs": [
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>referencias</span>"
+    ]
+  }
+]
