@@ -1,5 +1,489 @@
-# 02-lda-gmm-author-topic
+# LDA, GMM y Author-Topic Model
 
-::: {.callout-warning}
-Capítulo en construcción.
+## Introducción
+
+En el capítulo anterior se presentaron los tres modelos de aplicación de sistemas predictivos. En este capítulo se profundiza en cada uno de ellos, con implementaciones prácticas y comparaciones.
+
+::: {.callout-note}
+## Intuición
+
+Cada modelo tiene su "especialidad": LDA descubre temas en texto, GMM agrupa datos continuos, Author-Topic relaciona autores con temas. Piensa en ellos como herramientas de un taller: cada una sirve para un tipo de trabajo diferente.
+:::
+
+## Latent Dirichlet Allocation (LDA)
+
+### Fundamento matemático
+
+LDA asume que cada documento es una mezcla de temas, y cada tema es una distribución sobre palabras. El proceso generativo es:
+
+1. Para cada tema $k$, elegir $\phi_k \sim \text{Dirichlet}(\beta)$
+2. Para cada documento $d$:
+   - Elegir $\theta_d \sim \text{Dirichlet}(\alpha)$
+   - Para cada palabra $w_{d,n}$:
+     - Elegir $z_{d,n} \sim \text{Multinomial}(\theta_d)$
+     - Elegir $w_{d,n} \sim \text{Multinomial}(\phi_{z_{d,n}})$
+
+### Implementación con código
+
+```{r}
+#| label: fig-lda-implementacion
+#| fig-cap: "LDA: implementación con Gibbs Sampling"
+#| fig-width: 8
+#| fig-height: 4
+
+# Implementación simplificada de LDA con Gibbs Sampling
+lda_gibbs <- function(dtm, n_temas = 2, n_iter = 100, alpha = 0.1, beta = 0.1) {
+  n_docs <- nrow(dtm)
+  n_palabras <- ncol(dtm)
+  n_total <- sum(dtm)
+
+  # Inicialización aleatoria de temas
+  set.seed(42)
+  temas <- matrix(0, nrow = n_docs, ncol = n_palabras)
+  for (d in 1:n_docs) {
+    for (w in 1:n_palabras) {
+      if (dtm[d, w] > 0) {
+        temas[d, w] <- sample(1:n_temas, 1)
+      }
+    }
+  }
+
+  # Contadores
+  n_dk <- matrix(0, nrow = n_docs, ncol = n_temas)
+  n_kw <- matrix(0, nrow = n_temas, ncol = n_palabras)
+  n_k <- numeric(n_temas)
+
+  for (d in 1:n_docs) {
+    for (w in 1:n_palabras) {
+      if (dtm[d, w] > 0) {
+        k <- temas[d, w]
+        n_dk[d, k] <- n_dk[d, k] + dtm[d, w]
+        n_kw[k, w] <- n_kw[k, w] + dtm[d, w]
+        n_k[k] <- n_k[k] + dtm[d, w]
+      }
+    }
+  }
+
+  # Gibbs Sampling
+  for (iter in 1:n_iter) {
+    for (d in 1:n_docs) {
+      for (w in 1:n_palabras) {
+        if (dtm[d, w] > 0) {
+          k_actual <- temas[d, w]
+          n_dk[d, k_actual] <- n_dk[d, k_actual] - dtm[d, w]
+          n_kw[k_actual, w] <- n_kw[k_actual, w] - dtm[d, w]
+          n_k[k_actual] <- n_k[k_actual] - dtm[d, w]
+
+          # Probabilidades
+          probs <- numeric(n_temas)
+          for (k in 1:n_temas) {
+            probs[k] <- (n_dk[d, k] + alpha) * (n_kw[k, w] + beta) / (n_k[k] + n_palabras * beta)
+          }
+          probs <- probs / sum(probs)
+
+          # Muestrear nuevo tema
+          k_nuevo <- sample(1:n_temas, 1, prob = probs)
+          temas[d, w] <- k_nuevo
+          n_dk[d, k_nuevo] <- n_dk[d, k_nuevo] + dtm[d, w]
+          n_kw[k_nuevo, w] <- n_kw[k_nuevo, w] + dtm[d, w]
+          n_k[k_nuevo] <- n_k[k_nuevo] + dtm[d, w]
+        }
+      }
+    }
+  }
+
+  # Distribuciones estimadas
+  theta <- (n_dk + alpha) / rowSums(n_dk + alpha)
+  phi <- (n_kw + beta) / rowSums(n_kw + beta)
+
+  return(list(theta = theta, phi = phi, temas = temas))
+}
+
+# Datos de ejemplo
+documentos <- list(
+  c("gato", "come", "pescado", "gato", "duerme"),
+  c("perro", "come", "carne", "perro", "corre"),
+  c("gato", "duerme", "pescado", "gato", "come"),
+  c("perro", "corre", "carne", "perro", "come")
+)
+
+# Vocabulario
+vocabulario <- unique(unlist(documentos))
+dtm <- matrix(0, nrow = length(documentos), ncol = length(vocabulario))
+rownames(dtm) <- paste0("Doc", 1:length(documentos))
+colnames(dtm) <- vocabulario
+
+for (i in seq_along(documentos)) {
+  for (palabra in documentos[[i]]) {
+    dtm[i, palabra] <- dtm[i, palabra] + 1
+  }
+}
+
+# Ejecutar LDA
+resultado <- lda_gibbs(dtm, n_temas = 2, n_iter = 50)
+
+cat("Distribución de temas por documento (theta):\n")
+print(round(resultado$theta, 3))
+cat("\nDistribución de palabras por tema (phi):\n")
+print(round(resultado$phi, 3))
+```
+
+### Aplicación de LDA: análisis de reseñas
+
+```{r}
+#| label: fig-lda-resenas
+#| fig-cap: "LDA: análisis de reseñas de productos"
+#| fig-width: 8
+#| fig-height: 4
+
+# Reseñas de ejemplo
+resenas <- list(
+  c("bueno", "calidad", "precio", "recomendado"),
+  c("malo", "caro", "devolver", "calidad"),
+  c("bueno", "precio", "rapido", "recomendado"),
+  c("malo", "caro", "devolver", "lento"),
+  c("bueno", "calidad", "rapido", "recomendado")
+)
+
+# Vocabulario
+vocab_resenas <- unique(unlist(resenas))
+dtm_resenas <- matrix(0, nrow = length(resenas), ncol = length(vocab_resenas))
+rownames(dtm_resenas) <- paste0("Resena", 1:length(resenas))
+colnames(dtm_resenas) <- vocab_resenas
+
+for (i in seq_along(resenas)) {
+  for (palabra in resenas[[i]]) {
+    dtm_resenas[i, palabra] <- dtm_resenas[i, palabra] + 1
+  }
+}
+
+# Ejecutar LDA
+resultado_resenas <- lda_gibbs(dtm_resenas, n_temas = 2, n_iter = 50)
+
+cat("Distribución de temas por reseña (theta):\n")
+print(round(resultado_resenas$theta, 3))
+cat("\nDistribución de palabras por tema (phi):\n")
+print(round(resultado_resenas$phi, 3))
+```
+
+## Gaussian Mixture Model (GMM)
+
+### Fundamento matemático
+
+GMM asume que los datos provienen de una mezcla de $K$ distribuciones gaussianas:
+
+$$p(x) = \sum_{k=1}^K \pi_k \mathcal{N}(x | \mu_k, \Sigma_k)$$
+
+Donde $\pi_k$ son los pesos de mezcla, $\mu_k$ las medias y $\Sigma_k$ las covarianzas.
+
+
+```{.tikz}
+%%| filename: gmm-diagrama
+%%| caption: Gaussian Mixture Model: mezcla de componentes gaussianas
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=1.5cm,
+  comp/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=1.8cm, minimum height=0.8cm, align=center},
+  data/.style={rectangle, draw, rounded corners, fill=orange!20, minimum width=1.8cm, minimum height=0.8cm, align=center},
+  arrow/.style={->, thick}
+]
+  % Componentes gaussianas (fila superior)
+  \node[comp] (c1) {$\pi_1, \mu_1, \sigma_1$};
+  \node[comp, right=of c1] (c2) {$\pi_2, \mu_2, \sigma_2$};
+  \node[comp, right=of c2] (c3) {$\pi_K, \mu_K, \sigma_K$};
+
+  % Datos observados (fila inferior)
+  \node[data, below=2cm of c1] (d1) {$x_1$};
+  \node[data, below=2cm of c2] (d2) {$x_2$};
+  \node[data, below=2cm of c3] (d3) {$x_n$};
+
+  % Flechas de componentes a datos
+  \draw[arrow] (c1) -- (d1);
+  \draw[arrow] (c2) -- (d2);
+  \draw[arrow] (c3) -- (d3);
+
+  % Flechas de mezcla
+  \draw[arrow, dashed] (c1) -- (c2);
+  \draw[arrow, dashed] (c2) -- (c3);
+\end{tikzpicture}
+```
+
+### Implementación con código
+
+```{r}
+#| label: fig-gmm-implementacion
+#| fig-cap: "GMM: implementación con algoritmo EM"
+#| fig-width: 8
+#| fig-height: 4
+
+# Implementación simplificada de GMM con EM (1D)
+gmm_em <- function(datos, n_componentes = 2, n_iter = 50) {
+  n <- length(datos)
+
+  # Inicialización
+  set.seed(42)
+  mu <- quantile(datos, probs = seq(0.1, 0.9, length.out = n_componentes))
+  sigma <- rep(sd(datos) / n_componentes, n_componentes)
+  pi <- rep(1 / n_componentes, n_componentes)
+
+  for (iter in 1:n_iter) {
+    # E-step: calcular responsabilidades
+    resp <- matrix(0, nrow = n, ncol = n_componentes)
+    for (k in 1:n_componentes) {
+      resp[, k] <- pi[k] * dnorm(datos, mean = mu[k], sd = sigma[k])
+    }
+    resp <- resp / rowSums(resp)
+
+    # M-step: actualizar parámetros
+    nk <- colSums(resp)
+    pi <- nk / n
+    mu <- colSums(resp * datos) / nk
+    sigma <- sqrt(colSums(resp * (datos - matrix(mu, nrow = n, ncol = n_componentes, byrow = TRUE))^2) / nk)
+  }
+
+  return(list(mu = mu, sigma = sigma, pi = pi, resp = resp))
+}
+
+# Datos simulados
+set.seed(42)
+datos <- c(rnorm(300, mean = 0, sd = 1), rnorm(200, mean = 5, sd = 1.5))
+
+# Ejecutar GMM
+resultado_gmm <- gmm_em(datos, n_componentes = 2, n_iter = 50)
+
+cat("Medias estimadas:", round(resultado_gmm$mu, 3), "\n")
+cat("Desviaciones estándar estimadas:", round(resultado_gmm$sigma, 3), "\n")
+cat("Pesos de mezcla:", round(resultado_gmm$pi, 3), "\n")
+```
+
+### Aplicación de GMM: clustering
+
+```{r}
+#| label: fig-gmm-clustering-aplicacion
+#| fig-cap: "GMM: clustering de datos bidimensionales"
+#| fig-width: 8
+#| fig-height: 4
+
+set.seed(42)
+
+# Datos bidimensionales de dos componentes
+n <- 400
+componente <- sample(1:2, n, replace = TRUE, prob = c(0.6, 0.4))
+
+x <- numeric(n)
+y <- numeric(n)
+x[componente == 1] <- rnorm(sum(componente == 1), mean = 0, sd = 1)
+y[componente == 1] <- rnorm(sum(componente == 1), mean = 0, sd = 1)
+x[componente == 2] <- rnorm(sum(componente == 2), mean = 5, sd = 1.5)
+y[componente == 2] <- rnorm(sum(componente == 2), mean = 5, sd = 1.5)
+
+# Visualización
+plot(x, y, pch = 19, col = ifelse(componente == 1, rgb(0.2, 0.4, 0.8, 0.5), rgb(0.8, 0.3, 0.3, 0.5)),
+     main = "GMM: clustering de datos bidimensionales",
+     xlab = "X", ylab = "Y")
+legend("topright", legend = c("Componente 1", "Componente 2"),
+       col = c("steelblue", "coral"), pch = 19)
+```
+
+## Author-Topic Model
+
+### Fundamento matemático
+
+El Author-Topic Model extiende LDA para modelar la relación entre autores y temas. Cada autor tiene una distribución de temas, y cada documento de un autor se genera a partir de esa distribución.
+
+
+```{.tikz}
+%%| filename: author-topic-diagrama
+%%| caption: Author-Topic Model: autores, temas y palabras
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=1.5cm,
+  author/.style={rectangle, draw, rounded corners, fill=purple!15, minimum width=1.5cm, minimum height=0.8cm, align=center},
+  topic/.style={rectangle, draw, rounded corners, fill=green!20, minimum width=1.5cm, minimum height=0.8cm, align=center},
+  word/.style={rectangle, draw, rounded corners, fill=orange!20, minimum width=1.5cm, minimum height=0.8cm, align=center},
+  arrow/.style={->, thick}
+]
+  % Autores (columna izquierda)
+  \node[author] (a1) {Autor A};
+  \node[author, below=of a1] (a2) {Autor B};
+  \node[author, below=of a2] (a3) {Autor C};
+
+  % Temas (columna central)
+  \node[topic, right=2cm of a2] (t1) {Tema 1};
+  \node[topic, above=of t1] (t2) {Tema 2};
+  \node[topic, below=of t1] (t3) {Tema 3};
+
+  % Palabras (columna derecha)
+  \node[word, right=2cm of t2] (w1) {palabra 1};
+  \node[word, below=of w1] (w2) {palabra 2};
+  \node[word, below=of w2] (w3) {palabra 3};
+  \node[word, below=of w3] (w4) {palabra 4};
+
+  % Flechas de autores a temas (distribución theta)
+  \draw[arrow] (a1) -- (t1);
+  \draw[arrow] (a1) -- (t2);
+  \draw[arrow] (a2) -- (t2);
+  \draw[arrow] (a2) -- (t3);
+  \draw[arrow] (a3) -- (t1);
+  \draw[arrow] (a3) -- (t3);
+
+  % Flechas de temas a palabras (distribución phi)
+  \draw[arrow] (t1) -- (w1);
+  \draw[arrow] (t1) -- (w2);
+  \draw[arrow] (t2) -- (w2);
+  \draw[arrow] (t2) -- (w3);
+  \draw[arrow] (t3) -- (w3);
+  \draw[arrow] (t3) -- (w4);
+\end{tikzpicture}
+```
+
+### Implementación con código
+
+```{r}
+#| label: fig-author-topic-implementacion
+#| fig-cap: "Author-Topic Model: implementación simplificada"
+#| fig-width: 8
+#| fig-height: 4
+
+# Implementación simplificada del Author-Topic Model
+author_topic_gibbs <- function(dtm, autores, n_temas = 2, n_iter = 50, alpha = 0.1, beta = 0.1) {
+  n_docs <- nrow(dtm)
+  n_palabras <- ncol(dtm)
+  n_autores <- length(unique(autores))
+
+  # Mapear autores a índices
+  autores_idx <- as.integer(factor(autores))
+
+  # Inicialización
+  set.seed(42)
+  temas <- matrix(0, nrow = n_docs, ncol = n_palabras)
+  for (d in 1:n_docs) {
+    for (w in 1:n_palabras) {
+      if (dtm[d, w] > 0) {
+        temas[d, w] <- sample(1:n_temas, 1)
+      }
+    }
+  }
+
+  # Contadores
+  n_ak <- matrix(0, nrow = n_autores, ncol = n_temas)
+  n_kw <- matrix(0, nrow = n_temas, ncol = n_palabras)
+  n_k <- numeric(n_temas)
+
+  for (d in 1:n_docs) {
+    a <- autores_idx[d]
+    for (w in 1:n_palabras) {
+      if (dtm[d, w] > 0) {
+        k <- temas[d, w]
+        n_ak[a, k] <- n_ak[a, k] + dtm[d, w]
+        n_kw[k, w] <- n_kw[k, w] + dtm[d, w]
+        n_k[k] <- n_k[k] + dtm[d, w]
+      }
+    }
+  }
+
+  # Gibbs Sampling
+  for (iter in 1:n_iter) {
+    for (d in 1:n_docs) {
+      a <- autores_idx[d]
+      for (w in 1:n_palabras) {
+        if (dtm[d, w] > 0) {
+          k_actual <- temas[d, w]
+          n_ak[a, k_actual] <- n_ak[a, k_actual] - dtm[d, w]
+          n_kw[k_actual, w] <- n_kw[k_actual, w] - dtm[d, w]
+          n_k[k_actual] <- n_k[k_actual] - dtm[d, w]
+
+          probs <- numeric(n_temas)
+          for (k in 1:n_temas) {
+            probs[k] <- (n_ak[a, k] + alpha) * (n_kw[k, w] + beta) / (n_k[k] + n_palabras * beta)
+          }
+          probs <- probs / sum(probs)
+
+          k_nuevo <- sample(1:n_temas, 1, prob = probs)
+          temas[d, w] <- k_nuevo
+          n_ak[a, k_nuevo] <- n_ak[a, k_nuevo] + dtm[d, w]
+          n_kw[k_nuevo, w] <- n_kw[k_nuevo, w] + dtm[d, w]
+          n_k[k_nuevo] <- n_k[k_nuevo] + dtm[d, w]
+        }
+      }
+    }
+  }
+
+  # Distribuciones estimadas
+  theta <- (n_ak + alpha) / rowSums(n_ak + alpha)
+  phi <- (n_kw + beta) / rowSums(n_kw + beta)
+
+  return(list(theta = theta, phi = phi, temas = temas))
+}
+
+# Datos de ejemplo con autores
+documentos <- list(
+  c("gato", "come", "pescado", "gato", "duerme"),
+  c("perro", "come", "carne", "perro", "corre"),
+  c("gato", "duerme", "pescado", "gato", "come"),
+  c("perro", "corre", "carne", "perro", "come")
+)
+
+autores <- c("Autor A", "Autor A", "Autor B", "Autor B")
+
+# Vocabulario
+vocabulario <- unique(unlist(documentos))
+dtm <- matrix(0, nrow = length(documentos), ncol = length(vocabulario))
+rownames(dtm) <- paste0("Doc", 1:length(documentos))
+colnames(dtm) <- vocabulario
+
+for (i in seq_along(documentos)) {
+  for (palabra in documentos[[i]]) {
+    dtm[i, palabra] <- dtm[i, palabra] + 1
+  }
+}
+
+# Ejecutar Author-Topic Model
+resultado_at <- author_topic_gibbs(dtm, autores, n_temas = 2, n_iter = 50)
+
+cat("Distribución de temas por autor (theta):\n")
+print(round(resultado_at$theta, 3))
+cat("\nDistribución de palabras por tema (phi):\n")
+print(round(resultado_at$phi, 3))
+```
+
+## Comparación de los tres modelos
+
+| Característica | LDA | GMM | Author-Topic |
+|---|---|---|---|
+| Tipo de datos | Texto | Continuos | Texto con autores |
+| Variables latentes | Temas por documento | Componentes gaussianas | Temas por autor |
+| Objetivo | Descubrir temas | Agrupar datos | Relacionar autores y temas |
+| Algoritmo | Gibbs Sampling / Variacional | EM | Gibbs Sampling |
+| Aplicación | Análisis de textos | Clustering | Análisis bibliométrico |
+
+## Resumen
+
+| Modelo | Fundamento | Aplicación |
+|---|---|---|
+| LDA | Mezcla de temas por documento | Descubrimiento de temas |
+| GMM | Mezcla de gaussianas | Clustering de datos continuos |
+| Author-Topic | Mezcla de temas por autor | Análisis de autores y temas |
+
+## Ejercicios
+
+::: {.content-visible when-profile="estudiante"}
+1. Implementa LDA con Gibbs Sampling para un conjunto de documentos de tu elección. ¿Cuántos temas identificas? ¿Qué palabras asocias a cada tema?
+2. Implementa GMM con EM para un conjunto de datos continuos. ¿Cómo determinas el número de componentes?
+3. Implementa el Author-Topic Model para un conjunto de documentos con autores. ¿Qué temas asocias a cada autor?
+4. Compara LDA y Author-Topic Model. ¿En qué casos usarías cada uno?
+:::
+
+::: {.content-visible when-profile="docente"}
+**Soluciones:**
+
+1. LDA descubre los temas a partir de la co-ocurrencia de palabras. El número de temas se puede determinar con criterios como la perplejidad o la coherencia de temas.
+
+2. El número de componentes se puede determinar con BIC, AIC o validación cruzada.
+
+3. El Author-Topic Model asocia temas a autores, permitiendo identificar las áreas de especialización de cada autor.
+
+4. LDA se usa cuando se quiere descubrir temas en documentos; Author-Topic se usa cuando se quiere relacionar autores con temas. Author-Topic es útil en análisis bibliométrico y en sistemas de recomendación de artículos.
+
+**Nota pedagógica**: Los ejercicios 1, 2 y 3 son útiles para que los estudiantes implementen los modelos desde cero. Enfatizar la importancia de la inicialización y de la convergencia en los algoritmos iterativos.
 :::

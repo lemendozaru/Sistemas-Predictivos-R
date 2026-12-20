@@ -1,5 +1,293 @@
-# 02-teorema-bayes
+# Teorema de Bayes
 
-::: {.callout-warning}
-Capítulo en construcción.
+## ¿Qué es el Teorema de Bayes?
+
+El **Teorema de Bayes** es una fórmula fundamental de la probabilidad que permite actualizar nuestras creencias sobre un evento a la luz de nueva evidencia. Es la base de la inferencia bayesiana y de muchos sistemas predictivos.
+
+$$P(A | B) = \frac{P(B | A) \cdot P(A)}{P(B)}$$
+
+Donde:
+- $P(A | B)$ es la **probabilidad posterior**: lo que creemos sobre $A$ después de observar $B$
+- $P(B | A)$ es la **verosimilitud**: la probabilidad de observar $B$ si $A$ es cierto
+- $P(A)$ es la **probabilidad previa**: lo que creemos sobre $A$ antes de observar $B$
+- $P(B)$ es la **evidencia**: la probabilidad de observar $B$
+
+::: {.callout-note}
+## Intuición
+
+Piensa en el Teorema de Bayes como una "máquina de actualizar creencias". Tienes una creencia inicial (prior), observas nueva evidencia (verosimilitud), y actualizas tu creencia (posterior). Es la forma matemática de aprender de la experiencia.
+:::
+
+## Ejemplo clásico: diagnóstico médico
+
+Supongamos que:
+- $D$: el paciente tiene una enfermedad (prevalencia $P(D) = 0.01$)
+- $T$: la prueba da positivo (sensibilidad $P(T | D) = 0.95$, especificidad $P(T^c | D^c) = 0.90$)
+
+```{r}
+#| label: fig-bayes-medico
+#| fig-cap: "Teorema de Bayes: diagnóstico médico"
+#| fig-width: 8
+#| fig-height: 4
+
+# Parámetros
+p_D <- 0.01           # prevalencia
+p_T_dado_D <- 0.95    # sensibilidad
+p_Tc_dado_Dc <- 0.90  # especificidad
+
+# Probabilidad de falso positivo
+p_T_dado_Dc <- 1 - p_Tc_dado_Dc
+
+# Probabilidad de positivo (evidencia)
+p_T <- p_T_dado_D * p_D + p_T_dado_Dc * (1 - p_D)
+
+# Probabilidad posterior: P(D | T)
+p_D_dado_T <- (p_T_dado_D * p_D) / p_T
+
+cat("P(D) =", p_D, "\n")
+cat("P(T | D) =", p_T_dado_D, "\n")
+cat("P(T | D^c) =", p_T_dado_Dc, "\n")
+cat("P(T) =", p_T, "\n")
+cat("\nP(D | T) =", p_D_dado_T, "\n")
+```
+
+### Interpretación del resultado
+
+Aunque la prueba tiene una sensibilidad del 95%, la probabilidad de tener la enfermedad dado un resultado positivo es solo **8.76%**. Esto se debe a que la enfermedad es muy rara (1% de prevalencia), y los falsos positivos (10% de los sanos) son más numerosos que los verdaderos positivos.
+
+### Visualización del Teorema de Bayes
+
+```{.tikz}
+%%| filename: arbol-bayes
+%%| caption: Árbol de probabilidad para el diagnóstico médico
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=1.2cm,
+  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=1.5cm, minimum height=0.8cm, align=center},
+  arrow/.style={->, thick}
+]
+  \node[box] (root) {Paciente};
+  \node[box, below left=of root] (D) {Enfermo\\$P(D)=0.01$};
+  \node[box, below right=of root] (Dc) {Sano\\$P(D^c)=0.99$};
+  \node[box, below left=0.5cm and 0.2cm of D] (TD) {Positivo\\$P(T|D)=0.95$};
+  \node[box, below right=0.2cm and 0.2cm of D] (TcD) {Negativo\\$P(T^c|D)=0.05$};
+  \node[box, below left=2.5cm and 0.2cm of Dc] (TDc) {Positivo\\$P(T|D^c)=0.10$};
+  \node[box, below right=0.5cm and 0.2cm of Dc] (TcDc) {Negativo\\$P(T^c|D^c)=0.90$};
+
+  \draw[arrow] (root) -- (D);
+  \draw[arrow] (root) -- (Dc);
+  \draw[arrow] (D) -- (TD);
+  \draw[arrow] (D) -- (TcD);
+  \draw[arrow] (Dc) -- (TDc);
+  \draw[arrow] (Dc) -- (TcDc);
+\end{tikzpicture}
+```
+
+## Formulación general del Teorema de Bayes
+
+Para un conjunto de hipótesis mutuamente excluyentes $H_1, H_2, \dots, H_n$ que cubren todo el espacio muestral:
+
+$$P(H_i | E) = \frac{P(E | H_i) \cdot P(H_i)}{\sum_{j=1}^n P(E | H_j) \cdot P(H_j)}$$
+
+Donde $E$ es la evidencia observada.
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-bayes-general
+#| fig-cap: "Teorema de Bayes con múltiples hipótesis"
+#| fig-width: 8
+#| fig-height: 4
+
+# Tres hipótesis: H1, H2, H3 con priors
+priors <- c(0.2, 0.5, 0.3)
+
+# Verosimilitudes: P(E | H_i)
+verosimilitudes <- c(0.8, 0.4, 0.1)
+
+# Evidencia total
+evidencia <- sum(priors * verosimilitudes)
+
+# Posteriores
+posteriores <- (priors * verosimilitudes) / evidencia
+
+cat("Priors:        ", priors, "\n")
+cat("Verosimilitudes:", verosimilitudes, "\n")
+cat("Evidencia:     ", evidencia, "\n")
+cat("Posteriores:   ", posteriores, "\n")
+
+# Visualización
+par(mfrow = c(1, 2))
+barplot(priors, names.arg = c("H1", "H2", "H3"),
+        main = "Priors", ylab = "Probabilidad", col = "steelblue")
+barplot(posteriores, names.arg = c("H1", "H2", "H3"),
+        main = "Posteriores", ylab = "Probabilidad", col = "coral")
+```
+
+## Aplicaciones del Teorema de Bayes
+
+### Filtros de spam
+
+Un filtro de spam utiliza el Teorema de Bayes para calcular la probabilidad de que un correo sea spam dado que contiene ciertas palabras.
+
+```{r}
+#| label: fig-spam
+#| fig-cap: "Filtro de spam con Teorema de Bayes"
+#| fig-width: 8
+#| fig-height: 4
+
+# P(spam) = 0.3
+# P("gratis" | spam) = 0.8
+# P("gratis" | no spam) = 0.1
+
+p_spam <- 0.3
+p_gratis_dado_spam <- 0.8
+p_gratis_dado_no_spam <- 0.1
+
+# Evidencia
+p_gratis <- p_gratis_dado_spam * p_spam + p_gratis_dado_no_spam * (1 - p_spam)
+
+# Posterior
+p_spam_dado_gratis <- (p_gratis_dado_spam * p_spam) / p_gratis
+
+cat("P(spam) =", p_spam, "\n")
+cat("P(gratis | spam) =", p_gratis_dado_spam, "\n")
+cat("P(gratis | no spam) =", p_gratis_dado_no_spam, "\n")
+cat("P(gratis) =", p_gratis, "\n")
+cat("\nP(spam | gratis) =", p_spam_dado_gratis, "\n")
+```
+
+### Actualización secuencial de creencias
+
+El Teorema de Bayes se puede aplicar de forma secuencial: cada nueva evidencia actualiza la creencia anterior.
+
+```{r}
+#| label: fig-secuencial
+#| fig-cap: "Actualización secuencial de creencias con Teorema de Bayes"
+#| fig-width: 8
+#| fig-height: 4
+
+# Creencia inicial
+p <- 0.5
+
+# Secuencia de evidencias
+evidencias <- c(0.8, 0.7, 0.9, 0.6, 0.85)
+
+# Actualización secuencial
+posteriores <- numeric(length(evidencias))
+for (i in seq_along(evidencias)) {
+  p <- (evidencias[i] * p) / (evidencias[i] * p + (1 - evidencias[i]) * (1 - p))
+  posteriores[i] <- p
+}
+
+plot(1:length(evidencias), posteriores, type = "b", pch = 19,
+     col = "steelblue", ylim = c(0, 1),
+     main = "Actualización secuencial de creencias",
+     xlab = "Evidencia", ylab = "Probabilidad posterior")
+abline(h = 0.5, col = "red", lty = 2)
+```
+
+## Redes bayesianas: introducción
+
+Una **red bayesiana** es un grafo dirigido acíclico (DAG) que representa las dependencias condicionales entre un conjunto de variables. Cada nodo es una variable, y cada arco representa una dependencia probabilística.
+
+### Componentes de una red bayesiana
+
+1. **Nodos**: variables aleatorias
+2. **Arcos dirigidos**: dependencias condicionales
+3. **Tablas de probabilidad condicional (CPT)**: para cada nodo, la probabilidad de sus valores dado el valor de sus padres
+
+### Ejemplo: red bayesiana simple
+
+```{.tikz}
+%%| filename: red-bayesiana-simple
+%%| caption: Red bayesiana simple: lluvia, aspersor y pasto mojado
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=2cm,
+  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=2cm, minimum height=1cm, align=center},
+  arrow/.style={->, thick}
+]
+  \node[box] (lluvia) {Lluvia};
+  \node[box, right=of lluvia] (aspersor) {Aspersor};
+  \node[box, below right=1.5cm and 0.5cm of lluvia] (pasto) {Pasto\\mojado};
+
+  \draw[arrow] (lluvia) -- (pasto);
+  \draw[arrow] (aspersor) -- (pasto);
+\end{tikzpicture}
+```
+
+### Interpretación
+
+- **Lluvia** y **Aspersor** son variables independientes (no hay arco entre ellas)
+- **Pasto mojado** depende de ambas: $P(\text{Pasto mojado} | \text{Lluvia}, \text{Aspersor})$
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-red-bayesiana
+#| fig-cap: "Red bayesiana: probabilidad de pasto mojado"
+#| fig-width: 8
+#| fig-height: 4
+
+# Probabilidades
+p_lluvia <- 0.2
+p_aspersor <- 0.1
+
+# P(pasto mojado | lluvia, aspersor)
+p_mojado <- function(lluvia, aspersor) {
+  if (lluvia & aspersor) return(0.99)
+  if (lluvia & !aspersor) return(0.8)
+  if (!lluvia & aspersor) return(0.9)
+  return(0.01)
+}
+
+# Simulación
+set.seed(42)
+n <- 10000
+lluvia <- rbinom(n, 1, p_lluvia)
+aspersor <- rbinom(n, 1, p_aspersor)
+
+pasto <- numeric(n)
+for (i in 1:n) {
+  pasto[i] <- rbinom(1, 1, p_mojado(lluvia[i], aspersor[i]))
+}
+
+cat("P(pasto mojado) =", mean(pasto), "\n")
+cat("P(pasto mojado | lluvia) =", mean(pasto[lluvia == 1]), "\n")
+cat("P(pasto mojado | aspersor) =", mean(pasto[aspersor == 1]), "\n")
+cat("P(pasto mojado | lluvia y aspersor) =", mean(pasto[lluvia == 1 & aspersor == 1]), "\n")
+```
+
+## Resumen
+
+| Concepto | Fórmula / Definición |
+|---|---|
+| Teorema de Bayes | $P(A | B) = \frac{P(B | A) \cdot P(A)}{P(B)}$ |
+| Probabilidad posterior | $P(A | B)$: lo que creemos después de observar $B$ |
+| Verosimilitud | $P(B | A)$: probabilidad de observar $B$ si $A$ es cierto |
+| Prior | $P(A)$: lo que creemos antes de observar $B$ |
+| Evidencia | $P(B)$: probabilidad de observar $B$ |
+
+## Ejercicios
+
+::: {.content-visible when-profile="estudiante"}
+1. Un test de diagnóstico tiene una sensibilidad del 99% y una especificidad del 95%. Si la prevalencia de la enfermedad es del 0.1%, calcula $P(D | T)$ cuando el test da positivo.
+2. Un filtro de spam tiene las siguientes probabilidades: $P(\text{spam}) = 0.4$, $P(\text{"oferta"} | \text{spam}) = 0.7$, $P(\text{"oferta"} | \text{no spam}) = 0.05$. Calcula $P(\text{spam} | \text{"oferta"})$.
+3. Aplica el Teorema de Bayes de forma secuencial: comienza con $P(H) = 0.5$ y actualiza con tres evidencias con verosimilitudes 0.8, 0.6 y 0.9. ¿Cómo cambia la probabilidad posterior?
+4. Explica con tus palabras la diferencia entre prior, verosimilitud y posterior. Da un ejemplo de cada uno en el contexto de un sistema predictivo.
+:::
+
+::: {.content-visible when-profile="docente"}
+**Soluciones:**
+
+1. $P(D | T) = \frac{0.99 \times 0.001}{0.99 \times 0.001 + 0.05 \times 0.999} \approx 0.0194$. Aunque la sensibilidad es alta, la baja prevalencia hace que la probabilidad posterior sea baja.
+
+2. $P(\text{spam} | \text{"oferta"}) = \frac{0.7 \times 0.4}{0.7 \times 0.4 + 0.05 \times 0.6} \approx 0.903$.
+
+3. La probabilidad posterior se actualiza secuencialmente: después de la primera evidencia es $\approx 0.8$, después de la segunda $\approx 0.857$, después de la tercera $\approx 0.982$. Cada evidencia positiva aumenta la confianza.
+
+4. El prior es lo que creemos antes de observar datos; la verosimilitud es la probabilidad de observar los datos dado que la hipótesis es cierta; el posterior es lo que creemos después de observar los datos. Ejemplo: en un filtro de spam, el prior es la proporción de spam en el correo; la verosimilitud es la probabilidad de que un correo spam contenga ciertas palabras; el posterior es la probabilidad de que un correo sea spam dado que contiene esas palabras.
+
+**Nota pedagógica**: El ejercicio 1 es contraintuitivo: incluso con una sensibilidad del 99%, si la prevalencia es del 0.1%, la probabilidad posterior es solo 1.94%. Enfatizar que esto se debe a la baja prevalencia y que es un ejemplo clásico de la "falacia de la tasa base".
 :::

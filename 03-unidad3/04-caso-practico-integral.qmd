@@ -1,5 +1,350 @@
-# 04-caso-practico-integral
+# Caso práctico integral
 
-::: {.callout-warning}
-Capítulo en construcción.
+## Introducción
+
+Este capítulo integra todos los conceptos del libro en un caso práctico completo. Se aborda un problema de predicción de abandono de clientes (churn) en una empresa de telecomunicaciones, aplicando las cinco fases del proceso de análisis predictivo, los métodos probabilísticos y los modelos de aplicación.
+
+::: {.callout-note}
+## Intuición
+
+Piensa en este caso práctico como un "ensayo general" de todo lo aprendido. Vas a recorrer el proceso completo: desde definir el problema hasta desplegar el modelo, pasando por la recolección de datos, el análisis, el modelado y la evaluación. Es la oportunidad de integrar los conceptos de las tres unidades.
+:::
+
+## Fase 1: Definir el proyecto
+
+### Contexto del problema
+
+Una empresa de telecomunicaciones quiere predecir qué clientes abandonarán el servicio en los próximos 3 meses. El objetivo es identificar a los clientes en riesgo para tomar acciones de retención.
+
+### Variable objetivo y métricas
+
+- **Variable objetivo**: abandono del cliente (sí/no)
+- **Variables predictoras**: uso del servicio, facturación, tiempo como cliente, quejas, etc.
+- **Métrica de evaluación**: precisión, recall, F1-score, AUC-ROC
+
+### Roles del proyecto
+
+| Rol | Responsabilidad |
+|---|---|
+| Analista de negocio | Definir el problema y las métricas |
+| Estadista / Minero de datos | Explorar datos y entrenar modelos |
+| Analista de TI | Integrar el modelo en producción |
+| Administrador de proyecto | Coordinar el equipo y los recursos |
+
+## Fase 2: Recolectar datos
+
+### Simulación de datos
+
+```{r}
+#| label: fig-datos-churn
+#| fig-cap: "Datos simulados de clientes con abandono"
+#| fig-width: 8
+#| fig-height: 4
+
+set.seed(42)
+n <- 1000
+
+# Simulación de datos de clientes
+datos <- data.frame(
+  cliente_id = 1:n,
+  tiempo_cliente = sample(1:60, n, replace = TRUE),
+  uso_mensual = rnorm(n, mean = 500, sd = 150),
+  facturacion = rnorm(n, mean = 800, sd = 200),
+  quejas = rpois(n, lambda = 0.5),
+  abandono = NA
+)
+
+# Generar abandono basado en las variables
+prob_abandono <- plogis(-2 + 0.01 * datos$quejas - 0.005 * datos$tiempo_cliente + 0.001 * datos$facturacion)
+datos$abandono <- rbinom(n, 1, prob_abandono)
+
+cat("Distribución de abandono:\n")
+print(table(datos$abandono))
+
+cat("\nResumen estadístico:\n")
+print(summary(datos[, c("tiempo_cliente", "uso_mensual", "facturacion", "quejas")]))
+```
+
+### Limpieza de datos
+
+```{r}
+#| label: fig-limpieza
+#| fig-cap: "Limpieza de datos: valores faltantes y atípicos"
+#| fig-width: 8
+#| fig-height: 4
+
+# Verificar valores faltantes
+cat("Valores faltantes por columna:\n")
+print(colSums(is.na(datos)))
+
+# Detectar atípicos en facturacion
+Q1 <- quantile(datos$facturacion, 0.25)
+Q3 <- quantile(datos$facturacion, 0.75)
+IQR <- Q3 - Q1
+limite_inferior <- Q1 - 1.5 * IQR
+limite_superior <- Q3 + 1.5 * IQR
+
+atipicos <- datos$facturacion < limite_inferior | datos$facturacion > limite_superior
+cat("\nNúmero de atípicos en facturacion:", sum(atipicos), "\n")
+
+# Visualización
+boxplot(datos$facturacion, main = "Facturación: detección de atípicos",
+        ylab = "Facturación ($)", col = "steelblue")
+```
+
+## Fase 3: Análisis de datos
+
+### Análisis exploratorio
+
+```{r}
+#| label: fig-eda-churn
+#| fig-cap: "Análisis exploratorio: relación de variables con abandono"
+#| fig-width: 10
+#| fig-height: 4
+
+par(mfrow = c(1, 3))
+
+# Tiempo como cliente vs abandono
+boxplot(tiempo_cliente ~ abandono, data = datos,
+        main = "Tiempo como cliente vs abandono",
+        xlab = "Abandono", ylab = "Meses", col = c("steelblue", "coral"))
+
+# Uso mensual vs abandono
+boxplot(uso_mensual ~ abandono, data = datos,
+        main = "Uso mensual vs abandono",
+        xlab = "Abandono", ylab = "Uso mensual", col = c("steelblue", "coral"))
+
+# Quejas vs abandono
+boxplot(quejas ~ abandono, data = datos,
+        main = "Quejas vs abandono",
+        xlab = "Abandono", ylab = "Quejas", col = c("steelblue", "coral"))
+```
+
+### Matriz de correlación
+
+```{r}
+#| label: fig-correlacion-churn
+#| fig-cap: "Matriz de correlación de variables"
+#| fig-width: 8
+#| fig-height: 6
+
+# Matriz de correlación
+variables <- datos[, c("tiempo_cliente", "uso_mensual", "facturacion", "quejas", "abandono")]
+cor_matrix <- cor(variables)
+
+# Visualización
+image(1:ncol(cor_matrix), 1:nrow(cor_matrix), cor_matrix,
+      main = "Matriz de correlación",
+      xlab = "", ylab = "", axes = FALSE,
+      col = colorRampPalette(c("blue", "white", "red"))(20))
+axis(1, 1:ncol(cor_matrix), colnames(cor_matrix), las = 2)
+axis(2, 1:nrow(cor_matrix), rownames(cor_matrix), las = 2)
+```
+
+## Fase 4: Modelado
+
+### División de datos
+
+```{r}
+#| label: fig-division
+#| fig-cap: "División de datos en entrenamiento y prueba"
+#| fig-width: 8
+#| fig-height: 4
+
+set.seed(42)
+
+# División 70/30
+train_idx <- sample(1:nrow(datos), size = 0.7 * nrow(datos))
+train <- datos[train_idx, ]
+test <- datos[-train_idx, ]
+
+cat("Tamaño de entrenamiento:", nrow(train), "\n")
+cat("Tamaño de prueba:", nrow(test), "\n")
+cat("\nProporción de abandono en entrenamiento:\n")
+print(table(train$abandono) / nrow(train))
+cat("\nProporción de abandono en prueba:\n")
+print(table(test$abandono) / nrow(test))
+```
+
+### Modelo de regresión logística
+
+```{r}
+#| label: fig-modelo-logistico
+#| fig-cap: "Modelo de regresión logística para predecir abandono"
+#| fig-width: 8
+#| fig-height: 4
+
+# Modelo de regresión logística
+modelo <- glm(abandono ~ tiempo_cliente + uso_mensual + facturacion + quejas,
+              data = train, family = binomial)
+
+cat("Resumen del modelo:\n")
+print(summary(modelo))
+
+# Predicciones
+pred_prob <- predict(modelo, newdata = test, type = "response")
+pred_clase <- ifelse(pred_prob > 0.5, 1, 0)
+
+# Matriz de confusión
+conf_matrix <- table(Predicción = pred_clase, Real = test$abandono)
+cat("\nMatriz de confusión:\n")
+print(conf_matrix)
+```
+
+### Evaluación del modelo
+
+```{r}
+#| label: fig-evaluacion
+#| fig-cap: "Evaluación del modelo: métricas de rendimiento"
+#| fig-width: 8
+#| fig-height: 4
+
+# Métricas
+accuracy <- sum(diag(conf_matrix)) / sum(conf_matrix)
+precision <- conf_matrix[2, 2] / sum(conf_matrix[, 2])
+recall <- conf_matrix[2, 2] / sum(conf_matrix[2, ])
+f1 <- 2 * precision * recall / (precision + recall)
+
+cat("Accuracy:", round(accuracy, 4), "\n")
+cat("Precisión:", round(precision, 4), "\n")
+cat("Recall:", round(recall, 4), "\n")
+cat("F1-score:", round(f1, 4), "\n")
+
+# Curva ROC
+library(pROC)
+roc_obj <- roc(test$abandono, pred_prob)
+plot(roc_obj, main = "Curva ROC", col = "steelblue", lwd = 2)
+cat("\nAUC-ROC:", round(auc(roc_obj), 4), "\n")
+```
+
+### Comparación con Naive Bayes
+
+```{r}
+#| label: fig-naive-bayes-churn
+#| fig-cap: "Comparación: regresión logística vs Naive Bayes"
+#| fig-width: 8
+#| fig-height: 4
+
+# Naive Bayes simple
+# Calcular probabilidades condicionales
+p_abandono <- mean(train$abandono == 1)
+p_no_abandono <- 1 - p_abandono
+
+# Para cada variable, calcular la media y sd condicional
+calcular_score <- function(datos_test, clase) {
+  datos_clase <- train[train$abandono == clase, ]
+  score <- rep(1, nrow(datos_test))
+  for (var in c("tiempo_cliente", "uso_mensual", "facturacion", "quejas")) {
+    media <- mean(datos_clase[[var]])
+    sd <- sd(datos_clase[[var]])
+    score <- score * dnorm(datos_test[[var]], mean = media, sd = sd)
+  }
+  score * mean(train$abandono == clase)
+}
+
+score_1 <- calcular_score(test, 1)
+score_0 <- calcular_score(test, 0)
+
+pred_nb <- ifelse(score_1 > score_0, 1, 0)
+conf_nb <- table(Predicción = pred_nb, Real = test$abandono)
+
+accuracy_nb <- sum(diag(conf_nb)) / sum(conf_nb)
+cat("Accuracy Naive Bayes:", round(accuracy_nb, 4), "\n")
+cat("Accuracy Regresión Logística:", round(accuracy, 4), "\n")
+
+# Comparación visual
+barplot(c(accuracy, accuracy_nb), names.arg = c("Regresión Logística", "Naive Bayes"),
+        main = "Comparación de modelos", ylab = "Accuracy", col = c("steelblue", "coral"))
+```
+
+## Fase 5: Despliegue y control
+
+### Monitoreo del modelo
+
+```{r}
+#| label: fig-monitoreo
+#| fig-cap: "Monitoreo del rendimiento del modelo a lo largo del tiempo"
+#| fig-width: 8
+#| fig-height: 4
+
+set.seed(42)
+meses <- 1:12
+rendimiento <- accuracy - 0.005 * meses + rnorm(12, 0, 0.02)
+
+plot(meses, rendimiento, type = "b", pch = 19, col = "steelblue",
+     main = "Monitoreo del rendimiento del modelo",
+     xlab = "Mes", ylab = "Accuracy", ylim = c(0.6, 0.9))
+abline(h = 0.75, col = "red", lty = 2, lwd = 2)
+text(6, 0.73, "Umbral de reentrenamiento", col = "red")
+```
+
+### Interpretación de resultados
+
+El modelo de regresión logística muestra que:
+
+- **Tiempo como cliente**: a mayor tiempo, menor probabilidad de abandono
+- **Quejas**: a mayor número de quejas, mayor probabilidad de abandono
+- **Facturación**: a mayor facturación, mayor probabilidad de abandono
+
+Estos resultados son consistentes con la lógica del negocio: los clientes con más quejas y mayor facturación son más propensos a abandonar.
+
+## Resumen del caso práctico
+
+| Fase | Actividad | Resultado |
+|---|---|---|
+| Definir proyecto | Identificar problema y métricas | Variable objetivo: abandono |
+| Recolectar datos | Simular datos de clientes | 1000 registros |
+| Análisis de datos | EDA y matriz de correlación | Patrones identificados |
+| Modelado | Regresión logística y Naive Bayes | Accuracy ~0.75 |
+| Despliegue y control | Monitoreo del rendimiento | Umbral de reentrenamiento |
+
+
+```{.tikz}
+%%| filename: flujo-caso-practico
+%%| caption: Flujo del caso práctico integral
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=1.2cm,
+  stage/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=2.5cm, minimum height=1cm, align=center},
+  arrow/.style={->, thick}
+]
+  % Fases del caso práctico
+  \node[stage] (definir) {Definir\\proyecto};
+  \node[stage, right=of definir] (recolectar) {Recolectar\\datos};
+  \node[stage, right=of recolectar] (analizar) {Análisis\\de datos};
+  \node[stage, below=of analizar] (modelar) {Modelado};
+  \node[stage, left=of modelar] (evaluar) {Evaluación};
+  \node[stage, left=of evaluar] (desplegar) {Despliegue\\y control};
+
+  % Flechas del flujo
+  \draw[arrow] (definir) -- (recolectar);
+  \draw[arrow] (recolectar) -- (analizar);
+  \draw[arrow] (analizar) -- (modelar);
+  \draw[arrow] (modelar) -- (evaluar);
+  \draw[arrow] (evaluar) -- (desplegar);
+  \draw[arrow, dashed] (desplegar) -- ++(-2,0) |- (definir);
+\end{tikzpicture}
+```
+
+## Ejercicios
+
+::: {.content-visible when-profile="estudiante"}
+1. Extiende el caso práctico con nuevas variables (por ejemplo, tipo de plan, método de pago) y evalúa si mejoran el modelo.
+2. Implementa un modelo de Random Forest para predecir abandono y compara su rendimiento con la regresión logística.
+3. Diseña un plan de acción para retener a los clientes identificados como riesgo de abandono.
+4. Investiga cómo se implementaría este modelo en producción (por ejemplo, con Plumber o Shiny).
+:::
+
+::: {.content-visible when-profile="docente"}
+**Soluciones:**
+
+1. Las nuevas variables pueden mejorar el modelo si tienen poder predictivo. Se debe evaluar con validación cruzada y comparar métricas (accuracy, F1, AUC).
+
+2. Random Forest puede capturar relaciones no lineales y mejorar el rendimiento. Se debe comparar con la regresión logística usando las mismas métricas.
+
+3. El plan de acción puede incluir: ofertas personalizadas, descuentos, mejora del servicio al cliente, encuestas de satisfacción.
+
+4. El modelo se puede desplegar con Plumber (API REST en R) o Shiny (aplicación web interactiva). Se debe monitorear el rendimiento en producción y reentrenar periódicamente.
+
+**Nota pedagógica**: Este caso práctico integra todos los conceptos del libro. Enfatizar que el proceso de análisis predictivo es iterativo: los resultados del monitoreo pueden llevar a redefinir el problema o recolectar más datos.
 :::

@@ -1,5 +1,80 @@
-# referencias
+# Referencias {.unnumbered}
 
-::: {.callout-warning}
-Capítulo en construcción.
-:::
+## Referencias bibliográficas
+
+| Autor | Año | Título | Lugar | Editorial | ISBN |
+|---|---|---|---|---|---|
+| Vijay Kotu, Bala Deshpande | 2014 | Predictive Analytics and Data Mining: Concepts and Practice with RapidMiner | USA | Morgan Kaufmann | 978-0128016503 |
+| Arthur Zhang | 2017 | Algorithms, Data Science Data Mining, Statistics, Big Data, and Predictive Analysis to Improve Business Work, and Life | | CreateSpace Independent Publishing Platform | 978-1544603971 |
+| Ashish Kumar | 2016 | Learning Predictive Analytics with Python | | Packt Publishing | 978-1783983261 |
+| Eric Siegel | 2013 | Predictive Analytics: The Power to Predict Who Will Click, Buy, Lie, or Die | USA | John Wiley & Sons | 978-1118416853 |
+| Enrique Castillo, José Manuel Gutiérrez, Ali S. Hadi | | Sistemas expertos y modelos de redes probabilísticas | | | |
+
+## Referencias digitales
+
+| Autor | Fecha de recuperación | Título | Vínculo |
+|---|---|---|---|
+| Augusto Pereira González | 24 de junio del 2024 | Análisis predictivo de datos mediante técnicas de regresión estadística | http://eprints.ucm.es/11389/1/Analisis_Predictivo_de_Datos.pdf |
+
+## Bibliografía complementaria
+
+### Libros de estadística y probabilidad
+
+- Casella, G., & Berger, R. L. (2002). *Statistical Inference* (2nd ed.). Duxbury.
+- Ross, S. M. (2014). *Introduction to Probability Models* (11th ed.). Academic Press.
+- Murphy, K. P. (2012). *Machine Learning: A Probabilistic Perspective*. MIT Press.
+
+### Libros de aprendizaje automático
+
+- Bishop, C. M. (2006). *Pattern Recognition and Machine Learning*. Springer.
+- Hastie, T., Tibshirani, R., & Friedman, J. (2009). *The Elements of Statistical Learning* (2nd ed.). Springer.
+- James, G., Witten, D., Hastie, T., & Tibshirani, R. (2013). *An Introduction to Statistical Learning*. Springer.
+
+### Libros de análisis predictivo
+
+- Kuhn, M., & Johnson, K. (2013). *Applied Predictive Modeling*. Springer.
+- Shmueli, G., & Lichtendahl, K. C. (2016). *Practical Time Series Forecasting with R*. Axelrod Schnall.
+- Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and Practice* (3rd ed.). OTexts.
+
+### Libros de redes bayesianas
+
+- Koller, D., & Friedman, N. (2009). *Probabilistic Graphical Models: Principles and Techniques*. MIT Press.
+- Pearl, J. (1988). *Probabilistic Reasoning in Intelligent Systems*. Morgan Kaufmann.
+- Jensen, F. V., & Nielsen, T. D. (2007). *Bayesian Networks and Decision Graphs* (2nd ed.). Springer.
+
+### Libros de modelos ocultos de Markov
+
+- Rabiner, L. R. (1989). A tutorial on hidden Markov models and selected applications in speech recognition. *Proceedings of the IEEE*, 77(2), 257-286.
+- Ephraim, Y., & Merhav, N. (2002). Hidden Markov processes. *IEEE Transactions on Information Theory*, 48(6), 1518-1569.
+
+### Libros de LDA y modelos de temas
+
+- Blei, D. M., Ng, A. Y., & Jordan, M. I. (2003). Latent Dirichlet Allocation. *Journal of Machine Learning Research*, 3, 993-1022.
+- Steyvers, M., & Griffiths, T. (2007). Probabilistic topic models. In *Handbook of Latent Semantic Analysis* (pp. 427-448). Lawrence Erlbaum Associates.
+
+### Libros de GMM
+
+- McLachlan, G. J., & Peel, D. (2000). *Finite Mixture Models*. Wiley.
+- Reynolds, D. A. (2009). Gaussian Mixture Models. In *Encyclopedia of Biometrics* (pp. 659-663). Springer.
+
+### Libros de Author-Topic Model
+
+- Rosen-Zvi, M., Griffiths, T., Steyvers, M., & Smyth, P. (2004). The Author-Topic Model for authors and documents. In *Proceedings of the 20th Conference on Uncertainty in Artificial Intelligence* (pp. 487-494).
+- Newman, D., & Baldwin, T. (2006). *Exploiting topic-based author profiling*. In *Proceedings of the 20th Pacific Asia Conference on Language, Information and Computation*.
+
+### Recursos en línea
+
+- Quarto: https://quarto.org/docs/
+- R Project: https://www.r-project.org/
+- CRAN: https://cran.r-project.org/
+- Python: https://www.python.org/
+- scikit-learn: https://scikit-learn.org/
+- Jupyter: https://jupyter.org/
+- TikZ: https://www.ctan.org/pkg/pgf
+- TikZJax: https://tikzjax.com/
+
+### Herramientas de software
+
+- R Foundation for Statistical Computing. (2024). *R: A Language and Environment for Statistical Computing*. https://www.r-project.org/
+- Posit. (2024). *Quarto: Open-source scientific and technical publishing system*. https://quarto.org/
+- Python Software Foundation. (2024). *Python: A programming language*. https://www.python.org/

@@ -1,5 +1,409 @@
-# 06-modelos-ocultos-markov
+# Modelos ocultos de Markov
 
-::: {.callout-warning}
-Capítulo en construcción.
+## ¿Qué es un Modelo Oculto de Markov?
+
+Un **Modelo Oculto de Markov** (HMM, Hidden Markov Model) es un modelo probabilístico donde el sistema tiene estados ocultos (no observables) que evolucionan según una cadena de Markov, y en cada instante se genera una observación que depende del estado oculto.
+
+::: {.callout-note}
+## Intuición
+
+Piensa en un HMM como una "caja negra" que tiene estados internos que no puedes ver directamente. Solo puedes observar las salidas que produce. Por ejemplo, en el reconocimiento de voz, los estados ocultos son los fonemas (que no ves), y las observaciones son las ondas de sonido (que sí ves). El HMM te permite inferir los estados ocultos a partir de las observaciones.
+:::
+
+## Componentes de un HMM
+
+Un HMM se define por:
+
+1. **Estados ocultos** $S = \{s_1, \dots, s_N\}$
+2. **Observaciones** $O = \{o_1, \dots, o_M\}$
+3. **Matriz de transición** $A_{ij} = P(X_{t+1} = s_j | X_t = s_i)$
+4. **Matriz de emisión** $B_i(o) = P(O_t = o | X_t = s_i)$
+5. **Distribución inicial** $\pi_i = P(X_1 = s_i)$
+
+
+```{.tikz}
+%%| filename: hmm-diagrama
+%%| caption: Modelo Oculto de Markov: estados ocultos y observaciones
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=1.5cm,
+  hidden/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=1.5cm, minimum height=0.8cm, align=center},
+  obs/.style={rectangle, draw, rounded corners, fill=orange!20, minimum width=1.5cm, minimum height=0.8cm, align=center},
+  arrow/.style={->, thick}
+]
+  % Estados ocultos (fila superior)
+  \node[hidden] (x1) {$X_1$};
+  \node[hidden, right=of x1] (x2) {$X_2$};
+  \node[hidden, right=of x2] (x3) {$X_3$};
+
+  % Observaciones (fila inferior)
+  \node[obs, below=of x1] (y1) {$O_1$};
+  \node[obs, below=of x2] (y2) {$O_2$};
+  \node[obs, below=of x3] (y3) {$O_3$};
+
+  % Transiciones entre estados ocultos
+  \draw[arrow] (x1) -- (x2);
+  \draw[arrow] (x2) -- (x3);
+
+  % Emisiones de estados a observaciones
+  \draw[arrow] (x1) -- (y1);
+  \draw[arrow] (x2) -- (y2);
+  \draw[arrow] (x3) -- (y3);
+\end{tikzpicture}
+```
+
+## Diferencia entre cadena de Markov y HMM
+
+| Característica | Cadena de Markov | HMM |
+|---|---|---|
+| Estados | Observables | Ocultos |
+| Observaciones | No hay (o son los mismos estados) | Dependen del estado oculto |
+| Objetivo | Predecir el próximo estado | Inferir estados ocultos y predecir observaciones |
+
+## Ejemplo: modelo del clima con observaciones
+
+```{r}
+#| label: fig-hmm-clima
+#| fig-cap: "HMM: estados ocultos (clima) y observaciones (actividad)"
+#| fig-width: 8
+#| fig-height: 4
+
+# Estados ocultos: soleado, lluvioso
+# Observaciones: caminar, quedarse en casa
+# Matriz de transición
+A <- matrix(c(
+  0.7, 0.3,  # soleado -> soleado, lluvioso
+  0.4, 0.6   # lluvioso -> soleado, lluvioso
+), nrow = 2, byrow = TRUE)
+
+rownames(A) <- c("soleado", "lluvioso")
+colnames(A) <- c("soleado", "lluvioso")
+
+# Matriz de emisión
+B <- matrix(c(
+  0.6, 0.4,  # soleado -> caminar, quedarse
+  0.2, 0.8   # lluvioso -> caminar, quedarse
+), nrow = 2, byrow = TRUE)
+
+rownames(B) <- c("soleado", "lluvioso")
+colnames(B) <- c("caminar", "quedarse")
+
+# Distribución inicial
+pi <- c(0.6, 0.4)
+
+cat("Matriz de transición:\n")
+print(A)
+cat("\nMatriz de emisión:\n")
+print(B)
+cat("\nDistribución inicial:\n")
+print(pi)
+```
+
+## Algoritmo de avance (Forward)
+
+El **algoritmo de avance** calcula la probabilidad de una secuencia de observaciones dada la secuencia de estados ocultos, y se usa para calcular la probabilidad de las observaciones.
+
+$$P(O_1, \dots, O_t) = \sum_{i} \alpha_t(i)$$
+
+Donde $\alpha_t(i)$ es la probabilidad de las observaciones hasta el instante $t$ y estar en el estado $i$ en el instante $t$.
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-forward
+#| fig-cap: "Algoritmo de avance en un HMM"
+#| fig-width: 8
+#| fig-height: 4
+
+# Función del algoritmo de avance
+forward <- function(observaciones, A, B, pi) {
+  n_estados <- nrow(A)
+  T <- length(observaciones)
+  alpha <- matrix(0, nrow = T, ncol = n_estados)
+
+  # Inicialización
+  alpha[1, ] <- pi * B[, observaciones[1]]
+
+  # Recursión
+  for (t in 2:T) {
+    for (j in 1:n_estados) {
+      alpha[t, j] <- sum(alpha[t-1, ] * A[, j]) * B[j, observaciones[t]]
+    }
+  }
+
+  return(alpha)
+}
+
+# Observaciones: caminar, caminar, quedarse
+obs <- c(1, 1, 2)  # 1=caminar, 2=quedarse
+
+alpha <- forward(obs, A, B, pi)
+cat("Matriz alpha:\n")
+print(alpha)
+cat("\nP(observaciones):", sum(alpha[length(obs), ]), "\n")
+```
+
+## Algoritmo de Viterbi (decodificación)
+
+El **algoritmo de Viterbi** encuentra la secuencia de estados ocultos más probable dada una secuencia de observaciones.
+
+$$X^* = \arg\max_X P(X | O)$$
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-viterbi
+#| fig-cap: "Algoritmo de Viterbi: decodificación de estados ocultos"
+#| fig-width: 8
+#| fig-height: 4
+
+# Función del algoritmo de Viterbi
+viterbi <- function(observaciones, A, B, pi) {
+  n_estados <- nrow(A)
+  T <- length(observaciones)
+  delta <- matrix(0, nrow = T, ncol = n_estados)
+  psi <- matrix(0, nrow = T, ncol = n_estados)
+
+  # Inicialización
+  delta[1, ] <- pi * B[, observaciones[1]]
+
+  # Recursión
+  for (t in 2:T) {
+    for (j in 1:n_estados) {
+      prob <- delta[t-1, ] * A[, j]
+      psi[t, j] <- which.max(prob)
+      delta[t, j] <- max(prob) * B[j, observaciones[t]]
+    }
+  }
+
+  # Backtracking
+  estados <- integer(T)
+  estados[T] <- which.max(delta[T, ])
+  for (t in (T-1):1) {
+    estados[t] <- psi[t+1, estados[t+1]]
+  }
+
+  return(list(estados = estados, delta = delta))
+}
+
+# Observaciones: caminar, caminar, quedarse
+obs <- c(1, 1, 2)
+
+resultado <- viterbi(obs, A, B, pi)
+cat("Secuencia de estados ocultos más probable:\n")
+print(rownames(A)[resultado$estados])
+cat("\nObservaciones:\n")
+print(colnames(B)[obs])
+```
+
+## Algoritmo de avance-retroceso (Forward-Backward)
+
+El **algoritmo de avance-retroceso** calcula la probabilidad posterior de cada estado en cada instante, dado todas las observaciones.
+
+$$\gamma_t(i) = P(X_t = s_i | O_1, \dots, O_T)$$
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-forward-backward
+#| fig-cap: "Algoritmo de avance-retroceso: probabilidades posteriores"
+#| fig-width: 8
+#| fig-height: 4
+
+# Función del algoritmo de avance-retroceso
+forward_backward <- function(observaciones, A, B, pi) {
+  n_estados <- nrow(A)
+  T <- length(observaciones)
+
+  # Forward
+  alpha <- matrix(0, nrow = T, ncol = n_estados)
+  alpha[1, ] <- pi * B[, observaciones[1]]
+  for (t in 2:T) {
+    for (j in 1:n_estados) {
+      alpha[t, j] <- sum(alpha[t-1, ] * A[, j]) * B[j, observaciones[t]]
+    }
+  }
+
+  # Backward
+  beta <- matrix(0, nrow = T, ncol = n_estados)
+  beta[T, ] <- 1
+  for (t in (T-1):1) {
+    for (i in 1:n_estados) {
+      beta[t, i] <- sum(A[i, ] * B[, observaciones[t+1]] * beta[t+1, ])
+    }
+  }
+
+  # Gamma
+  gamma <- alpha * beta
+  gamma <- gamma / rowSums(gamma)
+
+  return(list(alpha = alpha, beta = beta, gamma = gamma))
+}
+
+# Observaciones: caminar, caminar, quedarse
+obs <- c(1, 1, 2)
+
+resultado <- forward_backward(obs, A, B, pi)
+cat("Probabilidades posteriores (gamma):\n")
+print(resultado$gamma)
+cat("\nEstado más probable en cada instante:\n")
+print(rownames(A)[apply(resultado$gamma, 1, which.max)])
+```
+
+## Entrenamiento: algoritmo de avance-retroceso (Baum-Welch)
+
+El **algoritmo de Baum-Welch** (o avance-retroceso) entrena los parámetros del HMM (A, B, pi) a partir de datos observados.
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-baum-welch
+#| fig-cap: "Entrenamiento de un HMM con Baum-Welch"
+#| fig-width: 8
+#| fig-height: 4
+
+# Función simplificada de Baum-Welch
+baum_welch <- function(observaciones, n_estados, n_iter = 10) {
+  n_obs <- max(observaciones)
+  T <- length(observaciones)
+
+  # Inicialización aleatoria
+  set.seed(42)
+  A <- matrix(runif(n_estados^2), nrow = n_estados)
+  A <- A / rowSums(A)
+
+  B <- matrix(runif(n_estados * n_obs), nrow = n_estados)
+  B <- B / rowSums(B)
+
+  pi <- runif(n_estados)
+  pi <- pi / sum(pi)
+
+  for (iter in 1:n_iter) {
+    # Forward
+    alpha <- matrix(0, nrow = T, ncol = n_estados)
+    alpha[1, ] <- pi * B[, observaciones[1]]
+    for (t in 2:T) {
+      for (j in 1:n_estados) {
+        alpha[t, j] <- sum(alpha[t-1, ] * A[, j]) * B[j, observaciones[t]]
+      }
+    }
+
+    # Backward
+    beta <- matrix(0, nrow = T, ncol = n_estados)
+    beta[T, ] <- 1
+    for (t in (T-1):1) {
+      for (i in 1:n_estados) {
+        beta[t, i] <- sum(A[i, ] * B[, observaciones[t+1]] * beta[t+1, ])
+      }
+    }
+
+    # Gamma
+    gamma <- alpha * beta
+    gamma <- gamma / rowSums(gamma)
+
+    # Xi
+    xi <- array(0, dim = c(T-1, n_estados, n_estados))
+    for (t in 1:(T-1)) {
+      for (i in 1:n_estados) {
+        for (j in 1:n_estados) {
+          xi[t, i, j] <- alpha[t, i] * A[i, j] * B[j, observaciones[t+1]] * beta[t+1, j]
+        }
+      }
+      xi[t, , ] <- xi[t, , ] / sum(xi[t, , ])
+    }
+
+    # Actualización
+    pi <- gamma[1, ]
+    A <- apply(xi, c(2, 3), sum)
+    A <- A / rowSums(A)
+
+    for (j in 1:n_estados) {
+      for (k in 1:n_obs) {
+        B[j, k] <- sum(gamma[observaciones == k, j]) / sum(gamma[, j])
+      }
+    }
+  }
+
+  return(list(A = A, B = B, pi = pi))
+}
+
+# Datos de ejemplo
+obs <- c(1, 1, 2, 2, 1, 2, 1, 1, 2, 2)
+
+resultado <- baum_welch(obs, n_estados = 2, n_iter = 20)
+cat("Matriz de transición estimada:\n")
+print(round(resultado$A, 3))
+cat("\nMatriz de emisión estimada:\n")
+print(round(resultado$B, 3))
+cat("\nDistribución inicial estimada:\n")
+print(round(resultado$pi, 3))
+```
+
+## Aplicaciones de los HMM
+
+### Reconocimiento de voz
+
+Los HMM se usan para modelar fonemas y palabras en reconocimiento de voz.
+
+### Procesamiento de lenguaje natural
+
+Los HMM se usan para etiquetado de partes de la oración (POS tagging) y reconocimiento de entidades nombradas.
+
+### Bioinformática
+
+Los HMM se usan para modelar secuencias de ADN y proteínas.
+
+```{r}
+#| label: fig-aplicaciones
+#| fig-cap: "Aplicaciones de los HMM"
+#| fig-width: 8
+#| fig-height: 4
+
+# Ejemplo conceptual de etiquetado POS
+# Estados: sustantivo, verbo, adjetivo
+# Observaciones: palabras
+
+# Matriz de transición (simplificada)
+A_pos <- matrix(c(
+  0.5, 0.3, 0.2,
+  0.2, 0.6, 0.2,
+  0.3, 0.2, 0.5
+), nrow = 3, byrow = TRUE)
+rownames(A_pos) <- c("sustantivo", "verbo", "adjetivo")
+colnames(A_pos) <- c("sustantivo", "verbo", "adjetivo")
+
+cat("Matriz de transición de categorías gramaticales:\n")
+print(A_pos)
+```
+
+## Resumen
+
+| Algoritmo | Objetivo | Fórmula principal |
+|---|---|---|
+| Avance (Forward) | Calcular $P(O)$ | $\alpha_t(i) = \sum_j \alpha_{t-1}(j) A_{ji} B_i(O_t)$ |
+| Viterbi | Encontrar $X^*$ más probable | $\delta_t(j) = \max_i \delta_{t-1}(i) A_{ij} B_j(O_t)$ |
+| Avance-retroceso | Calcular $P(X_t | O)$ | $\gamma_t(i) = \frac{\alpha_t(i) \beta_t(i)}{\sum_j \alpha_t(j) \beta_t(j)}$ |
+| Baum-Welch | Entrenar parámetros | Actualización iterativa de A, B, pi |
+
+## Ejercicios
+
+::: {.content-visible when-profile="estudiante"}
+1. Implementa el algoritmo de avance para el HMM del clima y calcula $P(\text{caminar}, \text{caminar}, \text{quedarse})$.
+2. Implementa el algoritmo de Viterbi para el mismo HMM y encuentra la secuencia de estados ocultos más probable para las observaciones del ejercicio anterior.
+3. Explica con tus palabras la diferencia entre una cadena de Markov y un HMM. Da un ejemplo de cada uno.
+4. Investiga una aplicación real de los HMM en tu área de interés y describe cómo se modela el problema.
+:::
+
+::: {.content-visible when-profile="docente"}
+**Soluciones:**
+
+1. El algoritmo de avance calcula $\alpha_t(i)$ iterativamente. La probabilidad final es $\sum_i \alpha_T(i)$.
+
+2. Viterbi calcula $\delta_t(j)$ y $\psi_t(j)$ iterativamente, y luego hace backtracking para encontrar la secuencia de estados más probable.
+
+3. Una cadena de Markov tiene estados observables; un HMM tiene estados ocultos y observaciones que dependen de ellos. Ejemplo de cadena de Markov: el clima (soleado, nublado, lluvioso). Ejemplo de HMM: el clima (oculto) y las actividades (observadas).
+
+4. Ejemplo: en reconocimiento de voz, los estados ocultos son los fonemas y las observaciones son las señales de audio. En bioinformática, los estados ocultos son regiones codificantes/no codificantes y las observaciones son las bases de ADN.
+
+**Nota pedagógica**: Los ejercicios 1 y 2 son útiles para que los estudiantes implementen los algoritmos desde cero y comprendan su funcionamiento. Enfatizar la diferencia entre el algoritmo de avance (calcula probabilidades) y Viterbi (encuentra la secuencia más probable).
 :::

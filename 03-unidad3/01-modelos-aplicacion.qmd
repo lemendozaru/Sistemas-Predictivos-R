@@ -1,5 +1,318 @@
-# 01-modelos-aplicacion
+# Modelos de aplicación en sistemas predictivos
 
-::: {.callout-warning}
-Capítulo en construcción.
+## ¿Qué son los modelos de aplicación?
+
+Los **modelos de aplicación** son modelos probabilísticos avanzados que se utilizan para resolver problemas específicos en sistemas predictivos. En esta unidad se estudian tres modelos fundamentales: Latent Dirichlet Allocation (LDA), Gaussian Mixture Model (GMM) y Author-Topic Model.
+
+::: {.callout-note}
+## Intuición
+
+Piensa en estos modelos como "herramientas especializadas" para problemas concretos. LDA sirve para descubrir temas en documentos; GMM sirve para agrupar datos continuos; Author-Topic Model sirve para relacionar autores con temas. Cada uno tiene su propia estructura y aplicación.
+:::
+
+## Latent Dirichlet Allocation (LDA)
+
+### ¿Qué es LDA?
+
+**Latent Dirichlet Allocation** (LDA) es un modelo probabilístico generativo que permite descubrir los temas subyacentes en una colección de documentos. Cada documento se modela como una mezcla de temas, y cada tema como una distribución sobre palabras.
+
+### Componentes de LDA
+
+1. **Documentos**: colección de textos
+2. **Palabras**: vocabulario
+3. **Temas**: variables latentes (no observables)
+4. **Distribución de temas por documento**: $\theta_d \sim \text{Dirichlet}(\alpha)$
+5. **Distribución de palabras por tema**: $\phi_k \sim \text{Dirichlet}(\beta)$
+
+### Proceso generativo
+
+Para cada documento $d$:
+1. Elegir una distribución de temas $\theta_d \sim \text{Dirichlet}(\alpha)$
+2. Para cada palabra $w_{d,n}$ en el documento:
+   - Elegir un tema $z_{d,n} \sim \text{Multinomial}(\theta_d)$
+   - Elegir una palabra $w_{d,n} \sim \text{Multinomial}(\phi_{z_{d,n}})$
+
+
+```{.tikz}
+%%| filename: lda-diagrama
+%%| caption: Latent Dirichlet Allocation: documentos, temas y palabras
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=1.5cm,
+  doc/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=1.5cm, minimum height=0.8cm, align=center},
+  topic/.style={rectangle, draw, rounded corners, fill=green!20, minimum width=1.5cm, minimum height=0.8cm, align=center},
+  word/.style={rectangle, draw, rounded corners, fill=orange!20, minimum width=1.5cm, minimum height=0.8cm, align=center},
+  arrow/.style={->, thick}
+]
+  % Documentos (columna izquierda)
+  \node[doc] (d1) {Doc 1};
+  \node[doc, below=of d1] (d2) {Doc 2};
+  \node[doc, below=of d2] (d3) {Doc 3};
+
+  % Temas (columna central)
+  \node[topic, right=2cm of d2] (t1) {Tema 1};
+  \node[topic, above=of t1] (t2) {Tema 2};
+  \node[topic, below=of t1] (t3) {Tema 3};
+
+  % Palabras (columna derecha)
+  \node[word, right=2cm of t2] (w1) {palabra 1};
+  \node[word, below=of w1] (w2) {palabra 2};
+  \node[word, below=of w2] (w3) {palabra 3};
+  \node[word, below=of w3] (w4) {palabra 4};
+
+  % Flechas de documentos a temas (distribución theta)
+  \draw[arrow] (d1) -- (t1);
+  \draw[arrow] (d1) -- (t2);
+  \draw[arrow] (d2) -- (t2);
+  \draw[arrow] (d2) -- (t3);
+  \draw[arrow] (d3) -- (t1);
+  \draw[arrow] (d3) -- (t3);
+
+  % Flechas de temas a palabras (distribución phi)
+  \draw[arrow] (t1) -- (w1);
+  \draw[arrow] (t1) -- (w2);
+  \draw[arrow] (t2) -- (w2);
+  \draw[arrow] (t2) -- (w3);
+  \draw[arrow] (t3) -- (w3);
+  \draw[arrow] (t3) -- (w4);
+\end{tikzpicture}
+```
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-lda
+#| fig-cap: "LDA: descubrimiento de temas en documentos"
+#| fig-width: 8
+#| fig-height: 4
+
+# Simulación de LDA simple
+# Documentos de ejemplo
+documentos <- list(
+  c("gato", "come", "pescado", "gato", "duerme"),
+  c("perro", "come", "carne", "perro", "corre"),
+  c("gato", "duerme", "pescado", "gato", "come"),
+  c("perro", "corre", "carne", "perro", "come")
+)
+
+# Vocabulario
+vocabulario <- unique(unlist(documentos))
+cat("Vocabulario:", vocabulario, "\n")
+
+# Matriz documento-término
+dtm <- matrix(0, nrow = length(documentos), ncol = length(vocabulario))
+rownames(dtm) <- paste0("Doc", 1:length(documentos))
+colnames(dtm) <- vocabulario
+
+for (i in seq_along(documentos)) {
+  for (palabra in documentos[[i]]) {
+    dtm[i, palabra] <- dtm[i, palabra] + 1
+  }
+}
+
+cat("\nMatriz documento-término:\n")
+print(dtm)
+```
+
+### Aplicación de LDA
+
+```{r}
+#| label: fig-lda-aplicacion
+#| fig-cap: "Aplicación de LDA: distribución de temas por documento"
+#| fig-width: 8
+#| fig-height: 4
+
+# Simulación de distribución de temas (2 temas)
+# En la práctica, se usa un algoritmo como Gibbs Sampling o variational inference
+set.seed(42)
+
+# Distribución de temas por documento (simulada)
+temas <- matrix(c(
+  0.7, 0.3,  # Doc1: 70% tema 1, 30% tema 2
+  0.2, 0.8,  # Doc2: 20% tema 1, 80% tema 2
+  0.6, 0.4,  # Doc3: 60% tema 1, 40% tema 2
+  0.3, 0.7   # Doc4: 30% tema 1, 70% tema 2
+), nrow = 4, byrow = TRUE)
+
+rownames(temas) <- paste0("Doc", 1:4)
+colnames(temas) <- c("Tema 1 (gatos)", "Tema 2 (perros)")
+
+cat("Distribución de temas por documento:\n")
+print(temas)
+
+barplot(t(temas), beside = FALSE, col = c("steelblue", "coral"),
+        main = "Distribución de temas por documento",
+        ylab = "Proporción", xlab = "Documento",
+        names.arg = rownames(temas))
+legend("topright", legend = colnames(temas), fill = c("steelblue", "coral"))
+```
+
+## Gaussian Mixture Model (GMM)
+
+### ¿Qué es GMM?
+
+Un **Gaussian Mixture Model** (GMM) es un modelo probabilístico que representa una distribución como una mezcla de múltiples distribuciones gaussianas. Se usa para agrupar datos continuos y modelar distribuciones complejas.
+
+### Componentes de GMM
+
+1. **Componentes**: $K$ distribuciones gaussianas
+2. **Pesos de mezcla**: $\pi_k$ (probabilidad de cada componente)
+3. **Medias**: $\mu_k$ (centro de cada componente)
+4. **Covarianzas**: $\Sigma_k$ (dispersión de cada componente)
+
+### Fórmula
+
+$$p(x) = \sum_{k=1}^K \pi_k \mathcal{N}(x | \mu_k, \Sigma_k)$$
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-gmm
+#| fig-cap: "GMM: mezcla de dos distribuciones gaussianas"
+#| fig-width: 8
+#| fig-height: 4
+
+set.seed(42)
+
+# Datos simulados de dos componentes
+n <- 500
+componente <- sample(1:2, n, replace = TRUE, prob = c(0.6, 0.4))
+
+datos <- numeric(n)
+datos[componente == 1] <- rnorm(sum(componente == 1), mean = 0, sd = 1)
+datos[componente == 2] <- rnorm(sum(componente == 2), mean = 5, sd = 1.5)
+
+# Visualización
+hist(datos, breaks = 30, probability = TRUE,
+     col = "steelblue", border = "white",
+     main = "GMM: mezcla de dos gaussianas",
+     xlab = "Valor", ylab = "Densidad")
+
+# Curvas de las componentes
+x <- seq(-4, 10, length.out = 200)
+lines(x, 0.6 * dnorm(x, mean = 0, sd = 1), col = "coral", lwd = 2)
+lines(x, 0.4 * dnorm(x, mean = 5, sd = 1.5), col = "darkgreen", lwd = 2)
+legend("topright", legend = c("Componente 1", "Componente 2"),
+       col = c("coral", "darkgreen"), lwd = 2)
+```
+
+### Aplicación de GMM: clustering
+
+```{r}
+#| label: fig-gmm-clustering
+#| fig-cap: "GMM: clustering de datos en dos componentes"
+#| fig-width: 8
+#| fig-height: 4
+
+set.seed(42)
+
+# Datos bidimensionales de dos componentes
+n <- 300
+componente <- sample(1:2, n, replace = TRUE, prob = c(0.5, 0.5))
+
+x <- numeric(n)
+y <- numeric(n)
+x[componente == 1] <- rnorm(sum(componente == 1), mean = 0, sd = 1)
+y[componente == 1] <- rnorm(sum(componente == 1), mean = 0, sd = 1)
+x[componente == 2] <- rnorm(sum(componente == 2), mean = 5, sd = 1)
+y[componente == 2] <- rnorm(sum(componente == 2), mean = 5, sd = 1)
+
+plot(x, y, pch = 19, col = ifelse(componente == 1, "steelblue", "coral"),
+     main = "GMM: clustering de datos",
+     xlab = "X", ylab = "Y")
+legend("topright", legend = c("Componente 1", "Componente 2"),
+       col = c("steelblue", "coral"), pch = 19)
+```
+
+## Author-Topic Model
+
+### ¿Qué es el Author-Topic Model?
+
+El **Author-Topic Model** es una extensión de LDA que modela la relación entre autores y temas. Cada documento tiene un autor (o múltiples autores), y cada autor tiene una distribución de temas.
+
+### Componentes del Author-Topic Model
+
+1. **Autores**: $A$ autores
+2. **Temas**: $K$ temas
+3. **Documentos**: $D$ documentos
+4. **Palabras**: vocabulario
+5. **Distribución de temas por autor**: $\theta_a \sim \text{Dirichlet}(\alpha)$
+6. **Distribución de palabras por tema**: $\phi_k \sim \text{Dirichlet}(\beta)$
+
+### Proceso generativo
+
+Para cada documento $d$ con autor $a_d$:
+1. Elegir un tema $z_{d,n} \sim \text{Multinomial}(\theta_{a_d})$
+2. Elegir una palabra $w_{d,n} \sim \text{Multinomial}(\phi_{z_{d,n}})$
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-author-topic
+#| fig-cap: "Author-Topic Model: relación entre autores y temas"
+#| fig-width: 8
+#| fig-height: 4
+
+# Simulación de Author-Topic Model
+# Autores y sus temas
+autores <- c("Autor A", "Autor B", "Autor C")
+temas <- c("Tema 1", "Tema 2", "Tema 3")
+
+# Distribución de temas por autor (simulada)
+dist_autores <- matrix(c(
+  0.7, 0.2, 0.1,  # Autor A: 70% Tema 1
+  0.1, 0.8, 0.1,  # Autor B: 80% Tema 2
+  0.2, 0.2, 0.6   # Autor C: 60% Tema 3
+), nrow = 3, byrow = TRUE)
+
+rownames(dist_autores) <- autores
+colnames(dist_autores) <- temas
+
+cat("Distribución de temas por autor:\n")
+print(dist_autores)
+
+barplot(t(dist_autores), beside = FALSE, col = c("steelblue", "coral", "darkgreen"),
+        main = "Distribución de temas por autor",
+        ylab = "Proporción", xlab = "Autor",
+        names.arg = autores)
+legend("topright", legend = temas, fill = c("steelblue", "coral", "darkgreen"))
+```
+
+## Comparación de los modelos
+
+| Modelo | Tipo de datos | Objetivo | Variables latentes |
+|---|---|---|---|
+| LDA | Texto (documentos) | Descubrir temas | Temas por documento |
+| GMM | Datos continuos | Agrupar datos | Componentes gaussianas |
+| Author-Topic | Texto con autores | Relacionar autores y temas | Temas por autor |
+
+## Resumen
+
+| Modelo | Aplicación principal |
+|---|---|
+| LDA | Descubrimiento de temas en documentos |
+| GMM | Clustering de datos continuos |
+| Author-Topic | Análisis de autores y temas |
+
+## Ejercicios
+
+::: {.content-visible when-profile="estudiante"}
+1. Simula un conjunto de documentos con dos temas (por ejemplo, deportes y tecnología) y aplica LDA para descubrir los temas. ¿Qué palabras asocias a cada tema?
+2. Genera datos de dos componentes gaussianas y aplica GMM para agruparlos. ¿Cómo determines el número de componentes?
+3. Explica con tus palabras la diferencia entre LDA y Author-Topic Model. ¿En qué casos usarías cada uno?
+4. Investiga una aplicación real de LDA, GMM o Author-Topic Model en tu área de interés y describe cómo se modela el problema.
+:::
+
+::: {.content-visible when-profile="docente"}
+**Soluciones:**
+
+1. LDA descubre los temas a partir de la co-ocurrencia de palabras. Las palabras que aparecen juntas en los mismos documentos se agrupan en temas. Por ejemplo, "gol", "partido", "equipo" se agruparían en un tema de deportes; "computadora", "software", "algoritmo" en un tema de tecnología.
+
+2. El número de componentes se puede determinar con criterios como BIC (Bayesian Information Criterion) o AIC (Akaike Information Criterion), o mediante validación cruzada.
+
+3. LDA modela temas por documento; Author-Topic Model modela temas por autor. Se usa LDA cuando se quiere descubrir temas en documentos; se usa Author-Topic cuando se quiere relacionar autores con temas.
+
+4. Ejemplo: en análisis de reseñas de productos, LDA descubre temas (calidad, precio, servicio) en las reseñas. En análisis de artículos científicos, Author-Topic Model relaciona autores con temas de investigación.
+
+**Nota pedagógica**: Los ejercicios 1 y 2 son útiles para que los estudiantes experimenten con LDA y GMM. Enfatizar que estos modelos son herramientas poderosas pero requieren cuidado en la selección de hiperparámetros (número de temas, número de componentes).
 :::

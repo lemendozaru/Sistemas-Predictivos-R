@@ -1,5 +1,329 @@
-# 03-redes-bayesianas
+# Redes bayesianas
 
-::: {.callout-warning}
-Capítulo en construcción.
+## ¿Qué es una red bayesiana?
+
+Una **red bayesiana** es un modelo probabilístico gráfico que representa un conjunto de variables aleatorias y sus dependencias condicionales mediante un grafo dirigido acíclico (DAG). Cada nodo representa una variable, y cada arco representa una dependencia probabilística.
+
+::: {.callout-note}
+## Intuición
+
+Piensa en una red bayesiana como un "mapa de causas y efectos". Si sabes que llovió, puedes inferir que el pasto está mojado. Si sabes que el aspersor se encendió, también puedes inferir que el pasto está mojado. La red captura estas relaciones de una forma compacta y permite razonar sobre ellas.
+:::
+
+## Representación gráfica
+
+### Componentes de una red bayesiana
+
+1. **Nodos**: variables aleatorias (discretas o continuas)
+2. **Arcos dirigidos**: dependencias condicionales entre variables
+3. **Tablas de probabilidad condicional (CPT)**: para cada nodo, la distribución de probabilidad dado el valor de sus padres
+
+### Propiedades del grafo
+
+- **Aciclicidad**: no hay ciclos dirigidos
+- **D-separación**: dos nodos son independientes dado un conjunto de nodos observados si todos los caminos entre ellos están bloqueados
+- **Markov blanket**: el conjunto de padres, hijos y padres de los hijos de un nodo
+
+### Ejemplo: red bayesiana simple
+
+```{.tikz}
+%%| filename: red-bayesiana-ejemplo
+%%| caption: Red bayesiana: lluvia, aspersor y pasto mojado
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=2cm,
+  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=2cm, minimum height=1cm, align=center},
+  arrow/.style={->, thick}
+]
+  \node[box] (lluvia) {Lluvia};
+  \node[box, right=of lluvia] (aspersor) {Aspersor};
+  \node[box, below right=1.5cm and 0.5cm of lluvia] (pasto) {Pasto\\mojado};
+
+  \draw[arrow] (lluvia) -- (pasto);
+  \draw[arrow] (aspersor) -- (pasto);
+\end{tikzpicture}
+```
+
+En esta red:
+- **Lluvia** y **Aspersor** son variables independientes (no hay arco entre ellas)
+- **Pasto mojado** depende de ambas: $P(\text{Pasto mojado} | \text{Lluvia}, \text{Aspersor})$
+
+## Método general de inferencia
+
+La **inferencia** en una red bayesiana consiste en calcular la probabilidad de una variable (o conjunto de variables) dado un conjunto de evidencias observadas.
+
+### Tipos de inferencia
+
+| Tipo | Descripción | Ejemplo |
+|---|---|---|
+| Diagnóstica | De efectos a causas | Pasto mojado → ¿llovió? |
+| Predictiva | De causas a efectos | Lluvia → ¿pasto mojado? |
+| Intercausal | Entre causas de un efecto | Pasto mojado → ¿lluvia o aspersor? |
+| Mixta | Combinación de las anteriores | Múltiples evidencias |
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-inferencia
+#| fig-cap: "Inferencia en una red bayesiana simple"
+#| fig-width: 8
+#| fig-height: 4
+
+# Probabilidades
+p_lluvia <- 0.2
+p_aspersor <- 0.1
+
+# P(pasto mojado | lluvia, aspersor)
+p_mojado <- function(lluvia, aspersor) {
+  if (lluvia & aspersor) return(0.99)
+  if (lluvia & !aspersor) return(0.8)
+  if (!lluvia & aspersor) return(0.9)
+  return(0.01)
+}
+
+# Simulación
+set.seed(42)
+n <- 10000
+lluvia <- rbinom(n, 1, p_lluvia)
+aspersor <- rbinom(n, 1, p_aspersor)
+
+pasto <- numeric(n)
+for (i in 1:n) {
+  pasto[i] <- rbinom(1, 1, p_mojado(lluvia[i], aspersor[i]))
+}
+
+# Inferencia diagnóstica: P(lluvia | pasto mojado)
+p_lluvia_dado_mojado <- mean(lluvia[pasto == 1])
+cat("P(lluvia | pasto mojado) =", p_lluvia_dado_mojado, "\n")
+
+# Inferencia predictiva: P(pasto mojado | lluvia)
+p_mojado_dado_lluvia <- mean(pasto[lluvia == 1])
+cat("P(pasto mojado | lluvia) =", p_mojado_dado_lluvia, "\n")
+
+# Inferencia intercausal: P(lluvia | pasto mojado, aspersor)
+p_lluvia_dado_mojado_aspersor <- mean(lluvia[pasto == 1 & aspersor == 1])
+cat("P(lluvia | pasto mojado, aspersor) =", p_lluvia_dado_mojado_aspersor, "\n")
+```
+
+## Tipos de redes bayesianas
+
+### Naive Bayes
+
+El **Naive Bayes** es una red bayesiana con una estructura muy simple: una variable de clase (la variable objetivo) y múltiples variables de características que son condicionalmente independientes dado la clase.
+
+```{.tikz}
+%%| filename: naive-bayes
+%%| caption: Estructura de un clasificador Naive Bayes
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=1.5cm,
+  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=1.5cm, minimum height=0.8cm, align=center},
+  arrow/.style={->, thick}
+]
+  \node[box] (clase) {Clase};
+  \node[box, below left=of clase] (x1) {$X_1$};
+  \node[box, below=of clase] (x2) {$X_2$};
+  \node[box, below right=of clase] (x3) {$X_3$};
+
+  \draw[arrow] (clase) -- (x1);
+  \draw[arrow] (clase) -- (x2);
+  \draw[arrow] (clase) -- (x3);
+\end{tikzpicture}
+```
+
+La suposición de independencia condicional simplifica el cálculo:
+
+$$P(C | X_1, \dots, X_n) \propto P(C) \prod_{i=1}^n P(X_i | C)$$
+
+```{r}
+#| label: fig-naive-bayes
+#| fig-cap: "Clasificador Naive Bayes: ejemplo con datos de frutas"
+#| fig-width: 8
+#| fig-height: 4
+
+# Datos de entrenamiento
+frutas <- data.frame(
+  color = c("rojo", "rojo", "amarillo", "amarillo", "rojo", "amarillo"),
+  forma = c("redonda", "redonda", "redonda", "alargada", "alargada", "redonda"),
+  sabor = c("dulce", "dulce", "dulce", "dulce", "acido", "dulce"),
+  clase = c("manzana", "manzana", "platano", "platano", "manzana", "platano")
+)
+
+# Probabilidades
+p_manzana <- mean(frutas$clase == "manzana")
+p_platano <- mean(frutas$clase == "platano")
+
+cat("P(manzana) =", p_manzana, "\n")
+cat("P(platano) =", p_platano, "\n")
+
+# Naive Bayes para un nuevo caso: rojo, redonda, dulce
+p_rojo_manzana <- mean(frutas$color[frutas$clase == "manzana"] == "rojo")
+p_redonda_manzana <- mean(frutas$forma[frutas$clase == "manzana"] == "redonda")
+p_dulce_manzana <- mean(frutas$sabor[frutas$clase == "manzana"] == "dulce")
+
+p_rojo_platano <- mean(frutas$color[frutas$clase == "platano"] == "rojo")
+p_redonda_platano <- mean(frutas$forma[frutas$clase == "platano"] == "redonda")
+p_dulce_platano <- mean(frutas$sabor[frutas$clase == "platano"] == "dulce")
+
+score_manzana <- p_manzana * p_rojo_manzana * p_redonda_manzana * p_dulce_manzana
+score_platano <- p_platano * p_rojo_platano * p_redonda_platano * p_dulce_platano
+
+cat("\nScore manzana =", score_manzana, "\n")
+cat("Score platano =", score_platano, "\n")
+cat("Predicción:", ifelse(score_manzana > score_platano, "manzana", "platano"), "\n")
+```
+
+### Redes bayesianas dinámicas
+
+Las **redes bayesianas dinámicas** (DBN) modelan sistemas que evolucionan en el tiempo. Son una extensión de las redes bayesianas que incluye variables en diferentes instantes de tiempo.
+
+```{.tikz}
+%%| filename: dbn
+%%| caption: Red bayesiana dinámica con dos instantes de tiempo
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=1.5cm,
+  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=1.2cm, minimum height=0.8cm, align=center},
+  arrow/.style={->, thick}
+]
+  \node[box] (x1) {$X_1$};
+  \node[box, right=of x1] (x2) {$X_2$};
+  \node[box, right=of x2] (x3) {$X_3$};
+  \node[box, below=of x1] (y1) {$Y_1$};
+  \node[box, below=of x2] (y2) {$Y_2$};
+  \node[box, below=of x3] (y3) {$Y_3$};
+
+  \draw[arrow] (x1) -- (x2);
+  \draw[arrow] (x2) -- (x3);
+  \draw[arrow] (x1) -- (y1);
+  \draw[arrow] (x2) -- (y2);
+  \draw[arrow] (x3) -- (y3);
+\end{tikzpicture}
+```
+
+### Redes bayesianas gaussianas
+
+Las **redes bayesianas gaussianas** (GBN) son un tipo de red bayesiana donde las variables son continuas y siguen distribuciones normales. Cada variable es una función lineal de sus padres más un ruido gaussiano.
+
+$$X_i = \sum_{j \in \text{padres}(i)} \beta_{ij} X_j + \epsilon_i, \quad \epsilon_i \sim \mathcal{N}(0, \sigma_i^2)$$
+
+```{r}
+#| label: fig-gbn
+#| fig-cap: "Red bayesiana gaussiana: ejemplo con tres variables"
+#| fig-width: 8
+#| fig-height: 4
+
+set.seed(42)
+n <- 1000
+
+# X1 ~ N(0, 1)
+x1 <- rnorm(n, 0, 1)
+
+# X2 = 0.7 * X1 + ruido
+x2 <- 0.7 * x1 + rnorm(n, 0, 0.5)
+
+# X3 = 0.5 * X1 + 0.3 * X2 + ruido
+x3 <- 0.5 * x1 + 0.3 * x2 + rnorm(n, 0, 0.5)
+
+# Matriz de correlación
+datos <- data.frame(x1 = x1, x2 = x2, x3 = x3)
+cat("Matriz de correlación:\n")
+print(round(cor(datos), 3))
+
+# Visualización
+pairs(datos, main = "Red bayesiana gaussiana")
+```
+
+## Cadenas de Markov
+
+Una **cadena de Markov** es un caso especial de red bayesiana donde las variables forman una secuencia temporal y cada variable depende solo de la anterior (propiedad de Markov).
+
+$$P(X_t | X_{t-1}, \dots, X_1) = P(X_t | X_{t-1})$$
+
+```{.tikz}
+%%| filename: cadena-markov
+%%| caption: Cadena de Markov de primer orden
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=1.5cm,
+  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=1.2cm, minimum height=0.8cm, align=center},
+  arrow/.style={->, thick}
+]
+  \node[box] (x1) {$X_1$};
+  \node[box, right=of x1] (x2) {$X_2$};
+  \node[box, right=of x2] (x3) {$X_3$};
+  \node[box, right=of x3] (x4) {$X_4$};
+
+  \draw[arrow] (x1) -- (x2);
+  \draw[arrow] (x2) -- (x3);
+  \draw[arrow] (x3) -- (x4);
+\end{tikzpicture}
+```
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-cadena-markov
+#| fig-cap: "Cadena de Markov: modelo del clima"
+#| fig-width: 8
+#| fig-height: 4
+
+# Matriz de transición: soleado -> {soleado, nublado, lluvioso}
+P <- matrix(c(
+  0.7, 0.2, 0.1,
+  0.3, 0.4, 0.3,
+  0.2, 0.3, 0.5
+), nrow = 3, byrow = TRUE)
+
+rownames(P) <- c("soleado", "nublado", "lluvioso")
+colnames(P) <- c("soleado", "nublado", "lluvioso")
+
+cat("Matriz de transición:\n")
+print(P)
+
+# Simulación de la cadena
+set.seed(42)
+n <- 100
+estados <- character(n)
+estados[1] <- "soleado"
+
+for (i in 2:n) {
+  estados[i] <- sample(colnames(P), 1, prob = P[estados[i-1], ])
+}
+
+# Frecuencias
+barplot(table(estados) / n, main = "Distribución estacionaria",
+        ylab = "Frecuencia relativa", col = c("steelblue", "coral", "gray"))
+```
+
+## Resumen
+
+| Tipo de red bayesiana | Característica | Uso típico |
+|---|---|---|
+| Naive Bayes | Independencia condicional dado la clase | Clasificación |
+| Dinámica (DBN) | Variables en el tiempo | Series temporales |
+| Gaussiana (GBN) | Variables continuas, relaciones lineales | Modelado continuo |
+| Cadena de Markov | Dependencia solo del estado anterior | Procesos secuenciales |
+
+## Ejercicios
+
+::: {.content-visible when-profile="estudiante"}
+1. Construye una red bayesiana para el problema de "¿debo llevar paraguas?" con las variables Lluvia, Nublado y Paraguas. Define las CPT y calcula $P(\text{Lluvia} | \text{Paraguas})$.
+2. Implementa un clasificador Naive Bayes simple con los datos de frutas del capítulo y clasifica un nuevo caso: color = amarillo, forma = redonda, sabor = dulce.
+3. Simula una cadena de Markov con la matriz de transición del ejemplo del clima y calcula la distribución estacionaria. Compara con la distribución empírica después de 1000 pasos.
+4. Explica con tus palabras la diferencia entre una red bayesiana estática y una red bayesiana dinámica. Da un ejemplo de cada una.
+:::
+
+::: {.content-visible when-profile="docente"}
+**Soluciones:**
+
+1. La red tiene Lluvia → Paraguas y Nublado → Lluvia. Las CPT se definen según el contexto. $P(\text{Lluvia} | \text{Paraguas})$ se calcula con el Teorema de Bayes.
+
+2. El clasificador Naive Bayes calcula el score para cada clase y elige la de mayor score. Para el nuevo caso, se calculan las probabilidades condicionales de cada característica dado la clase.
+
+3. La distribución estacionaria de la cadena de Markov se puede calcular como el vector propio izquierdo de la matriz de transición con valor propio 1. La distribución empírica después de 1000 pasos debe acercarse a la estacionaria.
+
+4. Una red bayesiana estática modela variables en un instante de tiempo; una red bayesiana dinámica modela variables que evolucionan en el tiempo, con dependencias entre instantes.
+
+**Nota pedagógica**: El ejercicio 1 es útil para que los estudiantes construyan una red bayesiana desde cero. Enfatizar la importancia de definir correctamente las CPT y de verificar que las probabilidades sumen 1.
 :::

@@ -1,5 +1,365 @@
-# 04-inferencia-redes-bayesianas
+# Inferencia en redes bayesianas
 
-::: {.callout-warning}
-Capítulo en construcción.
+## ¿Qué es la inferencia en redes bayesianas?
+
+La **inferencia** en una red bayesiana es el proceso de calcular la probabilidad de una variable (o conjunto de variables) dado un conjunto de evidencias observadas. Es el paso crucial que permite usar la red para hacer predicciones, diagnóstico o toma de decisiones.
+
+::: {.callout-note}
+## Intuición
+
+Piensa en una red bayesiana como un "mapa de conocimiento". La inferencia es el proceso de "consultar el mapa": dada la información que tienes (evidencias), ¿qué puedes concluir sobre las variables que te interesan? Por ejemplo, si observas que el pasto está mojado, ¿cuál es la probabilidad de que haya llovido?
+:::
+
+## Complejidad de la inferencia
+
+La inferencia exacta en redes bayesianas es **NP-hard** en general. Para redes con estructura de árbol, la inferencia exacta es eficiente (O(n)). Para redes con ciclos, la inferencia exacta puede ser intratable, y se recurre a métodos aproximados.
+
+| Tipo de red | Inferencia exacta | Inferencia aproximada |
+|---|---|---|
+| Árbol | Eficiente (Belief Propagation) | No necesaria |
+| Poliárbol | Eficiente | No necesaria |
+| Red general | Intratable en general | Necesaria |
+
+## Belief Propagation (BP)
+
+**Belief Propagation** (también conocido como paso de mensajes) es un algoritmo de inferencia exacta para redes con estructura de árbol. Propaga mensajes entre nodos para calcular las marginales.
+
+### Principio
+
+Cada nodo envía mensajes a sus vecinos. El mensaje de un nodo $i$ a un nodo $j$ contiene información sobre las creencias de $i$ excluyendo la influencia de $j$.
+
+$$m_{i \to j}(x_j) = \sum_{x_i} \phi_i(x_i) \psi_{ij}(x_i, x_j) \prod_{k \in N(i) \setminus j} m_{k \to i}(x_i)$$
+
+### Ejemplo con código
+
+```{r}
+#| label: fig-bp
+#| fig-cap: "Belief Propagation en una red bayesiana en árbol"
+#| fig-width: 8
+#| fig-height: 4
+
+# Red simple: A -> B -> C
+# P(A) = 0.3
+# P(B | A) = [0.8, 0.2; 0.1, 0.9]  (filas: A=0, A=1; columnas: B=0, B=1)
+# P(C | B) = [0.7, 0.3; 0.2, 0.8]
+
+p_A <- c(0.7, 0.3)
+p_B_dado_A <- matrix(c(0.8, 0.2, 0.1, 0.9), nrow = 2, byrow = TRUE)
+p_C_dado_B <- matrix(c(0.7, 0.3, 0.2, 0.8), nrow = 2, byrow = TRUE)
+
+# Marginal de B (sin evidencia)
+p_B <- p_B_dado_A %*% p_A
+cat("P(B) =", p_B, "\n")
+
+# Marginal de B dado C = 1 (observamos C = 1)
+p_C_dado_B_1 <- p_C_dado_B[, 2]
+# P(B | C=1) ∝ P(C=1 | B) * P(B)
+p_B_dado_C1 <- p_C_dado_B_1 * p_B
+p_B_dado_C1 <- p_B_dado_C1 / sum(p_B_dado_C1)
+cat("P(B | C=1) =", p_B_dado_C1, "\n")
+```
+
+## Loopy Belief Propagation (Loopy BP)
+
+**Loopy Belief Propagation** es una extensión de Belief Propagation para redes con ciclos. Aunque no garantiza convergencia ni exactitud, en la práctica funciona bien en muchas aplicaciones.
+
+### Principio
+
+Se aplica el mismo algoritmo de paso de mensajes, pero en redes con ciclos los mensajes pueden circular indefinidamente. Se itera hasta que los mensajes convergen o se alcanza un número máximo de iteraciones.
+
+
+```{.tikz}
+%%| filename: red-loopy-bp
+%%| caption: Red bayesiana con ciclo para Loopy Belief Propagation
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=2cm,
+  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=1.5cm, minimum height=1cm, align=center},
+  arrow/.style={->, thick}
+]
+  \node[box] (A) {A};
+  \node[box, right=of A] (B) {B};
+  \node[box, below right=1.5cm and 0.5cm of A] (C) {C};
+
+  \draw[arrow] (A) -- (B);
+  \draw[arrow] (B) -- (C);
+  \draw[arrow] (C) -- (A);
+\end{tikzpicture}
+```
+
+```{r}
+#| label: fig-loopy-bp
+#| fig-cap: "Loopy BP en una red con ciclo"
+#| fig-width: 8
+#| fig-height: 4
+
+# Red con ciclo: A -> B -> C -> A
+# Simulación de Loopy BP con iteraciones
+
+# Inicialización
+m_AB <- c(0.5, 0.5)
+m_BC <- c(0.5, 0.5)
+m_CA <- c(0.5, 0.5)
+
+# Matrices de transición
+P_B_dado_A <- matrix(c(0.8, 0.2, 0.1, 0.9), nrow = 2, byrow = TRUE)
+P_C_dado_B <- matrix(c(0.7, 0.3, 0.2, 0.8), nrow = 2, byrow = TRUE)
+P_A_dado_C <- matrix(c(0.6, 0.4, 0.3, 0.7), nrow = 2, byrow = TRUE)
+
+# Iteraciones
+for (iter in 1:10) {
+  # Mensaje A -> B
+  m_AB_new <- P_B_dado_A %*% m_CA
+  m_AB_new <- m_AB_new / sum(m_AB_new)
+
+  # Mensaje B -> C
+  m_BC_new <- P_C_dado_B %*% m_AB_new
+  m_BC_new <- m_BC_new / sum(m_BC_new)
+
+  # Mensaje C -> A
+  m_CA_new <- P_A_dado_C %*% m_BC_new
+  m_CA_new <- m_CA_new / sum(m_CA_new)
+
+  m_AB <- m_AB_new
+  m_BC <- m_BC_new
+  m_CA <- m_CA_new
+}
+
+cat("Mensaje A -> B después de 10 iteraciones:", m_AB, "\n")
+cat("Mensaje B -> C después de 10 iteraciones:", m_BC, "\n")
+cat("Mensaje C -> A después de 10 iteraciones:", m_CA, "\n")
+```
+
+## Gibbs Sampling
+
+**Gibbs Sampling** es un método de inferencia aproximada basado en cadenas de Markov. Se muestrea iterativamente cada variable dado el valor actual de las demás, y se usa la frecuencia de las muestras para aproximar la distribución posterior.
+
+### Principio
+
+1. Inicializar todas las variables con valores arbitrarios
+2. Para cada variable $X_i$, muestrear un nuevo valor dado el valor actual de las demás variables
+3. Repetir hasta convergencia
+4. Usar las muestras para aproximar la distribución
+
+```{r}
+#| label: fig-gibbs
+#| fig-cap: "Gibbs Sampling para inferencia en una red bayesiana"
+#| fig-width: 8
+#| fig-height: 4
+
+# Red simple: A -> B -> C
+# P(A) = 0.3
+# P(B | A) = [0.8, 0.2; 0.1, 0.9]
+# P(C | B) = [0.7, 0.3; 0.2, 0.8]
+
+p_A <- c(0.7, 0.3)
+p_B_dado_A <- matrix(c(0.8, 0.2, 0.1, 0.9), nrow = 2, byrow = TRUE)
+p_C_dado_B <- matrix(c(0.7, 0.3, 0.2, 0.8), nrow = 2, byrow = TRUE)
+
+# Gibbs Sampling
+set.seed(42)
+n_iter <- 10000
+A <- numeric(n_iter)
+B <- numeric(n_iter)
+C <- numeric(n_iter)
+
+# Inicialización
+A[1] <- 0; B[1] <- 0; C[1] <- 1  # Observamos C = 1
+
+# Iteraciones
+for (i in 2:n_iter) {
+  # Muestrear A | B
+  p_A_dado_B <- p_B_dado_A[, B[i-1] + 1] * p_A
+  p_A_dado_B <- p_A_dado_B / sum(p_A_dado_B)
+  A[i] <- sample(0:1, 1, prob = p_A_dado_B)
+
+  # Muestrear B | A, C
+  p_B_dado_A_C <- p_B_dado_A[A[i] + 1, ] * p_C_dado_B[, C[i-1] + 1]
+  p_B_dado_A_C <- p_B_dado_A_C / sum(p_B_dado_A_C)
+  B[i] <- sample(0:1, 1, prob = p_B_dado_A_C)
+
+  # C está fijo en 1 (evidencia)
+  C[i] <- 1
+}
+
+# Marginal aproximada de B
+cat("P(B | C=1) aproximada con Gibbs:", mean(B), "\n")
+```
+
+## Mean Field
+
+**Mean Field** es un método de inferencia aproximada que aproxima la distribución posterior por una distribución factorizada (sin dependencias entre variables).
+
+### Principio
+
+Se aproxima $P(X | E)$ por $Q(X) = \prod_i Q_i(X_i)$, y se optimiza $Q$ para minimizar la divergencia KL entre $Q$ y $P$.
+
+```{r}
+#| label: fig-mean-field
+#| fig-cap: "Mean Field: aproximación factorizada"
+#| fig-width: 8
+#| fig-height: 4
+
+# Red simple: A -> B
+# P(A) = 0.3
+# P(B | A) = [0.8, 0.2; 0.1, 0.9]
+# Observamos B = 1
+
+p_A <- c(0.7, 0.3)
+p_B_dado_A <- matrix(c(0.8, 0.2, 0.1, 0.9), nrow = 2, byrow = TRUE)
+
+# Mean Field: Q(A) se actualiza iterativamente
+q_A <- c(0.5, 0.5)
+
+for (iter in 1:20) {
+  # Actualizar Q(A) usando la distribución actual de B
+  # En este caso, B está fijo en 1
+  log_q_A <- log(p_A) + log(p_B_dado_A[, 2])
+  q_A_new <- exp(log_q_A - max(log_q_A))
+  q_A_new <- q_A_new / sum(q_A_new)
+  q_A <- q_A_new
+}
+
+cat("Q(A) después de Mean Field:", q_A, "\n")
+cat("P(A | B=1) exacta:", (p_B_dado_A[, 2] * p_A) / sum(p_B_dado_A[, 2] * p_A), "\n")
+```
+
+## Structured Mean Field
+
+**Structured Mean Field** es una extensión de Mean Field que permite dependencias entre algunas variables, pero no todas. Se usa cuando la distribución posterior tiene una estructura conocida (por ejemplo, cadenas de Markov).
+
+### Principio
+
+Se aproxima $P(X | E)$ por $Q(X) = \prod_c Q_c(X_c)$, donde cada $X_c$ es un "cluster" de variables que pueden tener dependencias internas.
+
+```{r}
+#| label: fig-structured-mf
+#| fig-cap: "Structured Mean Field: clusters de variables"
+#| fig-width: 8
+#| fig-height: 4
+
+# Ejemplo conceptual: red con dos clusters
+# Cluster 1: A, B (dependencia interna)
+# Cluster 2: C, D (dependencia interna)
+
+# Simulación de Structured Mean Field
+# (Ejemplo simplificado para ilustrar el concepto)
+
+cat("Structured Mean Field permite dependencias dentro de cada cluster.\n")
+cat("Cluster 1: A, B\n")
+cat("Cluster 2: C, D\n")
+cat("La aproximación es Q(A,B) * Q(C,D), no Q(A) * Q(B) * Q(C) * Q(D).\n")
+```
+
+## Comparación de métodos
+
+| Método | Tipo | Exactitud | Complejidad | Uso |
+|---|---|---|---|---|
+| Belief Propagation | Exacto (árboles) | Exacto | O(n) | Redes en árbol |
+| Loopy BP | Aproximado | Buena en práctica | O(n * iter) | Redes con ciclos |
+| Gibbs Sampling | Aproximado (MCMC) | Converge a exacto | O(n * iter) | Redes generales |
+| Mean Field | Aproximado (variacional) | Rápido pero menos preciso | O(n * iter) | Redes grandes |
+| Structured Mean Field | Aproximado (variacional) | Mejor que Mean Field | O(n * iter) | Redes con estructura |
+
+## Ejemplo integrador: inferencia en una red bayesiana
+
+```{r}
+#| label: fig-inferencia-integral
+#| fig-cap: "Inferencia en una red bayesiana con múltiples métodos"
+#| fig-width: 10
+#| fig-height: 4
+
+# Red: A -> B -> C -> D
+# P(A) = 0.3
+# P(B | A) = [0.8, 0.2; 0.1, 0.9]
+# P(C | B) = [0.7, 0.3; 0.2, 0.8]
+# P(D | C) = [0.6, 0.4; 0.3, 0.7]
+# Observamos D = 1
+
+p_A <- c(0.7, 0.3)
+p_B_dado_A <- matrix(c(0.8, 0.2, 0.1, 0.9), nrow = 2, byrow = TRUE)
+p_C_dado_B <- matrix(c(0.7, 0.3, 0.2, 0.8), nrow = 2, byrow = TRUE)
+p_D_dado_C <- matrix(c(0.6, 0.4, 0.3, 0.7), nrow = 2, byrow = TRUE)
+
+# Inferencia exacta (enumeración)
+p_D1 <- 0
+for (a in 0:1) {
+  for (b in 0:1) {
+    for (c in 0:1) {
+      p_D1 <- p_D1 + p_A[a+1] * p_B_dado_A[a+1, b+1] * p_C_dado_B[b+1, c+1] * p_D_dado_C[c+1, 2]
+    }
+  }
+}
+
+p_A_dado_D1 <- 0
+for (b in 0:1) {
+  for (c in 0:1) {
+    p_A_dado_D1 <- p_A_dado_D1 + p_A[2] * p_B_dado_A[2, b+1] * p_C_dado_B[b+1, c+1] * p_D_dado_C[c+1, 2]
+  }
+}
+p_A_dado_D1 <- p_A_dado_D1 / p_D1
+
+cat("P(A=1 | D=1) exacta:", p_A_dado_D1, "\n")
+cat("P(D=1):", p_D1, "\n")
+
+# Comparación con Gibbs Sampling
+set.seed(42)
+n_iter <- 10000
+A <- numeric(n_iter)
+B <- numeric(n_iter)
+C <- numeric(n_iter)
+
+A[1] <- 0; B[1] <- 0; C[1] <- 0
+
+for (i in 2:n_iter) {
+  # Muestrear A | B
+  p_A_dado_B <- p_B_dado_A[, B[i-1] + 1] * p_A
+  p_A_dado_B <- p_A_dado_B / sum(p_A_dado_B)
+  A[i] <- sample(0:1, 1, prob = p_A_dado_B)
+
+  # Muestrear B | A, C
+  p_B_dado_A_C <- p_B_dado_A[A[i] + 1, ] * p_C_dado_B[, C[i-1] + 1]
+  p_B_dado_A_C <- p_B_dado_A_C / sum(p_B_dado_A_C)
+  B[i] <- sample(0:1, 1, prob = p_B_dado_A_C)
+
+  # Muestrear C | B, D
+  p_C_dado_B_D <- p_C_dado_B[B[i] + 1, ] * p_D_dado_C[, 2]
+  p_C_dado_B_D <- p_C_dado_B_D / sum(p_C_dado_B_D)
+  C[i] <- sample(0:1, 1, prob = p_C_dado_B_D)
+}
+
+cat("P(A=1 | D=1) aproximada con Gibbs:", mean(A), "\n")
+```
+
+## Resumen
+
+| Método | Tipo | Cuándo usar |
+|---|---|---|
+| Belief Propagation | Exacto | Redes en árbol |
+| Loopy BP | Aproximado | Redes con ciclos, buena aproximación |
+| Gibbs Sampling | Aproximado (MCMC) | Redes generales, precisión alta |
+| Mean Field | Aproximado (variacional) | Redes grandes, velocidad |
+| Structured Mean Field | Aproximado (variacional) | Redes con estructura conocida |
+
+## Ejercicios
+
+::: {.content-visible when-profile="estudiante"}
+1. Implementa Belief Propagation en una red en árbol simple (A -> B -> C) y calcula $P(B | C = 1)$. Compara con el resultado exacto.
+2. Implementa Gibbs Sampling en la misma red y calcula $P(B | C = 1)$. ¿Cuántas iteraciones necesitas para converger?
+3. Explica con tus palabras la diferencia entre Belief Propagation y Loopy BP. ¿Por qué Loopy BP no garantiza convergencia?
+4. Compara Mean Field y Structured Mean Field. ¿En qué casos usarías cada uno?
+:::
+
+::: {.content-visible when-profile="docente"}
+**Soluciones:**
+
+1. Belief Propagation en una red en árbol es exacto. El resultado debe coincidir con la enumeración exacta.
+
+2. Gibbs Sampling converge a la distribución exacta a medida que aumenta el número de iteraciones. Con 10000 iteraciones, la aproximación debe ser cercana al valor exacto.
+
+3. Belief Propagation es exacto para árboles; Loopy BP aplica el mismo algoritmo a redes con ciclos, pero los mensajes pueden circular indefinidamente y no hay garantía de convergencia. En la práctica, Loopy BP suele funcionar bien.
+
+4. Mean Field aproxima la posterior por una distribución factorizada (sin dependencias); Structured Mean Field permite dependencias dentro de clusters. Se usa Structured Mean Field cuando se conoce la estructura de dependencias (por ejemplo, cadenas de Markov).
+
+**Nota pedagógica**: El ejercicio 2 es útil para que los estudiantes experimenten con la convergencia de Gibbs Sampling. Enfatizar que el número de iteraciones necesarias depende de la complejidad de la red y de la correlación entre variables.
 :::
