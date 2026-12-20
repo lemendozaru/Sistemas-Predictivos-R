@@ -2,7 +2,7 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Sistemas Predictivos - Edición R",
+    "title": "Sistemas Predictivos - Edición R (Estudiante)",
     "section": "",
     "text": "Presentación del curso\nBienvenido a la asignatura de Sistemas Predictivos, correspondiente a la Ingeniería en Datos e Inteligencia Artificial.",
     "crumbs": [
@@ -12,7 +12,7 @@
   {
     "objectID": "index.html#propósito-de-aprendizaje",
     "href": "index.html#propósito-de-aprendizaje",
-    "title": "Sistemas Predictivos - Edición R",
+    "title": "Sistemas Predictivos - Edición R (Estudiante)",
     "section": "Propósito de aprendizaje",
     "text": "Propósito de aprendizaje\nEl estudiante implementará sistemas predictivos haciendo uso de diferentes técnicas probabilísticas, así como de herramientas de software para el análisis predictivo.",
     "crumbs": [
@@ -22,7 +22,7 @@
   {
     "objectID": "index.html#estructura-del-curso",
     "href": "index.html#estructura-del-curso",
-    "title": "Sistemas Predictivos - Edición R",
+    "title": "Sistemas Predictivos - Edición R (Estudiante)",
     "section": "Estructura del curso",
     "text": "Estructura del curso\nEl curso se organiza en tres unidades de aprendizaje:\n\n\n\n\n\n\n\n\nUnidad\nContenido\nHoras\n\n\n\n\nI. Conceptos básicos\nVariables aleatorias, distribuciones, proceso de análisis predictivo\n15\n\n\nII. Métodos probabilísticos\nFormulación probabilista, Teorema de Bayes, Redes Bayesianas, Cadenas de Markov, HMM\n30\n\n\nIII. Aplicación\nLDA, GMM, Author-Topic, herramientas de software\n30",
     "crumbs": [
@@ -32,7 +32,7 @@
   {
     "objectID": "index.html#edición-r",
     "href": "index.html#edición-r",
-    "title": "Sistemas Predictivos - Edición R",
+    "title": "Sistemas Predictivos - Edición R (Estudiante)",
     "section": "Edición R",
     "text": "Edición R\nEste libro es la Edición R. Todos los ejemplos de código están escritos en R. La guía de configuración del entorno se encuentra en el capítulo de configuración del entorno.",
     "crumbs": [
@@ -42,7 +42,7 @@
   {
     "objectID": "index.html#cómo-usar-este-libro",
     "href": "index.html#cómo-usar-este-libro",
-    "title": "Sistemas Predictivos - Edición R",
+    "title": "Sistemas Predictivos - Edición R (Estudiante)",
     "section": "Cómo usar este libro",
     "text": "Cómo usar este libro\nLos bloques de código de este libro son ejecutables. Si tienes el entorno configurado, puedes ejecutar los ejemplos directamente.",
     "crumbs": [
@@ -274,7 +274,7 @@
     "href": "01-unidad1/01-conceptos-basicos.html#ejercicios",
     "title": "1  Conceptos básicos del análisis predictivo",
     "section": "1.7 Ejercicios",
-    "text": "1.7 Ejercicios",
+    "text": "1.7 Ejercicios\n\nGenera 500 muestras de una distribución Binomial(20, 0.4) y calcula su media y varianza empíricas. Compáralas con los valores teóricos.\nSimula 1000 lanzamientos de un dado de 6 caras y estima la probabilidad de cada cara. ¿Qué ley garantiza que las estimaciones se acerquen a 1/6?\nExplica con tus palabras la diferencia entre correlación y causalidad, y da un ejemplo de cada una.",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Conceptos básicos del análisis predictivo</span>"
@@ -384,7 +384,7 @@
     "href": "01-unidad1/02-variables-aleatorias.html#ejercicios",
     "title": "2  Variables aleatorias y espacios muestrales",
     "section": "2.9 Ejercicios",
-    "text": "2.9 Ejercicios",
+    "text": "2.9 Ejercicios\n\nConsidera el lanzamiento de dos dados. Define el espacio muestral y calcula la probabilidad de que la suma sea 7.\nSimula 5000 lanzamientos de una moneda con probabilidad de cara \\(p = 0.3\\) y estima la probabilidad de obtener al menos 3 caras en 10 lanzamientos. Compara con el valor teórico.\nExplica con tus palabras la diferencia entre eventos mutuamente excluyentes y eventos independientes. Da un ejemplo de cada uno.\nGenera dos variables aleatorias con correlación positiva y calcula su coeficiente de correlación de Pearson. ¿Qué sucede con el coeficiente si aumentas el tamaño de muestra?",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
@@ -472,7 +472,7 @@
     "href": "01-unidad1/03-distribuciones-probabilisticas.html#ejercicios",
     "title": "3  Distribuciones probabilísticas",
     "section": "3.7 Ejercicios",
-    "text": "3.7 Ejercicios",
+    "text": "3.7 Ejercicios\n\nGenera 500 muestras de una distribución Binomial(20, 0.4) y calcula su media y varianza empíricas. Compáralas con los valores teóricos.\nSimula 1000 lanzamientos de un dado de 6 caras y estima la probabilidad de cada cara. ¿Qué ley garantiza que las estimaciones se acerquen a 1/6?\nGenera 1000 muestras de una distribución Normal(10, 2) y calcula la proporción de valores dentro de \\(\\mu \\pm \\sigma\\), \\(\\mu \\pm 2\\sigma\\) y \\(\\mu \\pm 3\\sigma\\). Compara con la regla empírica (68%, 95%, 99.7%).\nExplica con tus palabras la diferencia entre una distribución discreta y una continua, y da un ejemplo de cada una.",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Distribuciones probabilísticas</span>"
@@ -538,7 +538,7 @@
     "href": "01-unidad1/04-proceso-analisis-predictivo.html#ejercicios",
     "title": "4  Proceso de análisis predictivo",
     "section": "4.5 Ejercicios",
-    "text": "4.5 Ejercicios",
+    "text": "4.5 Ejercicios\n\nDescribe un problema de tu entorno (académico o laboral) que podría abordarse con análisis predictivo. Identifica la variable objetivo, las variables predictoras y la métrica de evaluación.\nSimula un conjunto de datos con valores faltantes y atípicos. Limpia los datos y documenta cada paso del proceso de limpieza.\nExplica por qué es importante dividir los datos en entrenamiento y prueba. ¿Qué sucede si entrenamos y evaluamos con los mismos datos?\nInvestiga un caso real de aplicación de análisis predictivo en una empresa o institución y describe las cinco fases del proceso en ese caso.",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Proceso de análisis predictivo</span>"
@@ -648,7 +648,7 @@
     "href": "01-unidad1/05-tipos-sistemas-prediccion.html#ejercicios",
     "title": "5  Tipos de sistemas de predicción",
     "section": "5.9 Ejercicios",
-    "text": "5.9 Ejercicios",
+    "text": "5.9 Ejercicios\n\nClasifica los siguientes sistemas como determinísticos o aleatorios: (a) el cálculo del pago mensual de un préstamo, (b) el número de clientes que visitan una tienda en un día, (c) la trayectoria de un satélite, (d) el tiempo de espera en una fila.\nClasifica los siguientes sistemas como continuos o discretos: (a) la temperatura ambiente, (b) el número de estudiantes en un aula, (c) el precio de una acción, (d) el número de fallas de un servidor en un mes.\nGenera 1000 muestras de un sistema aleatorio discreto (por ejemplo, lanzamiento de un dado) y describe su distribución. ¿Qué tipo de distribución sigue?\nExplica con tus palabras la diferencia entre un sistema determinístico y uno aleatorio. Da un ejemplo de cada uno en el contexto de tu formación profesional.",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tipos de sistemas de predicción</span>"
@@ -747,7 +747,7 @@
     "href": "02-unidad2/01-formulacion-probabilista.html#ejercicios",
     "title": "6  Formulación probabilista",
     "section": "6.8 Ejercicios",
-    "text": "6.8 Ejercicios",
+    "text": "6.8 Ejercicios\n\nSimula 10000 lanzamientos de dos dados y calcula \\(P(\\text{dado1} = 3 \\cap \\text{dado2} = 4)\\), \\(P(\\text{dado1} = 3)\\) y \\(P(\\text{dado1} = 3 | \\text{dado2} = 4)\\). Compara con los valores teóricos.\nDemuestra con código que \\(P(A \\cap B) = P(A | B) \\cdot P(B)\\) usando los datos del ejercicio anterior.\nSimula el lanzamiento de dos monedas y verifica si los eventos “cara en moneda 1” y “cara en moneda 2” son independientes.\nEn el ejemplo del diagnóstico médico, calcula \\(P(D | T)\\) manualmente usando el Teorema de Bayes y compara con el resultado del código.",
     "crumbs": [
       "Unidad II. Métodos Probabilísticos de Predicción",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Formulación probabilista</span>"
@@ -835,7 +835,7 @@
     "href": "02-unidad2/02-teorema-bayes.html#ejercicios",
     "title": "7  Teorema de Bayes",
     "section": "7.7 Ejercicios",
-    "text": "7.7 Ejercicios",
+    "text": "7.7 Ejercicios\n\nUn test de diagnóstico tiene una sensibilidad del 99% y una especificidad del 95%. Si la prevalencia de la enfermedad es del 0.1%, calcula \\(P(D | T)\\) cuando el test da positivo.\nUn filtro de spam tiene las siguientes probabilidades: \\(P(\\text{spam}) = 0.4\\), \\(P(\\text{\"oferta\"} | \\text{spam}) = 0.7\\), \\(P(\\text{\"oferta\"} | \\text{no spam}) = 0.05\\). Calcula \\(P(\\text{spam} | \\text{\"oferta\"})\\).\nAplica el Teorema de Bayes de forma secuencial: comienza con \\(P(H) = 0.5\\) y actualiza con tres evidencias con verosimilitudes 0.8, 0.6 y 0.9. ¿Cómo cambia la probabilidad posterior?\nExplica con tus palabras la diferencia entre prior, verosimilitud y posterior. Da un ejemplo de cada uno en el contexto de un sistema predictivo.",
     "crumbs": [
       "Unidad II. Métodos Probabilísticos de Predicción",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Teorema de Bayes</span>"
@@ -923,7 +923,7 @@
     "href": "02-unidad2/03-redes-bayesianas.html#ejercicios",
     "title": "8  Redes bayesianas",
     "section": "8.7 Ejercicios",
-    "text": "8.7 Ejercicios",
+    "text": "8.7 Ejercicios\n\nConstruye una red bayesiana para el problema de “¿debo llevar paraguas?” con las variables Lluvia, Nublado y Paraguas. Define las CPT y calcula \\(P(\\text{Lluvia} | \\text{Paraguas})\\).\nImplementa un clasificador Naive Bayes simple con los datos de frutas del capítulo y clasifica un nuevo caso: color = amarillo, forma = redonda, sabor = dulce.\nSimula una cadena de Markov con la matriz de transición del ejemplo del clima y calcula la distribución estacionaria. Compara con la distribución empírica después de 1000 pasos.\nExplica con tus palabras la diferencia entre una red bayesiana estática y una red bayesiana dinámica. Da un ejemplo de cada una.",
     "crumbs": [
       "Unidad II. Métodos Probabilísticos de Predicción",
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Redes bayesianas</span>"
@@ -1055,7 +1055,7 @@
     "href": "02-unidad2/04-inferencia-redes-bayesianas.html#ejercicios",
     "title": "9  Inferencia en redes bayesianas",
     "section": "9.11 Ejercicios",
-    "text": "9.11 Ejercicios",
+    "text": "9.11 Ejercicios\n\nImplementa Belief Propagation en una red en árbol simple (A -&gt; B -&gt; C) y calcula \\(P(B | C = 1)\\). Compara con el resultado exacto.\nImplementa Gibbs Sampling en la misma red y calcula \\(P(B | C = 1)\\). ¿Cuántas iteraciones necesitas para converger?\nExplica con tus palabras la diferencia entre Belief Propagation y Loopy BP. ¿Por qué Loopy BP no garantiza convergencia?\nCompara Mean Field y Structured Mean Field. ¿En qué casos usarías cada uno?",
     "crumbs": [
       "Unidad II. Métodos Probabilísticos de Predicción",
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>Inferencia en redes bayesianas</span>"
@@ -1143,7 +1143,7 @@
     "href": "02-unidad2/05-cadenas-markov.html#ejercicios",
     "title": "10  Cadenas de Markov",
     "section": "10.7 Ejercicios",
-    "text": "10.7 Ejercicios",
+    "text": "10.7 Ejercicios\n\nConstruye una cadena de Markov para modelar el estado de ánimo de una persona (feliz, neutral, triste) con una matriz de transición inventada. Calcula la distribución estacionaria.\nSimula una cadena de Markov con la matriz del ejemplo del clima y calcula la distribución empírica después de 1000 pasos. Compara con la distribución estacionaria.\nExplica con tus palabras la propiedad de Markov. ¿Por qué es importante para los sistemas predictivos?\nInvestiga una aplicación real de las cadenas de Markov en tu área de interés (por ejemplo, finanzas, salud, tecnología) y describe cómo se modela el problema.",
     "crumbs": [
       "Unidad II. Métodos Probabilísticos de Predicción",
       "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cadenas de Markov</span>"
@@ -1275,7 +1275,7 @@
     "href": "02-unidad2/06-modelos-ocultos-markov.html#ejercicios",
     "title": "11  Modelos ocultos de Markov",
     "section": "11.11 Ejercicios",
-    "text": "11.11 Ejercicios",
+    "text": "11.11 Ejercicios\n\nImplementa el algoritmo de avance para el HMM del clima y calcula \\(P(\\text{caminar}, \\text{caminar}, \\text{quedarse})\\).\nImplementa el algoritmo de Viterbi para el mismo HMM y encuentra la secuencia de estados ocultos más probable para las observaciones del ejercicio anterior.\nExplica con tus palabras la diferencia entre una cadena de Markov y un HMM. Da un ejemplo de cada uno.\nInvestiga una aplicación real de los HMM en tu área de interés y describe cómo se modela el problema.",
     "crumbs": [
       "Unidad II. Métodos Probabilísticos de Predicción",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Modelos ocultos de Markov</span>"
@@ -1363,7 +1363,7 @@
     "href": "03-unidad3/01-modelos-aplicacion.html#ejercicios",
     "title": "12  Modelos de aplicación en sistemas predictivos",
     "section": "12.7 Ejercicios",
-    "text": "12.7 Ejercicios",
+    "text": "12.7 Ejercicios\n\nSimula un conjunto de documentos con dos temas (por ejemplo, deportes y tecnología) y aplica LDA para descubrir los temas. ¿Qué palabras asocias a cada tema?\nGenera datos de dos componentes gaussianas y aplica GMM para agruparlos. ¿Cómo determines el número de componentes?\nExplica con tus palabras la diferencia entre LDA y Author-Topic Model. ¿En qué casos usarías cada uno?\nInvestiga una aplicación real de LDA, GMM o Author-Topic Model en tu área de interés y describe cómo se modela el problema.",
     "crumbs": [
       "Unidad III. Aplicación de los Sistemas Predictivos",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Modelos de aplicación en sistemas predictivos</span>"
@@ -1451,7 +1451,7 @@
     "href": "03-unidad3/02-lda-gmm-author-topic.html#ejercicios",
     "title": "13  LDA, GMM y Author-Topic Model",
     "section": "13.7 Ejercicios",
-    "text": "13.7 Ejercicios",
+    "text": "13.7 Ejercicios\n\nImplementa LDA con Gibbs Sampling para un conjunto de documentos de tu elección. ¿Cuántos temas identificas? ¿Qué palabras asocias a cada tema?\nImplementa GMM con EM para un conjunto de datos continuos. ¿Cómo determinas el número de componentes?\nImplementa el Author-Topic Model para un conjunto de documentos con autores. ¿Qué temas asocias a cada autor?\nCompara LDA y Author-Topic Model. ¿En qué casos usarías cada uno?",
     "crumbs": [
       "Unidad III. Aplicación de los Sistemas Predictivos",
       "<span class='chapter-number'>13</span>  <span class='chapter-title'>LDA, GMM y Author-Topic Model</span>"
@@ -1561,7 +1561,7 @@
     "href": "03-unidad3/03-herramientas-sistemas-predictivos.html#ejercicios",
     "title": "14  Herramientas de sistemas predictivos",
     "section": "14.9 Ejercicios",
-    "text": "14.9 Ejercicios",
+    "text": "14.9 Ejercicios\n\nCompara R y Python para un proyecto de análisis predictivo de tu elección. ¿Cuál elegirías y por qué?\nInvestiga una plataforma de análisis de datos (Jupyter, RStudio, Colab, Databricks) y describe sus ventajas y desventajas.\nExplica la diferencia entre procesamiento batch y streaming. Da un ejemplo de cada uno.\nDiseña un pipeline de sistema predictivo para un problema de tu área de interés, especificando las herramientas que usarías en cada etapa.",
     "crumbs": [
       "Unidad III. Aplicación de los Sistemas Predictivos",
       "<span class='chapter-number'>14</span>  <span class='chapter-title'>Herramientas de sistemas predictivos</span>"
@@ -1660,7 +1660,7 @@
     "href": "03-unidad3/04-caso-practico-integral.html#ejercicios",
     "title": "15  Caso práctico integral",
     "section": "15.8 Ejercicios",
-    "text": "15.8 Ejercicios",
+    "text": "15.8 Ejercicios\n\nExtiende el caso práctico con nuevas variables (por ejemplo, tipo de plan, método de pago) y evalúa si mejoran el modelo.\nImplementa un modelo de Random Forest para predecir abandono y compara su rendimiento con la regresión logística.\nDiseña un plan de acción para retener a los clientes identificados como riesgo de abandono.\nInvestiga cómo se implementaría este modelo en producción (por ejemplo, con Plumber o Shiny).",
     "crumbs": [
       "Unidad III. Aplicación de los Sistemas Predictivos",
       "<span class='chapter-number'>15</span>  <span class='chapter-title'>Caso práctico integral</span>"
