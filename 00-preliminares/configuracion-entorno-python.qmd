@@ -1,0 +1,116 @@
+# Configuración del entorno Python {#configuracion-entorno-python .unnumbered}
+
+Este capítulo describe cómo preparar tu equipo para ejecutar los ejemplos de código Python de la edición Python.
+
+::: {.callout-note}
+## Requisitos previos (ArchLinux)
+
+Esta guía asume que usas **ArchLinux** (o una distribución derivada). Si usas otro sistema operativo, los comandos de instalación cambian, pero la lógica es la misma.
+:::
+
+## 1. Instalar Python y pip
+
+```bash
+sudo pacman -S python python-pip
+```
+
+Verifica la instalación:
+
+```bash
+python --version
+```
+
+## 2. Instalar Jupyter
+
+```bash
+pip install jupyter
+```
+
+Verifica la instalación:
+
+```bash
+jupyter --version
+```
+
+## 3. Instalar los paquetes de Python necesarios
+
+```bash
+pip install numpy matplotlib scipy pandas scikit-learn
+```
+
+Estos paquetes son necesarios para los ejemplos del libro:
+- **`numpy`**: cálculo numérico
+- **`matplotlib`**: visualización
+- **`scipy`**: estadística
+- **`pandas`**: manipulación de datos
+- **`scikit-learn`**: aprendizaje automático
+
+## 4. Registrar el kernel de Python
+
+```bash
+python -m ipykernel install --user --name python3 --display-name "Python 3"
+```
+
+Verifica que el kernel esté registrado:
+
+```bash
+jupyter kernelspec list
+```
+
+Debería aparecer `python3`.
+
+## 5. Instalar Quarto CLI
+
+```bash
+sudo pacman -S quarto-cli
+```
+
+Verifica la instalación:
+
+```bash
+quarto check
+```
+
+## 6. Instalar la extensión TikZ
+
+En la raíz del proyecto del libro:
+
+```bash
+quarto add danmackinlay/quarto_tikz
+```
+
+Esto crea el directorio `_extensions/`. Asegúrate de incluirlo en el control de versiones.
+
+## 7. Renderizar la edición Python
+
+```bash
+# Versión estudiante
+quarto render --profile python,estudiante
+
+# Versión docente
+quarto render --profile python,docente
+```
+
+Para vista previa en vivo:
+
+```bash
+quarto preview --profile python,estudiante
+```
+
+## 8. Verificación final
+
+| Comando | Resultado esperado |
+|---|---|
+| `python --version` | Muestra la versión de Python |
+| `jupyter kernelspec list` | Aparece `python3` |
+| `quarto check` | Todas las verificaciones en verde |
+| `quarto render --profile python,estudiante` | Genera `_book/` sin errores |
+
+## Problemas comunes
+
+| Síntoma | Causa | Solución |
+|---|---|---|
+| `ModuleNotFoundError: No module named 'numpy'` | Falta un paquete de Python | `pip install numpy` |
+| Kernel no encontrado al renderizar | El kernel no está registrado | `python -m ipykernel install --user --name python3` |
+| Error de extensión TikZ | `quarto_tikz` no instalado | `quarto add danmackinlay/quarto_tikz` |
+| Capítulo no encontrado al renderizar | Falta un archivo listado en `_quarto.yml` | Crear el archivo placeholder correspondiente |

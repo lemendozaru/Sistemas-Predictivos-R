@@ -16,9 +16,13 @@ El curso se organiza en tres unidades de aprendizaje:
 | **II. Métodos probabilísticos** | Formulación probabilista, Teorema de Bayes, Redes Bayesianas, Cadenas de Markov, HMM | 30 |
 | **III. Aplicación** | LDA, GMM, Author-Topic, herramientas de software | 30 |
 
+## Edición R
+
+Este libro es la **Edición R**. Todos los ejemplos de código están escritos en R. La guía de configuración del entorno se encuentra en el capítulo de [configuración del entorno](00-preliminares/configuracion-entorno.qmd).
+
 ## Cómo usar este libro
 
-Este libro está diseñado para ser **ejecutable**. Los bloques de código R y Python pueden ejecutarse directamente si tienes el entorno configurado. Consulta la sección de [configuración del entorno](#configuracion-entorno) para preparar tu equipo.
+Los bloques de código de este libro son **ejecutables**. Si tienes el entorno configurado, puedes ejecutar los ejemplos directamente. 
 
 ::: {.content-visible when-profile="docente"}
 ## Nota para el docente
@@ -32,14 +36,3 @@ quarto render --profile estudiante
 quarto render --profile docente
 ```
 :::
-
-## Configuración del entorno {#configuracion-entorno}
-
-Para ejecutar los ejemplos de este libro necesitas:
-
-1. **R** (con los paquetes `reticulate`, `knitr`, `rmarkdown`)
-2. **Python** (gestionado por reticulate)
-3. **Quarto CLI**
-4. **Extensión quarto_tikz**
-
-Consulta la guía detallada en el capítulo de [preliminares](00-preliminares/configuracion-entorno.qmd).

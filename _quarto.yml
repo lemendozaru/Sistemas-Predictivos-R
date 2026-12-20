@@ -3,7 +3,7 @@ project:
   output-dir: _book
 
 book:
-  title: "Sistemas Predictivos"
+  title: "Sistemas Predictivos - Edición R"
   subtitle: "Ingeniería en Datos e Inteligencia Artificial"
   author: "Luis Enrique Mendoza"
   chapters:

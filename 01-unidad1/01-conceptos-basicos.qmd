@@ -27,7 +27,6 @@ Una variable aleatoria es **continua** si puede tomar cualquier valor dentro de 
 #| fig-cap: "Ejemplo de variable discreta (izquierda) y continua (derecha)"
 #| fig-width: 10
 #| fig-height: 4
-#| echo: true
 
 set.seed(42)
 
@@ -115,27 +114,23 @@ Una **medida de probabilidad** $P$ asigna a cada evento $A$ un número entre 0 y
 
 ### Ejemplo con código
 
-```{python}
-#| label: probabilidad-python
+```{r}
+#| label: probabilidad-r
 #| fig-cap: "Estimación empírica de probabilidad con 1000 lanzamientos"
 
-import numpy as np
-import matplotlib.pyplot as plt
+set.seed(42)
+lanzamientos <- sample(c("cara", "cruz"), 1000, replace = TRUE)
 
-np.random.seed(42)
-lanzamientos = np.random.choice(['cara', 'cruz'], size=1000)
+es_cara <- as.integer(lanzamientos == "cara")
+frecuencia_acumulada <- cumsum(es_cara) / seq_along(es_cara)
 
-# Frecuencia relativa acumulada de 'cara'
-es_cara = (lanzamientos == 'cara').astype(int)
-frecuencia_acumulada = np.cumsum(es_cara) / np.arange(1, len(es_cara) + 1)
-
-plt.plot(frecuencia_acumulada)
-plt.axhline(y=0.5, color='red', linestyle='--', label='Probabilidad teórica (0.5)')
-plt.xlabel('Número de lanzamientos')
-plt.ylabel('Frecuencia relativa de cara')
-plt.title('Ley de los grandes números')
-plt.legend()
-plt.show()
+plot(frecuencia_acumulada, type = "l", col = "steelblue",
+     main = "Ley de los grandes números",
+     xlab = "Número de lanzamientos",
+     ylab = "Frecuencia relativa de cara")
+abline(h = 0.5, col = "red", lty = 2, lwd = 2)
+legend("topright", legend = "Probabilidad teórica (0.5)",
+       col = "red", lty = 2)
 ```
 
 ::: {.content-visible when-profile="docente"}
@@ -194,7 +189,7 @@ La distribución normal es la base de gran parte de la inferencia estadística.
 ```{.tikz}
 %%| filename: normal-curve
 %%| caption: Curva de densidad normal estándar
-\begin{tikzpicture}[scale=1.2, yscale=2.6]
+\begin{tikzpicture}[scale=1.2, yscale=1.8]
   \draw[->] (-4,0) -- (4,0) node[right] {$x$};
   \draw[->] (0,-0.2) -- (0,1.5) node[above] {$f(x)$};
   \draw[thick,domain=-3.5:3.5,samples=100] plot (\x, {exp(-\x*\x/2)/sqrt(2*pi)});

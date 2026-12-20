@@ -64,19 +64,14 @@ Dos eventos $A$ y $B$ son **mutuamente excluyentes** si no pueden ocurrir simult
 #| fig-width: 8
 #| fig-height: 5
 
-# Diagrama de Venn simple con R base
 plot(0, 0, type = "n", xlim = c(-2, 2), ylim = c(-1.5, 1.5),
      asp = 1, axes = FALSE, xlab = "", ylab = "",
      main = "Unión e intersección de eventos")
 
-# Círculo A
 theta <- seq(0, 2*pi, length.out = 100)
 polygon(cos(theta) - 0.5, sin(theta), col = rgb(0.2, 0.4, 0.8, 0.4), border = "steelblue", lwd = 2)
-
-# Círculo B
 polygon(cos(theta) + 0.5, sin(theta), col = rgb(0.8, 0.3, 0.3, 0.4), border = "coral", lwd = 2)
 
-# Etiquetas
 text(-1.2, 0.8, "A", cex = 1.5, font = 2)
 text(1.2, 0.8, "B", cex = 1.5, font = 2)
 text(0, -1.2, "A ∪ B (unión)", cex = 1.1)
@@ -146,26 +141,23 @@ Una **medida de probabilidad** $P$ asigna a cada evento $A$ un número entre 0 y
 
 ### Ejemplo con código
 
-```{python}
-#| label: probabilidad-python
+```{r}
+#| label: probabilidad-r
 #| fig-cap: "Estimación empírica de probabilidad con 1000 lanzamientos"
 
-import numpy as np
-import matplotlib.pyplot as plt
+set.seed(42)
+lanzamientos <- sample(c("cara", "cruz"), 1000, replace = TRUE)
 
-np.random.seed(42)
-lanzamientos = np.random.choice(['cara', 'cruz'], size=1000)
+es_cara <- as.integer(lanzamientos == "cara")
+frecuencia_acumulada <- cumsum(es_cara) / seq_along(es_cara)
 
-es_cara = (lanzamientos == 'cara').astype(int)
-frecuencia_acumulada = np.cumsum(es_cara) / np.arange(1, len(es_cara) + 1)
-
-plt.plot(frecuencia_acumulada)
-plt.axhline(y=0.5, color='red', linestyle='--', label='Probabilidad teórica (0.5)')
-plt.xlabel('Número de lanzamientos')
-plt.ylabel('Frecuencia relativa de cara')
-plt.title('Ley de los grandes números')
-plt.legend()
-plt.show()
+plot(frecuencia_acumulada, type = "l", col = "steelblue",
+     main = "Ley de los grandes números",
+     xlab = "Número de lanzamientos",
+     ylab = "Frecuencia relativa de cara")
+abline(h = 0.5, col = "red", lty = 2, lwd = 2)
+legend("topright", legend = "Probabilidad teórica (0.5)",
+       col = "red", lty = 2)
 ```
 
 ::: {.content-visible when-profile="docente"}
@@ -195,13 +187,10 @@ Equivalentemente, $P(A | B) = P(A)$.
 #| fig-cap: "Comparación de eventos independientes y dependientes"
 
 set.seed(42)
-
-# Simular 10000 lanzamientos de dos monedas
 n <- 10000
 moneda1 <- sample(c("cara", "cruz"), n, replace = TRUE)
 moneda2 <- sample(c("cara", "cruz"), n, replace = TRUE)
 
-# Frecuencias
 p_cara1 <- mean(moneda1 == "cara")
 p_cara2 <- mean(moneda2 == "cara")
 p_ambas <- mean(moneda1 == "cara" & moneda2 == "cara")

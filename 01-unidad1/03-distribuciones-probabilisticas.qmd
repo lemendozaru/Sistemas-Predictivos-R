@@ -112,7 +112,7 @@ $$f(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$
 ```{.tikz}
 %%| filename: normal-curve
 %%| caption: Curva de densidad normal estándar
-\begin{tikzpicture}[scale=1.2, yscale=2.6]
+\begin{tikzpicture}[scale=1.2, yscale=1.8]
   \draw[->] (-4,0) -- (4,0) node[right] {$x$};
   \draw[->] (0,-0.2) -- (0,1.5) node[above] {$f(x)$};
   \draw[thick,domain=-3.5:3.5,samples=100] plot (\x, {exp(-\x*\x/2)/sqrt(2*pi)});
@@ -222,32 +222,25 @@ barplot(colMeans(muestras), names.arg = c("A", "B", "C"),
 
 ### Ejemplo comparativo con código
 
-```{python}
-#| label: comparacion-python
+```{r}
+#| label: fig-comparacion
 #| fig-cap: "Comparación visual: Binomial (discreta) vs Normal (continua)"
+#| fig-width: 10
+#| fig-height: 4
 
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy import stats
-
-fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+par(mfrow = c(1, 2))
 
 # Discreta: Binomial
-x_bin = np.arange(0, 21)
-axes[0].bar(x_bin, stats.binom.pmf(x_bin, 20, 0.4), color='steelblue')
-axes[0].set_title('Binomial (n=20, p=0.4)')
-axes[0].set_xlabel('k')
-axes[0].set_ylabel('P(X = k)')
+x_bin <- 0:20
+barplot(dbinom(x_bin, 20, 0.4), names.arg = x_bin, col = "steelblue",
+        main = "Binomial (n=20, p=0.4)",
+        xlab = "k", ylab = "P(X = k)")
 
 # Continua: Normal
-x_norm = np.linspace(-4, 4, 200)
-axes[1].plot(x_norm, stats.norm.pdf(x_norm, 0, 1), color='coral', lw=2)
-axes[1].set_title('Normal (μ=0, σ=1)')
-axes[1].set_xlabel('x')
-axes[1].set_ylabel('f(x)')
-
-plt.tight_layout()
-plt.show()
+x_norm <- seq(-4, 4, length.out = 200)
+plot(x_norm, dnorm(x_norm, 0, 1), type = "l", lwd = 2, col = "coral",
+     main = "Normal (μ=0, σ=1)",
+     xlab = "x", ylab = "f(x)")
 ```
 
 ## Propiedades de las distribuciones

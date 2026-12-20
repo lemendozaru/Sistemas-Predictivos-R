@@ -1,0 +1,86 @@
+# Configuración del entorno R {#configuracion-entorno-r .unnumbered}
+
+Este capítulo describe cómo preparar tu equipo para ejecutar los ejemplos de código R de la edición R.
+
+::: {.callout-note}
+## Requisitos previos (ArchLinux)
+
+Esta guía asume que usas **ArchLinux** (o una distribución derivada). Si usas otro sistema operativo, los comandos de instalación cambian, pero la lógica es la misma.
+:::
+
+## 1. Instalar R
+
+```bash
+sudo pacman -S r
+```
+
+Verifica la instalación:
+
+```bash
+R --version
+```
+
+## 2. Instalar los paquetes de R necesarios
+
+Abre una consola de R y ejecuta:
+
+```r
+install.packages(c("knitr", "rmarkdown"))
+```
+
+- **`knitr`**: motor de renderizado de Quarto para R.
+- **`rmarkdown`**: soporte de R Markdown.
+
+## 3. Instalar Quarto CLI
+
+```bash
+sudo pacman -S quarto-cli
+```
+
+Verifica la instalación:
+
+```bash
+quarto check
+```
+
+## 4. Instalar la extensión TikZ
+
+En la raíz del proyecto del libro:
+
+```bash
+quarto add danmackinlay/quarto_tikz
+```
+
+Esto crea el directorio `_extensions/`. Asegúrate de incluirlo en el control de versiones.
+
+## 5. Renderizar la edición R
+
+```bash
+# Versión estudiante
+quarto render --profile r,estudiante
+
+# Versión docente
+quarto render --profile r,docente
+```
+
+Para vista previa en vivo:
+
+```bash
+quarto preview --profile r,estudiante
+```
+
+## 6. Verificación final
+
+| Comando | Resultado esperado |
+|---|---|
+| `R --version` | Muestra la versión de R |
+| `quarto check` | Todas las verificaciones en verde |
+| `quarto render --profile r,estudiante` | Genera `_book/` sin errores |
+
+## Problemas comunes
+
+| Síntoma | Causa | Solución |
+|---|---|---|
+| `knitr` no encontrado | No se instaló el paquete de R | `install.packages("knitr")` |
+| Error de extensión TikZ | `quarto_tikz` no instalado | `quarto add danmackinlay/quarto_tikz` |
+| Capítulo no encontrado al renderizar | Falta un archivo listado en `_quarto.yml` | Crear el archivo placeholder correspondiente |

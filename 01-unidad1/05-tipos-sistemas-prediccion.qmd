@@ -7,7 +7,7 @@ Un **sistema de predicción** es un conjunto de técnicas y modelos que permiten
 ::: {.callout-note}
 ## Intuición
 
-Piensa en un sistema de predicción como una "máquina de adivinar" que recibe datos de entrada y produce una estimación. La forma en que la máquina procesa los datos (determinística o aleatoriamente, con variables continuas o discretas) determina el tipo del sistema.
+Piensa en un sistema de predicción como una "máquina de adivinar" que recibe datos de entrada y produce una estimación. La forma en que la máquina procesa los datos (determinística o aleatoriamente, con variables continuas o discretas) determina el tipo de sistema.
 :::
 
 ## Clasificación de los sistemas de predicción
@@ -20,10 +20,9 @@ Los sistemas de predicción se clasifican en cuatro tipos principales según dos
 \usetikzlibrary{positioning}
 \begin{tikzpicture}[
   node distance=1.5cm,
-  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=2.5cm, minimum height=1cm, align=center},
+  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=2cm, minimum height=1cm, align=center},
   arrow/.style={->, thick}
 ]
-
   \node[box] (root) {Sistemas de\\predicción};
   \node[box, below left=of root] (det) {Determinísticos};
   \node[box, below right=of root] (ale) {Aleatorios};
