@@ -1,3 +1,0 @@
-execute:
-  engine: jupyter
-  jupyter: /usr/bin/python3
