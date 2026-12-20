@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>8&nbsp; 03-redes-bayesianas – Sistemas Predictivos - Versión Estudiante</title>
+<title>8&nbsp; Redes bayesianas – Sistemas Predictivos - Edición R</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -112,6 +112,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -124,7 +153,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../02-unidad2/01-formulacion-probabilista.html">Unidad II. Métodos Probabilísticos de Predicción</a></li><li class="breadcrumb-item"><a href="../02-unidad2/03-redes-bayesianas.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">03-redes-bayesianas</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../02-unidad2/01-formulacion-probabilista.html">Unidad II. Métodos Probabilísticos de Predicción</a></li><li class="breadcrumb-item"><a href="../02-unidad2/03-redes-bayesianas.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Redes bayesianas</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -139,7 +168,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sitio web">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Sistemas Predictivos - Versión Estudiante</a> 
+      <a href="../">Sistemas Predictivos - Edición R</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -228,31 +257,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../02-unidad2/02-teorema-bayes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">02-teorema-bayes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Teorema de Bayes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../02-unidad2/03-redes-bayesianas.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">03-redes-bayesianas</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Redes bayesianas</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../02-unidad2/04-inferencia-redes-bayesianas.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">04-inferencia-redes-bayesianas</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Inferencia en redes bayesianas</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../02-unidad2/05-cadenas-markov.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">05-cadenas-markov</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Cadenas de Markov</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../02-unidad2/06-modelos-ocultos-markov.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">06-modelos-ocultos-markov</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modelos ocultos de Markov</span></span></a>
   </div>
 </li>
       </ul>
@@ -266,25 +295,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../03-unidad3/01-modelos-aplicacion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">01-modelos-aplicacion</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Modelos de aplicación en sistemas predictivos</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../03-unidad3/02-lda-gmm-author-topic.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">02-lda-gmm-author-topic</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">LDA, GMM y Author-Topic Model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../03-unidad3/03-herramientas-sistemas-predictivos.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">03-herramientas-sistemas-predictivos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Herramientas de sistemas predictivos</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../03-unidad3/04-caso-practico-integral.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">04-caso-practico-integral</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Caso práctico integral</span></span></a>
   </div>
 </li>
       </ul>
@@ -292,7 +321,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../99-referencias/referencias.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">referencias</span></span></a>
+ <span class="menu-text">Referencias</span></a>
   </div>
 </li>
     </ul>
@@ -300,15 +329,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#qué-es-una-red-bayesiana" id="toc-qué-es-una-red-bayesiana" class="nav-link active" data-scroll-target="#qué-es-una-red-bayesiana"><span class="header-section-number">8.1</span> ¿Qué es una red bayesiana?</a></li>
+  <li><a href="#representación-gráfica" id="toc-representación-gráfica" class="nav-link" data-scroll-target="#representación-gráfica"><span class="header-section-number">8.2</span> Representación gráfica</a>
+  <ul class="collapse">
+  <li><a href="#componentes-de-una-red-bayesiana" id="toc-componentes-de-una-red-bayesiana" class="nav-link" data-scroll-target="#componentes-de-una-red-bayesiana"><span class="header-section-number">8.2.1</span> Componentes de una red bayesiana</a></li>
+  <li><a href="#propiedades-del-grafo" id="toc-propiedades-del-grafo" class="nav-link" data-scroll-target="#propiedades-del-grafo"><span class="header-section-number">8.2.2</span> Propiedades del grafo</a></li>
+  <li><a href="#ejemplo-red-bayesiana-simple" id="toc-ejemplo-red-bayesiana-simple" class="nav-link" data-scroll-target="#ejemplo-red-bayesiana-simple"><span class="header-section-number">8.2.3</span> Ejemplo: red bayesiana simple</a></li>
+  </ul></li>
+  <li><a href="#método-general-de-inferencia" id="toc-método-general-de-inferencia" class="nav-link" data-scroll-target="#método-general-de-inferencia"><span class="header-section-number">8.3</span> Método general de inferencia</a>
+  <ul class="collapse">
+  <li><a href="#tipos-de-inferencia" id="toc-tipos-de-inferencia" class="nav-link" data-scroll-target="#tipos-de-inferencia"><span class="header-section-number">8.3.1</span> Tipos de inferencia</a></li>
+  <li><a href="#ejemplo-con-código" id="toc-ejemplo-con-código" class="nav-link" data-scroll-target="#ejemplo-con-código"><span class="header-section-number">8.3.2</span> Ejemplo con código</a></li>
+  </ul></li>
+  <li><a href="#tipos-de-redes-bayesianas" id="toc-tipos-de-redes-bayesianas" class="nav-link" data-scroll-target="#tipos-de-redes-bayesianas"><span class="header-section-number">8.4</span> Tipos de redes bayesianas</a>
+  <ul class="collapse">
+  <li><a href="#naive-bayes" id="toc-naive-bayes" class="nav-link" data-scroll-target="#naive-bayes"><span class="header-section-number">8.4.1</span> Naive Bayes</a></li>
+  <li><a href="#redes-bayesianas-dinámicas" id="toc-redes-bayesianas-dinámicas" class="nav-link" data-scroll-target="#redes-bayesianas-dinámicas"><span class="header-section-number">8.4.2</span> Redes bayesianas dinámicas</a></li>
+  <li><a href="#redes-bayesianas-gaussianas" id="toc-redes-bayesianas-gaussianas" class="nav-link" data-scroll-target="#redes-bayesianas-gaussianas"><span class="header-section-number">8.4.3</span> Redes bayesianas gaussianas</a></li>
+  </ul></li>
+  <li><a href="#cadenas-de-markov" id="toc-cadenas-de-markov" class="nav-link" data-scroll-target="#cadenas-de-markov"><span class="header-section-number">8.5</span> Cadenas de Markov</a>
+  <ul class="collapse">
+  <li><a href="#ejemplo-con-código-1" id="toc-ejemplo-con-código-1" class="nav-link" data-scroll-target="#ejemplo-con-código-1"><span class="header-section-number">8.5.1</span> Ejemplo con código</a></li>
+  </ul></li>
+  <li><a href="#resumen" id="toc-resumen" class="nav-link" data-scroll-target="#resumen"><span class="header-section-number">8.6</span> Resumen</a></li>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios"><span class="header-section-number">8.7</span> Ejercicios</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../02-unidad2/01-formulacion-probabilista.html">Unidad II. Métodos Probabilísticos de Predicción</a></li><li class="breadcrumb-item"><a href="../02-unidad2/03-redes-bayesianas.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">03-redes-bayesianas</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../02-unidad2/01-formulacion-probabilista.html">Unidad II. Métodos Probabilísticos de Predicción</a></li><li class="breadcrumb-item"><a href="../02-unidad2/03-redes-bayesianas.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Redes bayesianas</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">03-redes-bayesianas</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Redes bayesianas</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Código</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Mostrar todo el código</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Ocultar todo el código</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">Ver el código fuente</a></li></ul></div></div>
 </div>
 
 
@@ -325,23 +383,409 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div class="callout callout-style-default callout-warning callout-titled">
+<section id="qué-es-una-red-bayesiana" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="qué-es-una-red-bayesiana"><span class="header-section-number">8.1</span> ¿Qué es una red bayesiana?</h2>
+<p>Una <strong>red bayesiana</strong> es un modelo probabilístico gráfico que representa un conjunto de variables aleatorias y sus dependencias condicionales mediante un grafo dirigido acíclico (DAG). Cada nodo representa una variable, y cada arco representa una dependencia probabilística.</p>
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Advertencia
+<span class="screen-reader-only">Nota</span>Intuición
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Capítulo en construcción.</p>
+<p>Piensa en una red bayesiana como un “mapa de causas y efectos”. Si sabes que llovió, puedes inferir que el pasto está mojado. Si sabes que el aspersor se encendió, también puedes inferir que el pasto está mojado. La red captura estas relaciones de una forma compacta y permite razonar sobre ellas.</p>
 </div>
 </div>
+</section>
+<section id="representación-gráfica" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="representación-gráfica"><span class="header-section-number">8.2</span> Representación gráfica</h2>
+<section id="componentes-de-una-red-bayesiana" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="componentes-de-una-red-bayesiana"><span class="header-section-number">8.2.1</span> Componentes de una red bayesiana</h3>
+<ol type="1">
+<li><strong>Nodos</strong>: variables aleatorias (discretas o continuas)</li>
+<li><strong>Arcos dirigidos</strong>: dependencias condicionales entre variables</li>
+<li><strong>Tablas de probabilidad condicional (CPT)</strong>: para cada nodo, la distribución de probabilidad dado el valor de sus padres</li>
+</ol>
+</section>
+<section id="propiedades-del-grafo" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="propiedades-del-grafo"><span class="header-section-number">8.2.2</span> Propiedades del grafo</h3>
+<ul>
+<li><strong>Aciclicidad</strong>: no hay ciclos dirigidos</li>
+<li><strong>D-separación</strong>: dos nodos son independientes dado un conjunto de nodos observados si todos los caminos entre ellos están bloqueados</li>
+<li><strong>Markov blanket</strong>: el conjunto de padres, hijos y padres de los hijos de un nodo</li>
+</ul>
+</section>
+<section id="ejemplo-red-bayesiana-simple" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="ejemplo-red-bayesiana-simple"><span class="header-section-number">8.2.3</span> Ejemplo: red bayesiana simple</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="03-redes-bayesianas_files/mediabag/red-bayesiana-ejemplo.03b5315a.svg" class="img-fluid figure-img"></p>
+<figcaption>Red bayesiana: lluvia, aspersor y pasto mojado</figcaption>
+</figure>
+</div>
+<p>En esta red: - <strong>Lluvia</strong> y <strong>Aspersor</strong> son variables independientes (no hay arco entre ellas) - <strong>Pasto mojado</strong> depende de ambas: <span class="math inline">\(P(\text{Pasto mojado} | \text{Lluvia}, \text{Aspersor})\)</span></p>
+</section>
+</section>
+<section id="método-general-de-inferencia" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="método-general-de-inferencia"><span class="header-section-number">8.3</span> Método general de inferencia</h2>
+<p>La <strong>inferencia</strong> en una red bayesiana consiste en calcular la probabilidad de una variable (o conjunto de variables) dado un conjunto de evidencias observadas.</p>
+<section id="tipos-de-inferencia" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="tipos-de-inferencia"><span class="header-section-number">8.3.1</span> Tipos de inferencia</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Descripción</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Diagnóstica</td>
+<td>De efectos a causas</td>
+<td>Pasto mojado → ¿llovió?</td>
+</tr>
+<tr class="even">
+<td>Predictiva</td>
+<td>De causas a efectos</td>
+<td>Lluvia → ¿pasto mojado?</td>
+</tr>
+<tr class="odd">
+<td>Intercausal</td>
+<td>Entre causas de un efecto</td>
+<td>Pasto mojado → ¿lluvia o aspersor?</td>
+</tr>
+<tr class="even">
+<td>Mixta</td>
+<td>Combinación de las anteriores</td>
+<td>Múltiples evidencias</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ejemplo-con-código" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="ejemplo-con-código"><span class="header-section-number">8.3.2</span> Ejemplo con código</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidades</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>p_lluvia <span class="ot">&lt;-</span> <span class="fl">0.2</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>p_aspersor <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># P(pasto mojado | lluvia, aspersor)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>p_mojado <span class="ot">&lt;-</span> <span class="cf">function</span>(lluvia, aspersor) {</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (lluvia <span class="sc">&amp;</span> aspersor) <span class="fu">return</span>(<span class="fl">0.99</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (lluvia <span class="sc">&amp;</span> <span class="sc">!</span>aspersor) <span class="fu">return</span>(<span class="fl">0.8</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span>lluvia <span class="sc">&amp;</span> aspersor) <span class="fu">return</span>(<span class="fl">0.9</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(<span class="fl">0.01</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulación</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>lluvia <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, p_lluvia)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>aspersor <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, p_aspersor)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>pasto <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  pasto[i] <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="fu">p_mojado</span>(lluvia[i], aspersor[i]))</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Inferencia diagnóstica: P(lluvia | pasto mojado)</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>p_lluvia_dado_mojado <span class="ot">&lt;-</span> <span class="fu">mean</span>(lluvia[pasto <span class="sc">==</span> <span class="dv">1</span>])</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"P(lluvia | pasto mojado) ="</span>, p_lluvia_dado_mojado, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(lluvia | pasto mojado) = 0.6827124 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Inferencia predictiva: P(pasto mojado | lluvia)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>p_mojado_dado_lluvia <span class="ot">&lt;-</span> <span class="fu">mean</span>(pasto[lluvia <span class="sc">==</span> <span class="dv">1</span>])</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"P(pasto mojado | lluvia) ="</span>, p_mojado_dado_lluvia, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(pasto mojado | lluvia) = 0.8163163 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Inferencia intercausal: P(lluvia | pasto mojado, aspersor)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>p_lluvia_dado_mojado_aspersor <span class="ot">&lt;-</span> <span class="fu">mean</span>(lluvia[pasto <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> aspersor <span class="sc">==</span> <span class="dv">1</span>])</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"P(lluvia | pasto mojado, aspersor) ="</span>, p_lluvia_dado_mojado_aspersor, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(lluvia | pasto mojado, aspersor) = 0.2188209 </code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="tipos-de-redes-bayesianas" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="tipos-de-redes-bayesianas"><span class="header-section-number">8.4</span> Tipos de redes bayesianas</h2>
+<section id="naive-bayes" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="naive-bayes"><span class="header-section-number">8.4.1</span> Naive Bayes</h3>
+<p>El <strong>Naive Bayes</strong> es una red bayesiana con una estructura muy simple: una variable de clase (la variable objetivo) y múltiples variables de características que son condicionalmente independientes dado la clase.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="03-redes-bayesianas_files/mediabag/naive-bayes.ad7c5125.svg" class="img-fluid figure-img"></p>
+<figcaption>Estructura de un clasificador Naive Bayes</figcaption>
+</figure>
+</div>
+<p>La suposición de independencia condicional simplifica el cálculo:</p>
+<p><span class="math display">\[P(C | X_1, \dots, X_n) \propto P(C) \prod_{i=1}^n P(X_i | C)\]</span></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Datos de entrenamiento</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>frutas <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">color =</span> <span class="fu">c</span>(<span class="st">"rojo"</span>, <span class="st">"rojo"</span>, <span class="st">"amarillo"</span>, <span class="st">"amarillo"</span>, <span class="st">"rojo"</span>, <span class="st">"amarillo"</span>),</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">forma =</span> <span class="fu">c</span>(<span class="st">"redonda"</span>, <span class="st">"redonda"</span>, <span class="st">"redonda"</span>, <span class="st">"alargada"</span>, <span class="st">"alargada"</span>, <span class="st">"redonda"</span>),</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">sabor =</span> <span class="fu">c</span>(<span class="st">"dulce"</span>, <span class="st">"dulce"</span>, <span class="st">"dulce"</span>, <span class="st">"dulce"</span>, <span class="st">"acido"</span>, <span class="st">"dulce"</span>),</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">clase =</span> <span class="fu">c</span>(<span class="st">"manzana"</span>, <span class="st">"manzana"</span>, <span class="st">"platano"</span>, <span class="st">"platano"</span>, <span class="st">"manzana"</span>, <span class="st">"platano"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidades</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>p_manzana <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"manzana"</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>p_platano <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"platano"</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"P(manzana) ="</span>, p_manzana, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(manzana) = 0.5 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"P(platano) ="</span>, p_platano, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(platano) = 0.5 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Naive Bayes para un nuevo caso: rojo, redonda, dulce</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>p_rojo_manzana <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>color[frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"manzana"</span>] <span class="sc">==</span> <span class="st">"rojo"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>p_redonda_manzana <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>forma[frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"manzana"</span>] <span class="sc">==</span> <span class="st">"redonda"</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>p_dulce_manzana <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>sabor[frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"manzana"</span>] <span class="sc">==</span> <span class="st">"dulce"</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>p_rojo_platano <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>color[frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"platano"</span>] <span class="sc">==</span> <span class="st">"rojo"</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>p_redonda_platano <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>forma[frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"platano"</span>] <span class="sc">==</span> <span class="st">"redonda"</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>p_dulce_platano <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>sabor[frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"platano"</span>] <span class="sc">==</span> <span class="st">"dulce"</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>score_manzana <span class="ot">&lt;-</span> p_manzana <span class="sc">*</span> p_rojo_manzana <span class="sc">*</span> p_redonda_manzana <span class="sc">*</span> p_dulce_manzana</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>score_platano <span class="ot">&lt;-</span> p_platano <span class="sc">*</span> p_rojo_platano <span class="sc">*</span> p_redonda_platano <span class="sc">*</span> p_dulce_platano</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">Score manzana ="</span>, score_manzana, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Score manzana = 0.2222222 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Score platano ="</span>, score_platano, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Score platano = 0 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Predicción:"</span>, <span class="fu">ifelse</span>(score_manzana <span class="sc">&gt;</span> score_platano, <span class="st">"manzana"</span>, <span class="st">"platano"</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Predicción: manzana </code></pre>
+</div>
+</div>
+</section>
+<section id="redes-bayesianas-dinámicas" class="level3" data-number="8.4.2">
+<h3 data-number="8.4.2" class="anchored" data-anchor-id="redes-bayesianas-dinámicas"><span class="header-section-number">8.4.2</span> Redes bayesianas dinámicas</h3>
+<p>Las <strong>redes bayesianas dinámicas</strong> (DBN) modelan sistemas que evolucionan en el tiempo. Son una extensión de las redes bayesianas que incluye variables en diferentes instantes de tiempo.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="03-redes-bayesianas_files/mediabag/dbn.8ca7bffc.svg" class="img-fluid figure-img"></p>
+<figcaption>Red bayesiana dinámica con dos instantes de tiempo</figcaption>
+</figure>
+</div>
+</section>
+<section id="redes-bayesianas-gaussianas" class="level3" data-number="8.4.3">
+<h3 data-number="8.4.3" class="anchored" data-anchor-id="redes-bayesianas-gaussianas"><span class="header-section-number">8.4.3</span> Redes bayesianas gaussianas</h3>
+<p>Las <strong>redes bayesianas gaussianas</strong> (GBN) son un tipo de red bayesiana donde las variables son continuas y siguen distribuciones normales. Cada variable es una función lineal de sus padres más un ruido gaussiano.</p>
+<p><span class="math display">\[X_i = \sum_{j \in \text{padres}(i)} \beta_{ij} X_j + \epsilon_i, \quad \epsilon_i \sim \mathcal{N}(0, \sigma_i^2)\]</span></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co"># X1 ~ N(0, 1)</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>x1 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="co"># X2 = 0.7 * X1 + ruido</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fl">0.7</span> <span class="sc">*</span> x1 <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="fl">0.5</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="co"># X3 = 0.5 * X1 + 0.3 * X2 + ruido</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>x3 <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> x1 <span class="sc">+</span> <span class="fl">0.3</span> <span class="sc">*</span> x2 <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="fl">0.5</span>)</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Matriz de correlación</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x1 =</span> x1, <span class="at">x2 =</span> x2, <span class="at">x3 =</span> x3)</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Matriz de correlación:</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Matriz de correlación:</code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">round</span>(<span class="fu">cor</span>(datos), <span class="dv">3</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>      x1    x2    x3
+x1 1.000 0.820 0.797
+x2 0.820 1.000 0.743
+x3 0.797 0.743 1.000</code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualización</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pairs</span>(datos, <span class="at">main =</span> <span class="st">"Red bayesiana gaussiana"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-gbn" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gbn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03-redes-bayesianas_files/figure-html/fig-gbn-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gbn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8.1: Red bayesiana gaussiana: ejemplo con tres variables
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="cadenas-de-markov" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="cadenas-de-markov"><span class="header-section-number">8.5</span> Cadenas de Markov</h2>
+<p>Una <strong>cadena de Markov</strong> es un caso especial de red bayesiana donde las variables forman una secuencia temporal y cada variable depende solo de la anterior (propiedad de Markov).</p>
+<p><span class="math display">\[P(X_t | X_{t-1}, \dots, X_1) = P(X_t | X_{t-1})\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="03-redes-bayesianas_files/mediabag/cadena-markov.c1eedc19.svg" class="img-fluid figure-img"></p>
+<figcaption>Cadena de Markov de primer orden</figcaption>
+</figure>
+</div>
+<section id="ejemplo-con-código-1" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="ejemplo-con-código-1"><span class="header-section-number">8.5.1</span> Ejemplo con código</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Matriz de transición: soleado -&gt; {soleado, nublado, lluvioso}</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fl">0.7</span>, <span class="fl">0.2</span>, <span class="fl">0.1</span>,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fl">0.3</span>, <span class="fl">0.4</span>, <span class="fl">0.3</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.5</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>), <span class="at">nrow =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(P) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"soleado"</span>, <span class="st">"nublado"</span>, <span class="st">"lluvioso"</span>)</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(P) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"soleado"</span>, <span class="st">"nublado"</span>, <span class="st">"lluvioso"</span>)</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Matriz de transición:</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Matriz de transición:</code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(P)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>         soleado nublado lluvioso
+soleado      0.7     0.2      0.1
+nublado      0.3     0.4      0.3
+lluvioso     0.2     0.3      0.5</code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulación de la cadena</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>estados <span class="ot">&lt;-</span> <span class="fu">character</span>(n)</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>estados[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="st">"soleado"</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span>n) {</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  estados[i] <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">colnames</span>(P), <span class="dv">1</span>, <span class="at">prob =</span> P[estados[i<span class="dv">-1</span>], ])</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Frecuencias</span></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">table</span>(estados) <span class="sc">/</span> n, <span class="at">main =</span> <span class="st">"Distribución estacionaria"</span>,</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Frecuencia relativa"</span>, <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"coral"</span>, <span class="st">"gray"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-cadena-markov" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cadena-markov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03-redes-bayesianas_files/figure-html/fig-cadena-markov-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cadena-markov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8.2: Cadena de Markov: modelo del clima
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="resumen" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="resumen"><span class="header-section-number">8.6</span> Resumen</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo de red bayesiana</th>
+<th>Característica</th>
+<th>Uso típico</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Naive Bayes</td>
+<td>Independencia condicional dado la clase</td>
+<td>Clasificación</td>
+</tr>
+<tr class="even">
+<td>Dinámica (DBN)</td>
+<td>Variables en el tiempo</td>
+<td>Series temporales</td>
+</tr>
+<tr class="odd">
+<td>Gaussiana (GBN)</td>
+<td>Variables continuas, relaciones lineales</td>
+<td>Modelado continuo</td>
+</tr>
+<tr class="even">
+<td>Cadena de Markov</td>
+<td>Dependencia solo del estado anterior</td>
+<td>Procesos secuenciales</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ejercicios" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="ejercicios"><span class="header-section-number">8.7</span> Ejercicios</h2>
 
 
 <!-- -->
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -873,21 +1317,346 @@ Advertencia
   </script>
 <nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
-      <a href="../02-unidad2/02-teorema-bayes.html" class="pagination-link" aria-label="02-teorema-bayes">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">02-teorema-bayes</span></span>
+      <a href="../02-unidad2/02-teorema-bayes.html" class="pagination-link" aria-label="Teorema de Bayes">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Teorema de Bayes</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../02-unidad2/04-inferencia-redes-bayesianas.html" class="pagination-link" aria-label="04-inferencia-redes-bayesianas">
-        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">04-inferencia-redes-bayesianas</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../02-unidad2/04-inferencia-redes-bayesianas.html" class="pagination-link" aria-label="Inferencia en redes bayesianas">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Inferencia en redes bayesianas</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Ejecutar el código</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># 03-redes-bayesianas</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>Capítulo en construcción.</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Redes bayesianas</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## ¿Qué es una red bayesiana?</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>Una **red bayesiana** es un modelo probabilístico gráfico que representa un conjunto de variables aleatorias y sus dependencias condicionales mediante un grafo dirigido acíclico (DAG). Cada nodo representa una variable, y cada arco representa una dependencia probabilística.</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## Intuición</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>Piensa en una red bayesiana como un "mapa de causas y efectos". Si sabes que llovió, puedes inferir que el pasto está mojado. Si sabes que el aspersor se encendió, también puedes inferir que el pasto está mojado. La red captura estas relaciones de una forma compacta y permite razonar sobre ellas.</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Representación gráfica</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="fu">### Componentes de una red bayesiana</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Nodos**: variables aleatorias (discretas o continuas)</span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Arcos dirigidos**: dependencias condicionales entre variables</span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Tablas de probabilidad condicional (CPT)**: para cada nodo, la distribución de probabilidad dado el valor de sus padres</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a><span class="fu">### Propiedades del grafo</span></span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Aciclicidad**: no hay ciclos dirigidos</span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**D-separación**: dos nodos son independientes dado un conjunto de nodos observados si todos los caminos entre ellos están bloqueados</span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Markov blanket**: el conjunto de padres, hijos y padres de los hijos de un nodo</span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a><span class="fu">### Ejemplo: red bayesiana simple</span></span>
+<span id="cb27-28"><a href="#cb27-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-29"><a href="#cb27-29" aria-hidden="true" tabindex="-1"></a><span class="in">```{.tikz}</span></span>
+<span id="cb27-30"><a href="#cb27-30" aria-hidden="true" tabindex="-1"></a><span class="in">%%| filename: red-bayesiana-ejemplo</span></span>
+<span id="cb27-31"><a href="#cb27-31" aria-hidden="true" tabindex="-1"></a><span class="in">%%| caption: Red bayesiana: lluvia, aspersor y pasto mojado</span></span>
+<span id="cb27-32"><a href="#cb27-32" aria-hidden="true" tabindex="-1"></a><span class="in">\usetikzlibrary{positioning}</span></span>
+<span id="cb27-33"><a href="#cb27-33" aria-hidden="true" tabindex="-1"></a><span class="in">\begin{tikzpicture}[</span></span>
+<span id="cb27-34"><a href="#cb27-34" aria-hidden="true" tabindex="-1"></a><span class="in">  node distance=2cm,</span></span>
+<span id="cb27-35"><a href="#cb27-35" aria-hidden="true" tabindex="-1"></a><span class="in">  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=2cm, minimum height=1cm, align=center},</span></span>
+<span id="cb27-36"><a href="#cb27-36" aria-hidden="true" tabindex="-1"></a><span class="in">  arrow/.style={-&gt;, thick}</span></span>
+<span id="cb27-37"><a href="#cb27-37" aria-hidden="true" tabindex="-1"></a><span class="in">]</span></span>
+<span id="cb27-38"><a href="#cb27-38" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box] (lluvia) {Lluvia};</span></span>
+<span id="cb27-39"><a href="#cb27-39" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, right=of lluvia] (aspersor) {Aspersor};</span></span>
+<span id="cb27-40"><a href="#cb27-40" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, below right=1.5cm and 0.5cm of lluvia] (pasto) {Pasto\\mojado};</span></span>
+<span id="cb27-41"><a href="#cb27-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-42"><a href="#cb27-42" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (lluvia) -- (pasto);</span></span>
+<span id="cb27-43"><a href="#cb27-43" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (aspersor) -- (pasto);</span></span>
+<span id="cb27-44"><a href="#cb27-44" aria-hidden="true" tabindex="-1"></a><span class="in">\end{tikzpicture}</span></span>
+<span id="cb27-45"><a href="#cb27-45" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb27-46"><a href="#cb27-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-47"><a href="#cb27-47" aria-hidden="true" tabindex="-1"></a>En esta red:</span>
+<span id="cb27-48"><a href="#cb27-48" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Lluvia** y **Aspersor** son variables independientes (no hay arco entre ellas)</span>
+<span id="cb27-49"><a href="#cb27-49" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Pasto mojado** depende de ambas: $P(\text{Pasto mojado} | \text{Lluvia}, \text{Aspersor})$</span>
+<span id="cb27-50"><a href="#cb27-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-51"><a href="#cb27-51" aria-hidden="true" tabindex="-1"></a><span class="fu">## Método general de inferencia</span></span>
+<span id="cb27-52"><a href="#cb27-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-53"><a href="#cb27-53" aria-hidden="true" tabindex="-1"></a>La **inferencia** en una red bayesiana consiste en calcular la probabilidad de una variable (o conjunto de variables) dado un conjunto de evidencias observadas.</span>
+<span id="cb27-54"><a href="#cb27-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-55"><a href="#cb27-55" aria-hidden="true" tabindex="-1"></a><span class="fu">### Tipos de inferencia</span></span>
+<span id="cb27-56"><a href="#cb27-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-57"><a href="#cb27-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Tipo <span class="pp">|</span> Descripción <span class="pp">|</span> Ejemplo <span class="pp">|</span></span>
+<span id="cb27-58"><a href="#cb27-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb27-59"><a href="#cb27-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Diagnóstica <span class="pp">|</span> De efectos a causas <span class="pp">|</span> Pasto mojado → ¿llovió? <span class="pp">|</span></span>
+<span id="cb27-60"><a href="#cb27-60" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Predictiva <span class="pp">|</span> De causas a efectos <span class="pp">|</span> Lluvia → ¿pasto mojado? <span class="pp">|</span></span>
+<span id="cb27-61"><a href="#cb27-61" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Intercausal <span class="pp">|</span> Entre causas de un efecto <span class="pp">|</span> Pasto mojado → ¿lluvia o aspersor? <span class="pp">|</span></span>
+<span id="cb27-62"><a href="#cb27-62" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Mixta <span class="pp">|</span> Combinación de las anteriores <span class="pp">|</span> Múltiples evidencias <span class="pp">|</span></span>
+<span id="cb27-63"><a href="#cb27-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-64"><a href="#cb27-64" aria-hidden="true" tabindex="-1"></a><span class="fu">### Ejemplo con código</span></span>
+<span id="cb27-65"><a href="#cb27-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-68"><a href="#cb27-68" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb27-69"><a href="#cb27-69" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-inferencia</span></span>
+<span id="cb27-70"><a href="#cb27-70" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Inferencia en una red bayesiana simple"</span></span>
+<span id="cb27-71"><a href="#cb27-71" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb27-72"><a href="#cb27-72" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb27-73"><a href="#cb27-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-74"><a href="#cb27-74" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidades</span></span>
+<span id="cb27-75"><a href="#cb27-75" aria-hidden="true" tabindex="-1"></a>p_lluvia <span class="ot">&lt;-</span> <span class="fl">0.2</span></span>
+<span id="cb27-76"><a href="#cb27-76" aria-hidden="true" tabindex="-1"></a>p_aspersor <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb27-77"><a href="#cb27-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-78"><a href="#cb27-78" aria-hidden="true" tabindex="-1"></a><span class="co"># P(pasto mojado | lluvia, aspersor)</span></span>
+<span id="cb27-79"><a href="#cb27-79" aria-hidden="true" tabindex="-1"></a>p_mojado <span class="ot">&lt;-</span> <span class="cf">function</span>(lluvia, aspersor) {</span>
+<span id="cb27-80"><a href="#cb27-80" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (lluvia <span class="sc">&amp;</span> aspersor) <span class="fu">return</span>(<span class="fl">0.99</span>)</span>
+<span id="cb27-81"><a href="#cb27-81" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (lluvia <span class="sc">&amp;</span> <span class="sc">!</span>aspersor) <span class="fu">return</span>(<span class="fl">0.8</span>)</span>
+<span id="cb27-82"><a href="#cb27-82" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span>lluvia <span class="sc">&amp;</span> aspersor) <span class="fu">return</span>(<span class="fl">0.9</span>)</span>
+<span id="cb27-83"><a href="#cb27-83" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(<span class="fl">0.01</span>)</span>
+<span id="cb27-84"><a href="#cb27-84" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb27-85"><a href="#cb27-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-86"><a href="#cb27-86" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulación</span></span>
+<span id="cb27-87"><a href="#cb27-87" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb27-88"><a href="#cb27-88" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb27-89"><a href="#cb27-89" aria-hidden="true" tabindex="-1"></a>lluvia <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, p_lluvia)</span>
+<span id="cb27-90"><a href="#cb27-90" aria-hidden="true" tabindex="-1"></a>aspersor <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, p_aspersor)</span>
+<span id="cb27-91"><a href="#cb27-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-92"><a href="#cb27-92" aria-hidden="true" tabindex="-1"></a>pasto <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n)</span>
+<span id="cb27-93"><a href="#cb27-93" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
+<span id="cb27-94"><a href="#cb27-94" aria-hidden="true" tabindex="-1"></a>  pasto[i] <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="fu">p_mojado</span>(lluvia[i], aspersor[i]))</span>
+<span id="cb27-95"><a href="#cb27-95" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb27-96"><a href="#cb27-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-97"><a href="#cb27-97" aria-hidden="true" tabindex="-1"></a><span class="co"># Inferencia diagnóstica: P(lluvia | pasto mojado)</span></span>
+<span id="cb27-98"><a href="#cb27-98" aria-hidden="true" tabindex="-1"></a>p_lluvia_dado_mojado <span class="ot">&lt;-</span> <span class="fu">mean</span>(lluvia[pasto <span class="sc">==</span> <span class="dv">1</span>])</span>
+<span id="cb27-99"><a href="#cb27-99" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"P(lluvia | pasto mojado) ="</span>, p_lluvia_dado_mojado, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb27-100"><a href="#cb27-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-101"><a href="#cb27-101" aria-hidden="true" tabindex="-1"></a><span class="co"># Inferencia predictiva: P(pasto mojado | lluvia)</span></span>
+<span id="cb27-102"><a href="#cb27-102" aria-hidden="true" tabindex="-1"></a>p_mojado_dado_lluvia <span class="ot">&lt;-</span> <span class="fu">mean</span>(pasto[lluvia <span class="sc">==</span> <span class="dv">1</span>])</span>
+<span id="cb27-103"><a href="#cb27-103" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"P(pasto mojado | lluvia) ="</span>, p_mojado_dado_lluvia, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb27-104"><a href="#cb27-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-105"><a href="#cb27-105" aria-hidden="true" tabindex="-1"></a><span class="co"># Inferencia intercausal: P(lluvia | pasto mojado, aspersor)</span></span>
+<span id="cb27-106"><a href="#cb27-106" aria-hidden="true" tabindex="-1"></a>p_lluvia_dado_mojado_aspersor <span class="ot">&lt;-</span> <span class="fu">mean</span>(lluvia[pasto <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> aspersor <span class="sc">==</span> <span class="dv">1</span>])</span>
+<span id="cb27-107"><a href="#cb27-107" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"P(lluvia | pasto mojado, aspersor) ="</span>, p_lluvia_dado_mojado_aspersor, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb27-108"><a href="#cb27-108" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb27-109"><a href="#cb27-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-110"><a href="#cb27-110" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tipos de redes bayesianas</span></span>
+<span id="cb27-111"><a href="#cb27-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-112"><a href="#cb27-112" aria-hidden="true" tabindex="-1"></a><span class="fu">### Naive Bayes</span></span>
+<span id="cb27-113"><a href="#cb27-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-114"><a href="#cb27-114" aria-hidden="true" tabindex="-1"></a>El **Naive Bayes** es una red bayesiana con una estructura muy simple: una variable de clase (la variable objetivo) y múltiples variables de características que son condicionalmente independientes dado la clase.</span>
+<span id="cb27-115"><a href="#cb27-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-116"><a href="#cb27-116" aria-hidden="true" tabindex="-1"></a><span class="in">```{.tikz}</span></span>
+<span id="cb27-117"><a href="#cb27-117" aria-hidden="true" tabindex="-1"></a><span class="in">%%| filename: naive-bayes</span></span>
+<span id="cb27-118"><a href="#cb27-118" aria-hidden="true" tabindex="-1"></a><span class="in">%%| caption: Estructura de un clasificador Naive Bayes</span></span>
+<span id="cb27-119"><a href="#cb27-119" aria-hidden="true" tabindex="-1"></a><span class="in">\usetikzlibrary{positioning}</span></span>
+<span id="cb27-120"><a href="#cb27-120" aria-hidden="true" tabindex="-1"></a><span class="in">\begin{tikzpicture}[</span></span>
+<span id="cb27-121"><a href="#cb27-121" aria-hidden="true" tabindex="-1"></a><span class="in">  node distance=1.5cm,</span></span>
+<span id="cb27-122"><a href="#cb27-122" aria-hidden="true" tabindex="-1"></a><span class="in">  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=1.5cm, minimum height=0.8cm, align=center},</span></span>
+<span id="cb27-123"><a href="#cb27-123" aria-hidden="true" tabindex="-1"></a><span class="in">  arrow/.style={-&gt;, thick}</span></span>
+<span id="cb27-124"><a href="#cb27-124" aria-hidden="true" tabindex="-1"></a><span class="in">]</span></span>
+<span id="cb27-125"><a href="#cb27-125" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box] (clase) {Clase};</span></span>
+<span id="cb27-126"><a href="#cb27-126" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, below left=of clase] (x1) {$X_1$};</span></span>
+<span id="cb27-127"><a href="#cb27-127" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, below=of clase] (x2) {$X_2$};</span></span>
+<span id="cb27-128"><a href="#cb27-128" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, below right=of clase] (x3) {$X_3$};</span></span>
+<span id="cb27-129"><a href="#cb27-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-130"><a href="#cb27-130" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (clase) -- (x1);</span></span>
+<span id="cb27-131"><a href="#cb27-131" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (clase) -- (x2);</span></span>
+<span id="cb27-132"><a href="#cb27-132" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (clase) -- (x3);</span></span>
+<span id="cb27-133"><a href="#cb27-133" aria-hidden="true" tabindex="-1"></a><span class="in">\end{tikzpicture}</span></span>
+<span id="cb27-134"><a href="#cb27-134" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb27-135"><a href="#cb27-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-136"><a href="#cb27-136" aria-hidden="true" tabindex="-1"></a>La suposición de independencia condicional simplifica el cálculo:</span>
+<span id="cb27-137"><a href="#cb27-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-138"><a href="#cb27-138" aria-hidden="true" tabindex="-1"></a>$$P(C | X_1, \dots, X_n) \propto P(C) \prod_{i=1}^n P(X_i | C)$$</span>
+<span id="cb27-139"><a href="#cb27-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-142"><a href="#cb27-142" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb27-143"><a href="#cb27-143" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-naive-bayes</span></span>
+<span id="cb27-144"><a href="#cb27-144" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Clasificador Naive Bayes: ejemplo con datos de frutas"</span></span>
+<span id="cb27-145"><a href="#cb27-145" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb27-146"><a href="#cb27-146" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb27-147"><a href="#cb27-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-148"><a href="#cb27-148" aria-hidden="true" tabindex="-1"></a><span class="co"># Datos de entrenamiento</span></span>
+<span id="cb27-149"><a href="#cb27-149" aria-hidden="true" tabindex="-1"></a>frutas <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb27-150"><a href="#cb27-150" aria-hidden="true" tabindex="-1"></a>  <span class="at">color =</span> <span class="fu">c</span>(<span class="st">"rojo"</span>, <span class="st">"rojo"</span>, <span class="st">"amarillo"</span>, <span class="st">"amarillo"</span>, <span class="st">"rojo"</span>, <span class="st">"amarillo"</span>),</span>
+<span id="cb27-151"><a href="#cb27-151" aria-hidden="true" tabindex="-1"></a>  <span class="at">forma =</span> <span class="fu">c</span>(<span class="st">"redonda"</span>, <span class="st">"redonda"</span>, <span class="st">"redonda"</span>, <span class="st">"alargada"</span>, <span class="st">"alargada"</span>, <span class="st">"redonda"</span>),</span>
+<span id="cb27-152"><a href="#cb27-152" aria-hidden="true" tabindex="-1"></a>  <span class="at">sabor =</span> <span class="fu">c</span>(<span class="st">"dulce"</span>, <span class="st">"dulce"</span>, <span class="st">"dulce"</span>, <span class="st">"dulce"</span>, <span class="st">"acido"</span>, <span class="st">"dulce"</span>),</span>
+<span id="cb27-153"><a href="#cb27-153" aria-hidden="true" tabindex="-1"></a>  <span class="at">clase =</span> <span class="fu">c</span>(<span class="st">"manzana"</span>, <span class="st">"manzana"</span>, <span class="st">"platano"</span>, <span class="st">"platano"</span>, <span class="st">"manzana"</span>, <span class="st">"platano"</span>)</span>
+<span id="cb27-154"><a href="#cb27-154" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-155"><a href="#cb27-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-156"><a href="#cb27-156" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidades</span></span>
+<span id="cb27-157"><a href="#cb27-157" aria-hidden="true" tabindex="-1"></a>p_manzana <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"manzana"</span>)</span>
+<span id="cb27-158"><a href="#cb27-158" aria-hidden="true" tabindex="-1"></a>p_platano <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"platano"</span>)</span>
+<span id="cb27-159"><a href="#cb27-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-160"><a href="#cb27-160" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"P(manzana) ="</span>, p_manzana, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb27-161"><a href="#cb27-161" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"P(platano) ="</span>, p_platano, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb27-162"><a href="#cb27-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-163"><a href="#cb27-163" aria-hidden="true" tabindex="-1"></a><span class="co"># Naive Bayes para un nuevo caso: rojo, redonda, dulce</span></span>
+<span id="cb27-164"><a href="#cb27-164" aria-hidden="true" tabindex="-1"></a>p_rojo_manzana <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>color[frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"manzana"</span>] <span class="sc">==</span> <span class="st">"rojo"</span>)</span>
+<span id="cb27-165"><a href="#cb27-165" aria-hidden="true" tabindex="-1"></a>p_redonda_manzana <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>forma[frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"manzana"</span>] <span class="sc">==</span> <span class="st">"redonda"</span>)</span>
+<span id="cb27-166"><a href="#cb27-166" aria-hidden="true" tabindex="-1"></a>p_dulce_manzana <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>sabor[frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"manzana"</span>] <span class="sc">==</span> <span class="st">"dulce"</span>)</span>
+<span id="cb27-167"><a href="#cb27-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-168"><a href="#cb27-168" aria-hidden="true" tabindex="-1"></a>p_rojo_platano <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>color[frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"platano"</span>] <span class="sc">==</span> <span class="st">"rojo"</span>)</span>
+<span id="cb27-169"><a href="#cb27-169" aria-hidden="true" tabindex="-1"></a>p_redonda_platano <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>forma[frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"platano"</span>] <span class="sc">==</span> <span class="st">"redonda"</span>)</span>
+<span id="cb27-170"><a href="#cb27-170" aria-hidden="true" tabindex="-1"></a>p_dulce_platano <span class="ot">&lt;-</span> <span class="fu">mean</span>(frutas<span class="sc">$</span>sabor[frutas<span class="sc">$</span>clase <span class="sc">==</span> <span class="st">"platano"</span>] <span class="sc">==</span> <span class="st">"dulce"</span>)</span>
+<span id="cb27-171"><a href="#cb27-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-172"><a href="#cb27-172" aria-hidden="true" tabindex="-1"></a>score_manzana <span class="ot">&lt;-</span> p_manzana <span class="sc">*</span> p_rojo_manzana <span class="sc">*</span> p_redonda_manzana <span class="sc">*</span> p_dulce_manzana</span>
+<span id="cb27-173"><a href="#cb27-173" aria-hidden="true" tabindex="-1"></a>score_platano <span class="ot">&lt;-</span> p_platano <span class="sc">*</span> p_rojo_platano <span class="sc">*</span> p_redonda_platano <span class="sc">*</span> p_dulce_platano</span>
+<span id="cb27-174"><a href="#cb27-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-175"><a href="#cb27-175" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">Score manzana ="</span>, score_manzana, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb27-176"><a href="#cb27-176" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Score platano ="</span>, score_platano, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb27-177"><a href="#cb27-177" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Predicción:"</span>, <span class="fu">ifelse</span>(score_manzana <span class="sc">&gt;</span> score_platano, <span class="st">"manzana"</span>, <span class="st">"platano"</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb27-178"><a href="#cb27-178" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb27-179"><a href="#cb27-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-180"><a href="#cb27-180" aria-hidden="true" tabindex="-1"></a><span class="fu">### Redes bayesianas dinámicas</span></span>
+<span id="cb27-181"><a href="#cb27-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-182"><a href="#cb27-182" aria-hidden="true" tabindex="-1"></a>Las **redes bayesianas dinámicas** (DBN) modelan sistemas que evolucionan en el tiempo. Son una extensión de las redes bayesianas que incluye variables en diferentes instantes de tiempo.</span>
+<span id="cb27-183"><a href="#cb27-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-184"><a href="#cb27-184" aria-hidden="true" tabindex="-1"></a><span class="in">```{.tikz}</span></span>
+<span id="cb27-185"><a href="#cb27-185" aria-hidden="true" tabindex="-1"></a><span class="in">%%| filename: dbn</span></span>
+<span id="cb27-186"><a href="#cb27-186" aria-hidden="true" tabindex="-1"></a><span class="in">%%| caption: Red bayesiana dinámica con dos instantes de tiempo</span></span>
+<span id="cb27-187"><a href="#cb27-187" aria-hidden="true" tabindex="-1"></a><span class="in">\usetikzlibrary{positioning}</span></span>
+<span id="cb27-188"><a href="#cb27-188" aria-hidden="true" tabindex="-1"></a><span class="in">\begin{tikzpicture}[</span></span>
+<span id="cb27-189"><a href="#cb27-189" aria-hidden="true" tabindex="-1"></a><span class="in">  node distance=1.5cm,</span></span>
+<span id="cb27-190"><a href="#cb27-190" aria-hidden="true" tabindex="-1"></a><span class="in">  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=1.2cm, minimum height=0.8cm, align=center},</span></span>
+<span id="cb27-191"><a href="#cb27-191" aria-hidden="true" tabindex="-1"></a><span class="in">  arrow/.style={-&gt;, thick}</span></span>
+<span id="cb27-192"><a href="#cb27-192" aria-hidden="true" tabindex="-1"></a><span class="in">]</span></span>
+<span id="cb27-193"><a href="#cb27-193" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box] (x1) {$X_1$};</span></span>
+<span id="cb27-194"><a href="#cb27-194" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, right=of x1] (x2) {$X_2$};</span></span>
+<span id="cb27-195"><a href="#cb27-195" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, right=of x2] (x3) {$X_3$};</span></span>
+<span id="cb27-196"><a href="#cb27-196" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, below=of x1] (y1) {$Y_1$};</span></span>
+<span id="cb27-197"><a href="#cb27-197" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, below=of x2] (y2) {$Y_2$};</span></span>
+<span id="cb27-198"><a href="#cb27-198" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, below=of x3] (y3) {$Y_3$};</span></span>
+<span id="cb27-199"><a href="#cb27-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-200"><a href="#cb27-200" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (x1) -- (x2);</span></span>
+<span id="cb27-201"><a href="#cb27-201" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (x2) -- (x3);</span></span>
+<span id="cb27-202"><a href="#cb27-202" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (x1) -- (y1);</span></span>
+<span id="cb27-203"><a href="#cb27-203" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (x2) -- (y2);</span></span>
+<span id="cb27-204"><a href="#cb27-204" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (x3) -- (y3);</span></span>
+<span id="cb27-205"><a href="#cb27-205" aria-hidden="true" tabindex="-1"></a><span class="in">\end{tikzpicture}</span></span>
+<span id="cb27-206"><a href="#cb27-206" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb27-207"><a href="#cb27-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-208"><a href="#cb27-208" aria-hidden="true" tabindex="-1"></a><span class="fu">### Redes bayesianas gaussianas</span></span>
+<span id="cb27-209"><a href="#cb27-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-210"><a href="#cb27-210" aria-hidden="true" tabindex="-1"></a>Las **redes bayesianas gaussianas** (GBN) son un tipo de red bayesiana donde las variables son continuas y siguen distribuciones normales. Cada variable es una función lineal de sus padres más un ruido gaussiano.</span>
+<span id="cb27-211"><a href="#cb27-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-212"><a href="#cb27-212" aria-hidden="true" tabindex="-1"></a>$$X_i = \sum_{j \in \text{padres}(i)} \beta_{ij} X_j + \epsilon_i, \quad \epsilon_i \sim \mathcal{N}(0, \sigma_i^2)$$</span>
+<span id="cb27-213"><a href="#cb27-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-216"><a href="#cb27-216" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb27-217"><a href="#cb27-217" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-gbn</span></span>
+<span id="cb27-218"><a href="#cb27-218" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Red bayesiana gaussiana: ejemplo con tres variables"</span></span>
+<span id="cb27-219"><a href="#cb27-219" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb27-220"><a href="#cb27-220" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb27-221"><a href="#cb27-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-222"><a href="#cb27-222" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb27-223"><a href="#cb27-223" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb27-224"><a href="#cb27-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-225"><a href="#cb27-225" aria-hidden="true" tabindex="-1"></a><span class="co"># X1 ~ N(0, 1)</span></span>
+<span id="cb27-226"><a href="#cb27-226" aria-hidden="true" tabindex="-1"></a>x1 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb27-227"><a href="#cb27-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-228"><a href="#cb27-228" aria-hidden="true" tabindex="-1"></a><span class="co"># X2 = 0.7 * X1 + ruido</span></span>
+<span id="cb27-229"><a href="#cb27-229" aria-hidden="true" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fl">0.7</span> <span class="sc">*</span> x1 <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="fl">0.5</span>)</span>
+<span id="cb27-230"><a href="#cb27-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-231"><a href="#cb27-231" aria-hidden="true" tabindex="-1"></a><span class="co"># X3 = 0.5 * X1 + 0.3 * X2 + ruido</span></span>
+<span id="cb27-232"><a href="#cb27-232" aria-hidden="true" tabindex="-1"></a>x3 <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> x1 <span class="sc">+</span> <span class="fl">0.3</span> <span class="sc">*</span> x2 <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="fl">0.5</span>)</span>
+<span id="cb27-233"><a href="#cb27-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-234"><a href="#cb27-234" aria-hidden="true" tabindex="-1"></a><span class="co"># Matriz de correlación</span></span>
+<span id="cb27-235"><a href="#cb27-235" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x1 =</span> x1, <span class="at">x2 =</span> x2, <span class="at">x3 =</span> x3)</span>
+<span id="cb27-236"><a href="#cb27-236" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Matriz de correlación:</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb27-237"><a href="#cb27-237" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">round</span>(<span class="fu">cor</span>(datos), <span class="dv">3</span>))</span>
+<span id="cb27-238"><a href="#cb27-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-239"><a href="#cb27-239" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualización</span></span>
+<span id="cb27-240"><a href="#cb27-240" aria-hidden="true" tabindex="-1"></a><span class="fu">pairs</span>(datos, <span class="at">main =</span> <span class="st">"Red bayesiana gaussiana"</span>)</span>
+<span id="cb27-241"><a href="#cb27-241" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb27-242"><a href="#cb27-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-243"><a href="#cb27-243" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cadenas de Markov</span></span>
+<span id="cb27-244"><a href="#cb27-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-245"><a href="#cb27-245" aria-hidden="true" tabindex="-1"></a>Una **cadena de Markov** es un caso especial de red bayesiana donde las variables forman una secuencia temporal y cada variable depende solo de la anterior (propiedad de Markov).</span>
+<span id="cb27-246"><a href="#cb27-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-247"><a href="#cb27-247" aria-hidden="true" tabindex="-1"></a>$$P(X_t | X_{t-1}, \dots, X_1) = P(X_t | X_{t-1})$$</span>
+<span id="cb27-248"><a href="#cb27-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-249"><a href="#cb27-249" aria-hidden="true" tabindex="-1"></a><span class="in">```{.tikz}</span></span>
+<span id="cb27-250"><a href="#cb27-250" aria-hidden="true" tabindex="-1"></a><span class="in">%%| filename: cadena-markov</span></span>
+<span id="cb27-251"><a href="#cb27-251" aria-hidden="true" tabindex="-1"></a><span class="in">%%| caption: Cadena de Markov de primer orden</span></span>
+<span id="cb27-252"><a href="#cb27-252" aria-hidden="true" tabindex="-1"></a><span class="in">\usetikzlibrary{positioning}</span></span>
+<span id="cb27-253"><a href="#cb27-253" aria-hidden="true" tabindex="-1"></a><span class="in">\begin{tikzpicture}[</span></span>
+<span id="cb27-254"><a href="#cb27-254" aria-hidden="true" tabindex="-1"></a><span class="in">  node distance=1.5cm,</span></span>
+<span id="cb27-255"><a href="#cb27-255" aria-hidden="true" tabindex="-1"></a><span class="in">  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=1.2cm, minimum height=0.8cm, align=center},</span></span>
+<span id="cb27-256"><a href="#cb27-256" aria-hidden="true" tabindex="-1"></a><span class="in">  arrow/.style={-&gt;, thick}</span></span>
+<span id="cb27-257"><a href="#cb27-257" aria-hidden="true" tabindex="-1"></a><span class="in">]</span></span>
+<span id="cb27-258"><a href="#cb27-258" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box] (x1) {$X_1$};</span></span>
+<span id="cb27-259"><a href="#cb27-259" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, right=of x1] (x2) {$X_2$};</span></span>
+<span id="cb27-260"><a href="#cb27-260" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, right=of x2] (x3) {$X_3$};</span></span>
+<span id="cb27-261"><a href="#cb27-261" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, right=of x3] (x4) {$X_4$};</span></span>
+<span id="cb27-262"><a href="#cb27-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-263"><a href="#cb27-263" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (x1) -- (x2);</span></span>
+<span id="cb27-264"><a href="#cb27-264" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (x2) -- (x3);</span></span>
+<span id="cb27-265"><a href="#cb27-265" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (x3) -- (x4);</span></span>
+<span id="cb27-266"><a href="#cb27-266" aria-hidden="true" tabindex="-1"></a><span class="in">\end{tikzpicture}</span></span>
+<span id="cb27-267"><a href="#cb27-267" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb27-268"><a href="#cb27-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-269"><a href="#cb27-269" aria-hidden="true" tabindex="-1"></a><span class="fu">### Ejemplo con código</span></span>
+<span id="cb27-270"><a href="#cb27-270" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-273"><a href="#cb27-273" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb27-274"><a href="#cb27-274" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-cadena-markov</span></span>
+<span id="cb27-275"><a href="#cb27-275" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Cadena de Markov: modelo del clima"</span></span>
+<span id="cb27-276"><a href="#cb27-276" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb27-277"><a href="#cb27-277" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb27-278"><a href="#cb27-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-279"><a href="#cb27-279" aria-hidden="true" tabindex="-1"></a><span class="co"># Matriz de transición: soleado -&gt; {soleado, nublado, lluvioso}</span></span>
+<span id="cb27-280"><a href="#cb27-280" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
+<span id="cb27-281"><a href="#cb27-281" aria-hidden="true" tabindex="-1"></a>  <span class="fl">0.7</span>, <span class="fl">0.2</span>, <span class="fl">0.1</span>,</span>
+<span id="cb27-282"><a href="#cb27-282" aria-hidden="true" tabindex="-1"></a>  <span class="fl">0.3</span>, <span class="fl">0.4</span>, <span class="fl">0.3</span>,</span>
+<span id="cb27-283"><a href="#cb27-283" aria-hidden="true" tabindex="-1"></a>  <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.5</span></span>
+<span id="cb27-284"><a href="#cb27-284" aria-hidden="true" tabindex="-1"></a>), <span class="at">nrow =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb27-285"><a href="#cb27-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-286"><a href="#cb27-286" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(P) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"soleado"</span>, <span class="st">"nublado"</span>, <span class="st">"lluvioso"</span>)</span>
+<span id="cb27-287"><a href="#cb27-287" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(P) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"soleado"</span>, <span class="st">"nublado"</span>, <span class="st">"lluvioso"</span>)</span>
+<span id="cb27-288"><a href="#cb27-288" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-289"><a href="#cb27-289" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Matriz de transición:</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb27-290"><a href="#cb27-290" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(P)</span>
+<span id="cb27-291"><a href="#cb27-291" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-292"><a href="#cb27-292" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulación de la cadena</span></span>
+<span id="cb27-293"><a href="#cb27-293" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb27-294"><a href="#cb27-294" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb27-295"><a href="#cb27-295" aria-hidden="true" tabindex="-1"></a>estados <span class="ot">&lt;-</span> <span class="fu">character</span>(n)</span>
+<span id="cb27-296"><a href="#cb27-296" aria-hidden="true" tabindex="-1"></a>estados[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="st">"soleado"</span></span>
+<span id="cb27-297"><a href="#cb27-297" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-298"><a href="#cb27-298" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span>n) {</span>
+<span id="cb27-299"><a href="#cb27-299" aria-hidden="true" tabindex="-1"></a>  estados[i] <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">colnames</span>(P), <span class="dv">1</span>, <span class="at">prob =</span> P[estados[i<span class="dv">-1</span>], ])</span>
+<span id="cb27-300"><a href="#cb27-300" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb27-301"><a href="#cb27-301" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-302"><a href="#cb27-302" aria-hidden="true" tabindex="-1"></a><span class="co"># Frecuencias</span></span>
+<span id="cb27-303"><a href="#cb27-303" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">table</span>(estados) <span class="sc">/</span> n, <span class="at">main =</span> <span class="st">"Distribución estacionaria"</span>,</span>
+<span id="cb27-304"><a href="#cb27-304" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Frecuencia relativa"</span>, <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"coral"</span>, <span class="st">"gray"</span>))</span>
+<span id="cb27-305"><a href="#cb27-305" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb27-306"><a href="#cb27-306" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-307"><a href="#cb27-307" aria-hidden="true" tabindex="-1"></a><span class="fu">## Resumen</span></span>
+<span id="cb27-308"><a href="#cb27-308" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-309"><a href="#cb27-309" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Tipo de red bayesiana <span class="pp">|</span> Característica <span class="pp">|</span> Uso típico <span class="pp">|</span></span>
+<span id="cb27-310"><a href="#cb27-310" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb27-311"><a href="#cb27-311" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Naive Bayes <span class="pp">|</span> Independencia condicional dado la clase <span class="pp">|</span> Clasificación <span class="pp">|</span></span>
+<span id="cb27-312"><a href="#cb27-312" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Dinámica (DBN) <span class="pp">|</span> Variables en el tiempo <span class="pp">|</span> Series temporales <span class="pp">|</span></span>
+<span id="cb27-313"><a href="#cb27-313" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Gaussiana (GBN) <span class="pp">|</span> Variables continuas, relaciones lineales <span class="pp">|</span> Modelado continuo <span class="pp">|</span></span>
+<span id="cb27-314"><a href="#cb27-314" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cadena de Markov <span class="pp">|</span> Dependencia solo del estado anterior <span class="pp">|</span> Procesos secuenciales <span class="pp">|</span></span>
+<span id="cb27-315"><a href="#cb27-315" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-316"><a href="#cb27-316" aria-hidden="true" tabindex="-1"></a><span class="fu">## Ejercicios</span></span>
+<span id="cb27-317"><a href="#cb27-317" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-318"><a href="#cb27-318" aria-hidden="true" tabindex="-1"></a>::: {.content-visible when-profile="estudiante"}</span>
+<span id="cb27-319"><a href="#cb27-319" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Construye una red bayesiana para el problema de "¿debo llevar paraguas?" con las variables Lluvia, Nublado y Paraguas. Define las CPT y calcula $P(\text{Lluvia} | \text{Paraguas})$.</span>
+<span id="cb27-320"><a href="#cb27-320" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Implementa un clasificador Naive Bayes simple con los datos de frutas del capítulo y clasifica un nuevo caso: color = amarillo, forma = redonda, sabor = dulce.</span>
+<span id="cb27-321"><a href="#cb27-321" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Simula una cadena de Markov con la matriz de transición del ejemplo del clima y calcula la distribución estacionaria. Compara con la distribución empírica después de 1000 pasos.</span>
+<span id="cb27-322"><a href="#cb27-322" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Explica con tus palabras la diferencia entre una red bayesiana estática y una red bayesiana dinámica. Da un ejemplo de cada una.</span>
+<span id="cb27-323"><a href="#cb27-323" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb27-324"><a href="#cb27-324" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-325"><a href="#cb27-325" aria-hidden="true" tabindex="-1"></a>::: {.content-visible when-profile="docente"}</span>
+<span id="cb27-326"><a href="#cb27-326" aria-hidden="true" tabindex="-1"></a>**Soluciones:**</span>
+<span id="cb27-327"><a href="#cb27-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-328"><a href="#cb27-328" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>La red tiene Lluvia → Paraguas y Nublado → Lluvia. Las CPT se definen según el contexto. $P(\text{Lluvia} | \text{Paraguas})$ se calcula con el Teorema de Bayes.</span>
+<span id="cb27-329"><a href="#cb27-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-330"><a href="#cb27-330" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>El clasificador Naive Bayes calcula el score para cada clase y elige la de mayor score. Para el nuevo caso, se calculan las probabilidades condicionales de cada característica dado la clase.</span>
+<span id="cb27-331"><a href="#cb27-331" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-332"><a href="#cb27-332" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>La distribución estacionaria de la cadena de Markov se puede calcular como el vector propio izquierdo de la matriz de transición con valor propio 1. La distribución empírica después de 1000 pasos debe acercarse a la estacionaria.</span>
+<span id="cb27-333"><a href="#cb27-333" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-334"><a href="#cb27-334" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Una red bayesiana estática modela variables en un instante de tiempo; una red bayesiana dinámica modela variables que evolucionan en el tiempo, con dependencias entre instantes.</span>
+<span id="cb27-335"><a href="#cb27-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-336"><a href="#cb27-336" aria-hidden="true" tabindex="-1"></a>**Nota pedagógica**: El ejercicio 1 es útil para que los estudiantes construyan una red bayesiana desde cero. Enfatizar la importancia de definir correctamente las CPT y de verificar que las probabilidades sumen 1.</span>
+<span id="cb27-337"><a href="#cb27-337" aria-hidden="true" tabindex="-1"></a>:::</span>
+</code></pre></div><button title="Copiar al portapapeles" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 

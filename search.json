@@ -2,7 +2,7 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Sistemas Predictivos - Versión Estudiante",
+    "title": "Sistemas Predictivos - Edición R",
     "section": "",
     "text": "Presentación del curso\nBienvenido a la asignatura de Sistemas Predictivos, correspondiente a la Ingeniería en Datos e Inteligencia Artificial.",
     "crumbs": [
@@ -12,7 +12,7 @@
   {
     "objectID": "index.html#propósito-de-aprendizaje",
     "href": "index.html#propósito-de-aprendizaje",
-    "title": "Sistemas Predictivos - Versión Estudiante",
+    "title": "Sistemas Predictivos - Edición R",
     "section": "Propósito de aprendizaje",
     "text": "Propósito de aprendizaje\nEl estudiante implementará sistemas predictivos haciendo uso de diferentes técnicas probabilísticas, así como de herramientas de software para el análisis predictivo.",
     "crumbs": [
@@ -22,7 +22,7 @@
   {
     "objectID": "index.html#estructura-del-curso",
     "href": "index.html#estructura-del-curso",
-    "title": "Sistemas Predictivos - Versión Estudiante",
+    "title": "Sistemas Predictivos - Edición R",
     "section": "Estructura del curso",
     "text": "Estructura del curso\nEl curso se organiza en tres unidades de aprendizaje:\n\n\n\n\n\n\n\n\nUnidad\nContenido\nHoras\n\n\n\n\nI. Conceptos básicos\nVariables aleatorias, distribuciones, proceso de análisis predictivo\n15\n\n\nII. Métodos probabilísticos\nFormulación probabilista, Teorema de Bayes, Redes Bayesianas, Cadenas de Markov, HMM\n30\n\n\nIII. Aplicación\nLDA, GMM, Author-Topic, herramientas de software\n30",
     "crumbs": [
@@ -30,21 +30,21 @@
     ]
   },
   {
-    "objectID": "index.html#cómo-usar-este-libro",
-    "href": "index.html#cómo-usar-este-libro",
-    "title": "Sistemas Predictivos - Versión Estudiante",
-    "section": "Cómo usar este libro",
-    "text": "Cómo usar este libro\nEste libro está diseñado para ser ejecutable. Los bloques de código R y Python pueden ejecutarse directamente si tienes el entorno configurado. Consulta la sección de configuración del entorno para preparar tu equipo.",
+    "objectID": "index.html#edición-r",
+    "href": "index.html#edición-r",
+    "title": "Sistemas Predictivos - Edición R",
+    "section": "Edición R",
+    "text": "Edición R\nEste libro es la Edición R. Todos los ejemplos de código están escritos en R. La guía de configuración del entorno se encuentra en el capítulo de configuración del entorno.",
     "crumbs": [
       "Presentación del curso"
     ]
   },
   {
-    "objectID": "index.html#configuracion-entorno",
-    "href": "index.html#configuracion-entorno",
-    "title": "Sistemas Predictivos - Versión Estudiante",
-    "section": "Configuración del entorno",
-    "text": "Configuración del entorno\nPara ejecutar los ejemplos de este libro necesitas:\n\nR (con los paquetes reticulate, knitr, rmarkdown)\nPython (gestionado por reticulate)\nQuarto CLI\nExtensión quarto_tikz\n\nConsulta la guía detallada en el capítulo de preliminares.",
+    "objectID": "index.html#cómo-usar-este-libro",
+    "href": "index.html#cómo-usar-este-libro",
+    "title": "Sistemas Predictivos - Edición R",
+    "section": "Cómo usar este libro",
+    "text": "Cómo usar este libro\nLos bloques de código de este libro son ejecutables. Si tienes el entorno configurado, puedes ejecutar los ejemplos directamente.",
     "crumbs": [
       "Presentación del curso"
     ]
@@ -109,7 +109,7 @@
     "href": "00-preliminares/configuracion-entorno.html",
     "title": "Configuración del entorno",
     "section": "",
-    "text": "1. Instalar R\nEste capítulo describe cómo preparar tu equipo para ejecutar los ejemplos de código R y Python del libro.\nVerifica la instalación:",
+    "text": "1. Instalar R\nEste capítulo describe cómo preparar tu equipo para ejecutar los ejemplos de código R del libro.\nVerifica la instalación:",
     "crumbs": [
       "Preliminares",
       "Configuración del entorno"
@@ -131,29 +131,7 @@
     "href": "00-preliminares/configuracion-entorno.html#instalar-los-paquetes-de-r-necesarios",
     "title": "Configuración del entorno",
     "section": "2. Instalar los paquetes de R necesarios",
-    "text": "2. Instalar los paquetes de R necesarios\nAbre una consola de R y ejecuta:\ninstall.packages(c(\"reticulate\", \"knitr\", \"rmarkdown\"))\n\nreticulate: puente entre R y Python; Quarto lo usa para ejecutar bloques de código Python.\nknitr y rmarkdown: motores de renderizado de Quarto.\n\nVerifica que reticulate puede invocar Python:\nlibrary(reticulate)\npy_config()\nSi py_config() muestra la versión de Python, la configuración es correcta.",
-    "crumbs": [
-      "Preliminares",
-      "Configuración del entorno"
-    ]
-  },
-  {
-    "objectID": "00-preliminares/configuracion-entorno.html#configurar-python-para-reticulate",
-    "href": "00-preliminares/configuracion-entorno.html#configurar-python-para-reticulate",
-    "title": "Configuración del entorno",
-    "section": "3. Configurar Python para reticulate",
-    "text": "3. Configurar Python para reticulate\nreticulate crea por defecto un entorno virtual aislado llamado r-reticulate. Si prefieres usar el Python del sistema:\nuse_python(\"/usr/bin/python3\")\nO crear un entorno virtual dedicado:\nvirtualenv_create(\"r-reticulate\")",
-    "crumbs": [
-      "Preliminares",
-      "Configuración del entorno"
-    ]
-  },
-  {
-    "objectID": "00-preliminares/configuracion-entorno.html#instalar-los-paquetes-de-python-necesarios",
-    "href": "00-preliminares/configuracion-entorno.html#instalar-los-paquetes-de-python-necesarios",
-    "title": "Configuración del entorno",
-    "section": "4. Instalar los paquetes de Python necesarios",
-    "text": "4. Instalar los paquetes de Python necesarios\nDesde R, instala los paquetes de Python que usan los ejemplos del libro:\npy_install(c(\"numpy\", \"matplotlib\", \"scipy\"))\nSi más adelante necesitas más paquetes (por ejemplo scikit-learn para la Unidad III), instálalos con py_install(\"scikit-learn\").\nEl propio R sugerirá utilizar\npy_require(c(\"numpy\", \"matplotlib\", \"scipy\"))\nen lugar de py_install, esto para mantener los paquetes.",
+    "text": "2. Instalar los paquetes de R necesarios\nAbre una consola de R y ejecuta:\ninstall.packages(c(\"knitr\", \"rmarkdown\", \"MCMCpack\"))\n\nknitr: motor de renderizado de Quarto para R.\nrmarkdown: soporte de R Markdown.\nMCMCpack: usado en la distribución Dirichlet (capítulo de distribuciones probabilísticas).\n\nVerifica que knitr y rmarkdown funcionan:\nlibrary(knitr)\nlibrary(rmarkdown)",
     "crumbs": [
       "Preliminares",
       "Configuración del entorno"
@@ -163,8 +141,8 @@
     "objectID": "00-preliminares/configuracion-entorno.html#instalar-quarto-cli",
     "href": "00-preliminares/configuracion-entorno.html#instalar-quarto-cli",
     "title": "Configuración del entorno",
-    "section": "5. Instalar Quarto CLI",
-    "text": "5. Instalar Quarto CLI\nsudo pacman -S quarto-cli\nVerifica la instalación:\nquarto check",
+    "section": "3. Instalar Quarto CLI",
+    "text": "3. Instalar Quarto CLI\nsudo pacman -S quarto-cli\nVerifica la instalación:\nquarto check",
     "crumbs": [
       "Preliminares",
       "Configuración del entorno"
@@ -174,8 +152,8 @@
     "objectID": "00-preliminares/configuracion-entorno.html#instalar-la-extensión-tikz",
     "href": "00-preliminares/configuracion-entorno.html#instalar-la-extensión-tikz",
     "title": "Configuración del entorno",
-    "section": "6. Instalar la extensión TikZ",
-    "text": "6. Instalar la extensión TikZ\nEn la raíz del proyecto del libro:\nquarto add danmackinlay/quarto_tikz\nEsto crea el directorio _extensions/. Asegúrate de incluirlo en el control de versiones.",
+    "section": "4. Instalar la extensión TikZ",
+    "text": "4. Instalar la extensión TikZ\nEn la raíz del proyecto del libro:\nquarto add danmackinlay/quarto_tikz\nEsto crea el directorio _extensions/. Asegúrate de incluirlo en el control de versiones.",
     "crumbs": [
       "Preliminares",
       "Configuración del entorno"
@@ -185,8 +163,8 @@
     "objectID": "00-preliminares/configuracion-entorno.html#renderizar-el-libro",
     "href": "00-preliminares/configuracion-entorno.html#renderizar-el-libro",
     "title": "Configuración del entorno",
-    "section": "7. Renderizar el libro",
-    "text": "7. Renderizar el libro\n# Versión estudiante\nquarto render --profile estudiante\nPara vista previa en vivo (se recarga al guardar):\nquarto preview --profile estudiante",
+    "section": "5. Renderizar el libro",
+    "text": "5. Renderizar el libro\n# Versión estudiante\nquarto render --profile estudiante\n\n# Versión docente\nquarto render --profile docente\nPara vista previa en vivo (se recarga al guardar):\nquarto preview --profile estudiante",
     "crumbs": [
       "Preliminares",
       "Configuración del entorno"
@@ -196,8 +174,8 @@
     "objectID": "00-preliminares/configuracion-entorno.html#verificación-final",
     "href": "00-preliminares/configuracion-entorno.html#verificación-final",
     "title": "Configuración del entorno",
-    "section": "8. Verificación final",
-    "text": "8. Verificación final\n\n\n\nComando\nResultado esperado\n\n\n\n\nR --version\nMuestra la versión de R\n\n\nquarto check\nTodas las verificaciones en verde\n\n\nlibrary(reticulate); py_config()\nMuestra la versión de Python\n\n\nquarto render --profile estudiante\nGenera _book/ sin errores",
+    "section": "6. Verificación final",
+    "text": "6. Verificación final\n\n\n\nComando\nResultado esperado\n\n\n\n\nR --version\nMuestra la versión de R\n\n\nquarto check\nTodas las verificaciones en verde\n\n\nquarto render --profile estudiante\nGenera _book/ sin errores",
     "crumbs": [
       "Preliminares",
       "Configuración del entorno"
@@ -208,7 +186,7 @@
     "href": "00-preliminares/configuracion-entorno.html#problemas-comunes",
     "title": "Configuración del entorno",
     "section": "Problemas comunes",
-    "text": "Problemas comunes\n\n\n\n\n\n\n\n\nSíntoma\nCausa\nSolución\n\n\n\n\nreticulate no encontrado\nNo se instaló el paquete de R\ninstall.packages(\"reticulate\")\n\n\nError al ejecutar chunks de Python\nPython no configurado en reticulate\nuse_python(\"/usr/bin/python3\") o virtualenv_create(\"r-reticulate\")\n\n\nFalta numpy o matplotlib\nPaquetes de Python no instalados\npy_install(c(\"numpy\", \"matplotlib\"))\n\n\nError de extensión TikZ\nquarto_tikz no instalado\nquarto add danmackinlay/quarto_tikz\n\n\nCapítulo no encontrado al renderizar\nFalta un archivo listado en _quarto.yml\nCrear el archivo placeholder correspondiente",
+    "text": "Problemas comunes\n\n\n\n\n\n\n\n\nSíntoma\nCausa\nSolución\n\n\n\n\nknitr no encontrado\nNo se instaló el paquete de R\ninstall.packages(\"knitr\")\n\n\nError de extensión TikZ\nquarto_tikz no instalado\nquarto add danmackinlay/quarto_tikz\n\n\nCapítulo no encontrado al renderizar\nFalta un archivo listado en _quarto.yml\nCrear el archivo placeholder correspondiente\n\n\nMCMCpack no encontrado\nNo se instaló el paquete de R\ninstall.packages(\"MCMCpack\")",
     "crumbs": [
       "Preliminares",
       "Configuración del entorno"
@@ -274,7 +252,7 @@
     "href": "01-unidad1/01-conceptos-basicos.html#medida-de-probabilidad",
     "title": "1  Conceptos básicos del análisis predictivo",
     "section": "1.5 Medida de probabilidad",
-    "text": "1.5 Medida de probabilidad\nUna medida de probabilidad \\(P\\) asigna a cada evento \\(A\\) un número entre 0 y 1, cumpliendo:\n\n\\(P(\\Omega) = 1\\)\n\\(P(A) \\geq 0\\) para todo evento \\(A\\)\nSi \\(A\\) y \\(B\\) son mutuamente excluyentes, \\(P(A \\cup B) = P(A) + P(B)\\)\n\n\n1.5.1 Ejemplo con código\n\n\nCódigo\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nnp.random.seed(42)\nlanzamientos = np.random.choice(['cara', 'cruz'], size=1000)\n\n# Frecuencia relativa acumulada de 'cara'\nes_cara = (lanzamientos == 'cara').astype(int)\nfrecuencia_acumulada = np.cumsum(es_cara) / np.arange(1, len(es_cara) + 1)\n\nplt.plot(frecuencia_acumulada)\nplt.axhline(y=0.5, color='red', linestyle='--', label='Probabilidad teórica (0.5)')\nplt.xlabel('Número de lanzamientos')\nplt.ylabel('Frecuencia relativa de cara')\nplt.title('Ley de los grandes números')\nplt.legend()\nplt.show()\n\n\n\n\n\nEstimación empírica de probabilidad con 1000 lanzamientos",
+    "text": "1.5 Medida de probabilidad\nUna medida de probabilidad \\(P\\) asigna a cada evento \\(A\\) un número entre 0 y 1, cumpliendo:\n\n\\(P(\\Omega) = 1\\)\n\\(P(A) \\geq 0\\) para todo evento \\(A\\)\nSi \\(A\\) y \\(B\\) son mutuamente excluyentes, \\(P(A \\cup B) = P(A) + P(B)\\)\n\n\n1.5.1 Ejemplo con código\n\n\nCódigo\nset.seed(42)\nlanzamientos &lt;- sample(c(\"cara\", \"cruz\"), 1000, replace = TRUE)\n\nes_cara &lt;- as.integer(lanzamientos == \"cara\")\nfrecuencia_acumulada &lt;- cumsum(es_cara) / seq_along(es_cara)\n\nplot(frecuencia_acumulada, type = \"l\", col = \"steelblue\",\n     main = \"Ley de los grandes números\",\n     xlab = \"Número de lanzamientos\",\n     ylab = \"Frecuencia relativa de cara\")\nabline(h = 0.5, col = \"red\", lty = 2, lwd = 2)\nlegend(\"topright\", legend = \"Probabilidad teórica (0.5)\",\n       col = \"red\", lty = 2)\n\n\n\n\n\nEstimación empírica de probabilidad con 1000 lanzamientos",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Conceptos básicos del análisis predictivo</span>"
@@ -296,7 +274,7 @@
     "href": "01-unidad1/01-conceptos-basicos.html#ejercicios",
     "title": "1  Conceptos básicos del análisis predictivo",
     "section": "1.7 Ejercicios",
-    "text": "1.7 Ejercicios\n\nGenera 500 muestras de una distribución Binomial(20, 0.4) y calcula su media y varianza empíricas. Compáralas con los valores teóricos.\nSimula 1000 lanzamientos de un dado de 6 caras y estima la probabilidad de cada cara. ¿Qué ley garantiza que las estimaciones se acerquen a 1/6?\nExplica con tus palabras la diferencia entre correlación y causalidad, y da un ejemplo de cada una.",
+    "text": "1.7 Ejercicios",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Conceptos básicos del análisis predictivo</span>"
@@ -340,7 +318,7 @@
     "href": "01-unidad1/02-variables-aleatorias.html#eventos",
     "title": "2  Variables aleatorias y espacios muestrales",
     "section": "2.3 Eventos",
-    "text": "2.3 Eventos\nUn evento \\(A\\) es un subconjunto del espacio muestral: \\(A \\subseteq \\Omega\\).\n\n2.3.1 Operaciones entre eventos\n\n\n\nOperación\nNotación\nSignificado\n\n\n\n\nUnión\n\\(A \\cup B\\)\nOcurre \\(A\\) o \\(B\\) (o ambos)\n\n\nIntersección\n\\(A \\cap B\\)\nOcurren \\(A\\) y \\(B\\) simultáneamente\n\n\nComplemento\n\\(A^c\\)\nNo ocurre \\(A\\)\n\n\nDiferencia\n\\(A \\setminus B\\)\nOcurre \\(A\\) pero no \\(B\\)\n\n\n\n\n\n2.3.2 Eventos mutuamente excluyentes\nDos eventos \\(A\\) y \\(B\\) son mutuamente excluyentes si no pueden ocurrir simultáneamente: \\(A \\cap B = \\emptyset\\).\n\n\nCódigo\n# Diagrama de Venn simple con R base\nplot(0, 0, type = \"n\", xlim = c(-2, 2), ylim = c(-1.5, 1.5),\n     asp = 1, axes = FALSE, xlab = \"\", ylab = \"\",\n     main = \"Unión e intersección de eventos\")\n\n# Círculo A\ntheta &lt;- seq(0, 2*pi, length.out = 100)\npolygon(cos(theta) - 0.5, sin(theta), col = rgb(0.2, 0.4, 0.8, 0.4), border = \"steelblue\", lwd = 2)\n\n# Círculo B\npolygon(cos(theta) + 0.5, sin(theta), col = rgb(0.8, 0.3, 0.3, 0.4), border = \"coral\", lwd = 2)\n\n# Etiquetas\ntext(-1.2, 0.8, \"A\", cex = 1.5, font = 2)\ntext(1.2, 0.8, \"B\", cex = 1.5, font = 2)\ntext(0, -1.2, \"A ∪ B (unión)\", cex = 1.1)\ntext(0, 1.2, \"A ∩ B (intersección)\", cex = 1.1)\n\n\n\n\n\n\n\n\nFigura 2.2: Diagrama de Venn: unión e intersección de eventos",
+    "text": "2.3 Eventos\nUn evento \\(A\\) es un subconjunto del espacio muestral: \\(A \\subseteq \\Omega\\).\n\n2.3.1 Operaciones entre eventos\n\n\n\nOperación\nNotación\nSignificado\n\n\n\n\nUnión\n\\(A \\cup B\\)\nOcurre \\(A\\) o \\(B\\) (o ambos)\n\n\nIntersección\n\\(A \\cap B\\)\nOcurren \\(A\\) y \\(B\\) simultáneamente\n\n\nComplemento\n\\(A^c\\)\nNo ocurre \\(A\\)\n\n\nDiferencia\n\\(A \\setminus B\\)\nOcurre \\(A\\) pero no \\(B\\)\n\n\n\n\n\n2.3.2 Eventos mutuamente excluyentes\nDos eventos \\(A\\) y \\(B\\) son mutuamente excluyentes si no pueden ocurrir simultáneamente: \\(A \\cap B = \\emptyset\\).\n\n\nCódigo\nplot(0, 0, type = \"n\", xlim = c(-2, 2), ylim = c(-1.5, 1.5),\n     asp = 1, axes = FALSE, xlab = \"\", ylab = \"\",\n     main = \"Unión e intersección de eventos\")\n\ntheta &lt;- seq(0, 2*pi, length.out = 100)\npolygon(cos(theta) - 0.5, sin(theta), col = rgb(0.2, 0.4, 0.8, 0.4), border = \"steelblue\", lwd = 2)\npolygon(cos(theta) + 0.5, sin(theta), col = rgb(0.8, 0.3, 0.3, 0.4), border = \"coral\", lwd = 2)\n\ntext(-1.2, 0.8, \"A\", cex = 1.5, font = 2)\ntext(1.2, 0.8, \"B\", cex = 1.5, font = 2)\ntext(0, -1.2, \"A ∪ B (unión)\", cex = 1.1)\ntext(0, 1.2, \"A ∩ B (intersección)\", cex = 1.1)\n\n\n\n\n\n\n\n\nFigura 2.2: Diagrama de Venn: unión e intersección de eventos",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
@@ -362,7 +340,7 @@
     "href": "01-unidad1/02-variables-aleatorias.html#medida-de-probabilidad",
     "title": "2  Variables aleatorias y espacios muestrales",
     "section": "2.5 Medida de probabilidad",
-    "text": "2.5 Medida de probabilidad\nUna medida de probabilidad \\(P\\) asigna a cada evento \\(A\\) un número entre 0 y 1, cumpliendo los axiomas de Kolmogorov:\n\nNo negatividad: \\(P(A) \\geq 0\\) para todo evento \\(A\\)\nNormalización: \\(P(\\Omega) = 1\\)\nAditividad: si \\(A\\) y \\(B\\) son mutuamente excluyentes, \\(P(A \\cup B) = P(A) + P(B)\\)\n\n\n2.5.1 Propiedades derivadas\n\n\\(P(\\emptyset) = 0\\)\n\\(P(A^c) = 1 - P(A)\\)\n\\(P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\)\nSi \\(A \\subseteq B\\), entonces \\(P(A) \\leq P(B)\\)\n\n\n\n2.5.2 Ejemplo con código\n\n\nCódigo\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nnp.random.seed(42)\nlanzamientos = np.random.choice(['cara', 'cruz'], size=1000)\n\nes_cara = (lanzamientos == 'cara').astype(int)\nfrecuencia_acumulada = np.cumsum(es_cara) / np.arange(1, len(es_cara) + 1)\n\nplt.plot(frecuencia_acumulada)\nplt.axhline(y=0.5, color='red', linestyle='--', label='Probabilidad teórica (0.5)')\nplt.xlabel('Número de lanzamientos')\nplt.ylabel('Frecuencia relativa de cara')\nplt.title('Ley de los grandes números')\nplt.legend()\nplt.show()\n\n\n\n\n\nEstimación empírica de probabilidad con 1000 lanzamientos",
+    "text": "2.5 Medida de probabilidad\nUna medida de probabilidad \\(P\\) asigna a cada evento \\(A\\) un número entre 0 y 1, cumpliendo los axiomas de Kolmogorov:\n\nNo negatividad: \\(P(A) \\geq 0\\) para todo evento \\(A\\)\nNormalización: \\(P(\\Omega) = 1\\)\nAditividad: si \\(A\\) y \\(B\\) son mutuamente excluyentes, \\(P(A \\cup B) = P(A) + P(B)\\)\n\n\n2.5.1 Propiedades derivadas\n\n\\(P(\\emptyset) = 0\\)\n\\(P(A^c) = 1 - P(A)\\)\n\\(P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\)\nSi \\(A \\subseteq B\\), entonces \\(P(A) \\leq P(B)\\)\n\n\n\n2.5.2 Ejemplo con código\n\n\nCódigo\nset.seed(42)\nlanzamientos &lt;- sample(c(\"cara\", \"cruz\"), 1000, replace = TRUE)\n\nes_cara &lt;- as.integer(lanzamientos == \"cara\")\nfrecuencia_acumulada &lt;- cumsum(es_cara) / seq_along(es_cara)\n\nplot(frecuencia_acumulada, type = \"l\", col = \"steelblue\",\n     main = \"Ley de los grandes números\",\n     xlab = \"Número de lanzamientos\",\n     ylab = \"Frecuencia relativa de cara\")\nabline(h = 0.5, col = \"red\", lty = 2, lwd = 2)\nlegend(\"topright\", legend = \"Probabilidad teórica (0.5)\",\n       col = \"red\", lty = 2)\n\n\n\n\n\nEstimación empírica de probabilidad con 1000 lanzamientos",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
@@ -373,7 +351,7 @@
     "href": "01-unidad1/02-variables-aleatorias.html#relaciones-entre-eventos",
     "title": "2  Variables aleatorias y espacios muestrales",
     "section": "2.6 Relaciones entre eventos",
-    "text": "2.6 Relaciones entre eventos\n\n2.6.1 Probabilidad condicional\nLa probabilidad condicional de \\(A\\) dado \\(B\\) es:\n\\[P(A | B) = \\frac{P(A \\cap B)}{P(B)}, \\quad P(B) &gt; 0\\]\n\n\n2.6.2 Independencia\nDos eventos \\(A\\) y \\(B\\) son independientes si:\n\\[P(A \\cap B) = P(A) \\cdot P(B)\\]\nEquivalentemente, \\(P(A | B) = P(A)\\).\n\n\n2.6.3 Ejemplo con código\n\n\nCódigo\nset.seed(42)\n\n# Simular 10000 lanzamientos de dos monedas\nn &lt;- 10000\nmoneda1 &lt;- sample(c(\"cara\", \"cruz\"), n, replace = TRUE)\nmoneda2 &lt;- sample(c(\"cara\", \"cruz\"), n, replace = TRUE)\n\n# Frecuencias\np_cara1 &lt;- mean(moneda1 == \"cara\")\np_cara2 &lt;- mean(moneda2 == \"cara\")\np_ambas &lt;- mean(moneda1 == \"cara\" & moneda2 == \"cara\")\n\ncat(\"P(cara en moneda 1) =\", p_cara1, \"\\n\")\n\n\nP(cara en moneda 1) = 0.5016 \n\n\nCódigo\ncat(\"P(cara en moneda 2) =\", p_cara2, \"\\n\")\n\n\nP(cara en moneda 2) = 0.5035 \n\n\nCódigo\ncat(\"P(cara en ambas)   =\", p_ambas, \"\\n\")\n\n\nP(cara en ambas)   = 0.2578 \n\n\nCódigo\ncat(\"P(cara1) * P(cara2) =\", p_cara1 * p_cara2, \"\\n\")\n\n\nP(cara1) * P(cara2) = 0.2525556 \n\n\nCódigo\ncat(\"¿Independientes?    =\", abs(p_ambas - p_cara1 * p_cara2) &lt; 0.02, \"\\n\")\n\n\n¿Independientes?    = TRUE",
+    "text": "2.6 Relaciones entre eventos\n\n2.6.1 Probabilidad condicional\nLa probabilidad condicional de \\(A\\) dado \\(B\\) es:\n\\[P(A | B) = \\frac{P(A \\cap B)}{P(B)}, \\quad P(B) &gt; 0\\]\n\n\n2.6.2 Independencia\nDos eventos \\(A\\) y \\(B\\) son independientes si:\n\\[P(A \\cap B) = P(A) \\cdot P(B)\\]\nEquivalentemente, \\(P(A | B) = P(A)\\).\n\n\n2.6.3 Ejemplo con código\n\n\nCódigo\nset.seed(42)\nn &lt;- 10000\nmoneda1 &lt;- sample(c(\"cara\", \"cruz\"), n, replace = TRUE)\nmoneda2 &lt;- sample(c(\"cara\", \"cruz\"), n, replace = TRUE)\n\np_cara1 &lt;- mean(moneda1 == \"cara\")\np_cara2 &lt;- mean(moneda2 == \"cara\")\np_ambas &lt;- mean(moneda1 == \"cara\" & moneda2 == \"cara\")\n\ncat(\"P(cara en moneda 1) =\", p_cara1, \"\\n\")\n\n\nP(cara en moneda 1) = 0.5016 \n\n\nCódigo\ncat(\"P(cara en moneda 2) =\", p_cara2, \"\\n\")\n\n\nP(cara en moneda 2) = 0.5035 \n\n\nCódigo\ncat(\"P(cara en ambas)   =\", p_ambas, \"\\n\")\n\n\nP(cara en ambas)   = 0.2578 \n\n\nCódigo\ncat(\"P(cara1) * P(cara2) =\", p_cara1 * p_cara2, \"\\n\")\n\n\nP(cara1) * P(cara2) = 0.2525556 \n\n\nCódigo\ncat(\"¿Independientes?    =\", abs(p_ambas - p_cara1 * p_cara2) &lt; 0.02, \"\\n\")\n\n\n¿Independientes?    = TRUE",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
@@ -406,7 +384,7 @@
     "href": "01-unidad1/02-variables-aleatorias.html#ejercicios",
     "title": "2  Variables aleatorias y espacios muestrales",
     "section": "2.9 Ejercicios",
-    "text": "2.9 Ejercicios\n\nConsidera el lanzamiento de dos dados. Define el espacio muestral y calcula la probabilidad de que la suma sea 7.\nSimula 5000 lanzamientos de una moneda con probabilidad de cara \\(p = 0.3\\) y estima la probabilidad de obtener al menos 3 caras en 10 lanzamientos. Compara con el valor teórico.\nExplica con tus palabras la diferencia entre eventos mutuamente excluyentes y eventos independientes. Da un ejemplo de cada uno.\nGenera dos variables aleatorias con correlación positiva y calcula su coeficiente de correlación de Pearson. ¿Qué sucede con el coeficiente si aumentas el tamaño de muestra?",
+    "text": "2.9 Ejercicios",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Variables aleatorias y espacios muestrales</span>"
@@ -461,7 +439,7 @@
     "href": "01-unidad1/03-distribuciones-probabilisticas.html#comparación-de-distribuciones",
     "title": "3  Distribuciones probabilísticas",
     "section": "3.4 Comparación de distribuciones",
-    "text": "3.4 Comparación de distribuciones\n\n3.4.1 Discretas vs. continuas\n\n\n\n\n\n\n\n\nCaracterística\nDiscretas\nContinuas\n\n\n\n\nValores posibles\nFinitos o contables\nIntervalos de números reales\n\n\nFunción característica\nFunción de probabilidad \\(P(X = x)\\)\nFunción de densidad \\(f(x)\\)\n\n\nProbabilidad puntual\n\\(P(X = x) &gt; 0\\)\n\\(P(X = x) = 0\\)\n\n\nCálculo de probabilidad\nSuma\nIntegral\n\n\n\n\n\n3.4.2 Ejemplo comparativo con código\n\n\nCódigo\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy import stats\n\nfig, axes = plt.subplots(1, 2, figsize=(10, 4))\n\n# Discreta: Binomial\nx_bin = np.arange(0, 21)\naxes[0].bar(x_bin, stats.binom.pmf(x_bin, 20, 0.4), color='steelblue')\naxes[0].set_title('Binomial (n=20, p=0.4)')\naxes[0].set_xlabel('k')\naxes[0].set_ylabel('P(X = k)')\n\n# Continua: Normal\nx_norm = np.linspace(-4, 4, 200)\naxes[1].plot(x_norm, stats.norm.pdf(x_norm, 0, 1), color='coral', lw=2)\naxes[1].set_title('Normal (μ=0, σ=1)')\naxes[1].set_xlabel('x')\naxes[1].set_ylabel('f(x)')\n\nplt.tight_layout()\nplt.show()\n\n\n\n\n\nComparación visual: Binomial (discreta) vs Normal (continua)",
+    "text": "3.4 Comparación de distribuciones\n\n3.4.1 Discretas vs. continuas\n\n\n\n\n\n\n\n\nCaracterística\nDiscretas\nContinuas\n\n\n\n\nValores posibles\nFinitos o contables\nIntervalos de números reales\n\n\nFunción característica\nFunción de probabilidad \\(P(X = x)\\)\nFunción de densidad \\(f(x)\\)\n\n\nProbabilidad puntual\n\\(P(X = x) &gt; 0\\)\n\\(P(X = x) = 0\\)\n\n\nCálculo de probabilidad\nSuma\nIntegral\n\n\n\n\n\n3.4.2 Ejemplo comparativo con código\n\n\nCódigo\npar(mfrow = c(1, 2))\n\n# Discreta: Binomial\nx_bin &lt;- 0:20\nbarplot(dbinom(x_bin, 20, 0.4), names.arg = x_bin, col = \"steelblue\",\n        main = \"Binomial (n=20, p=0.4)\",\n        xlab = \"k\", ylab = \"P(X = k)\")\n\n# Continua: Normal\nx_norm &lt;- seq(-4, 4, length.out = 200)\nplot(x_norm, dnorm(x_norm, 0, 1), type = \"l\", lwd = 2, col = \"coral\",\n     main = \"Normal (μ=0, σ=1)\",\n     xlab = \"x\", ylab = \"f(x)\")\n\n\n\n\n\n\n\n\nFigura 3.11: Comparación visual: Binomial (discreta) vs Normal (continua)",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Distribuciones probabilísticas</span>"
@@ -494,7 +472,7 @@
     "href": "01-unidad1/03-distribuciones-probabilisticas.html#ejercicios",
     "title": "3  Distribuciones probabilísticas",
     "section": "3.7 Ejercicios",
-    "text": "3.7 Ejercicios\n\nGenera 500 muestras de una distribución Binomial(20, 0.4) y calcula su media y varianza empíricas. Compáralas con los valores teóricos.\nSimula 1000 lanzamientos de un dado de 6 caras y estima la probabilidad de cada cara. ¿Qué ley garantiza que las estimaciones se acerquen a 1/6?\nGenera 1000 muestras de una distribución Normal(10, 2) y calcula la proporción de valores dentro de \\(\\mu \\pm \\sigma\\), \\(\\mu \\pm 2\\sigma\\) y \\(\\mu \\pm 3\\sigma\\). Compara con la regla empírica (68%, 95%, 99.7%).\nExplica con tus palabras la diferencia entre una distribución discreta y una continua, y da un ejemplo de cada una.",
+    "text": "3.7 Ejercicios",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Distribuciones probabilísticas</span>"
@@ -527,7 +505,7 @@
     "href": "01-unidad1/04-proceso-analisis-predictivo.html#fases-del-proceso-de-análisis-predictivo",
     "title": "4  Proceso de análisis predictivo",
     "section": "4.2 Fases del proceso de análisis predictivo",
-    "text": "4.2 Fases del proceso de análisis predictivo\nEl proceso de análisis predictivo se organiza en cinco fases principales:\n\n\n\nFases del proceso de análisis predictivo\n\n\n\n4.2.1 Fase 1: Definir el proyecto\nEn esta fase se establecen los objetivos del análisis predictivo, las preguntas que se quieren responder y los criterios de éxito.\nActividades clave: - Identificar el problema de negocio o de investigación - Definir las variables objetivo (qué se quiere predecir) - Establecer métricas de evaluación - Determinar los recursos y el cronograma\nEjemplo: Un retailer quiere predecir qué clientes abandonarán en los próximos 3 meses. La variable objetivo es “abandono sí/no”, y la métrica de evaluación es la precisión de la predicción.\n\n\n4.2.2 Fase 2: Recolectar datos\nEn esta fase se identifican, obtienen y preparan los datos necesarios para el análisis.\nActividades clave: - Identificar fuentes de datos (bases de datos, APIs, archivos) - Extraer los datos relevantes - Limpiar y transformar los datos - Documentar la procedencia y calidad de los datos\n\n\nCódigo\n# Datos crudos con valores faltantes y atípicos\ndatos_crudos &lt;- data.frame(\n  cliente_id = 1:10,\n  edad = c(25, 32, NA, 45, 28, 35, NA, 50, 22, 40),\n  ingresos = c(30000, 45000, 50000, NA, 28000, 60000, 52000, 75000, 25000, 48000),\n  compras = c(2, 5, 3, 8, 1, 6, 4, 10, 2, 5)\n)\n\ncat(\"Datos crudos:\\n\")\n\n\nDatos crudos:\n\n\nCódigo\nprint(datos_crudos)\n\n\n   cliente_id edad ingresos compras\n1           1   25    30000       2\n2           2   32    45000       5\n3           3   NA    50000       3\n4           4   45       NA       8\n5           5   28    28000       1\n6           6   35    60000       6\n7           7   NA    52000       4\n8           8   50    75000      10\n9           9   22    25000       2\n10         10   40    48000       5\n\n\nCódigo\n# Limpieza: eliminar filas con NA\ndatos_limpios &lt;- na.omit(datos_crudos)\ncat(\"\\nDatos limpios (sin NA):\\n\")\n\n\n\nDatos limpios (sin NA):\n\n\nCódigo\nprint(datos_limpios)\n\n\n   cliente_id edad ingresos compras\n1           1   25    30000       2\n2           2   32    45000       5\n5           5   28    28000       1\n6           6   35    60000       6\n8           8   50    75000      10\n9           9   22    25000       2\n10         10   40    48000       5\n\n\nCódigo\n# Estadísticas descriptivas\ncat(\"\\nResumen estadístico:\\n\")\n\n\n\nResumen estadístico:\n\n\nCódigo\nprint(summary(datos_limpios[, c(\"edad\", \"ingresos\", \"compras\")]))\n\n\n      edad          ingresos        compras      \n Min.   :22.00   Min.   :25000   Min.   : 1.000  \n 1st Qu.:26.50   1st Qu.:29000   1st Qu.: 2.000  \n Median :32.00   Median :45000   Median : 5.000  \n Mean   :33.14   Mean   :44429   Mean   : 4.429  \n 3rd Qu.:37.50   3rd Qu.:54000   3rd Qu.: 5.500  \n Max.   :50.00   Max.   :75000   Max.   :10.000  \n\n\n\n\n4.2.3 Fase 3: Análisis de datos\nEn esta fase se exploran los datos para identificar patrones, relaciones y anomalías.\nActividades clave: - Análisis exploratorio de datos (EDA) - Visualización de distribuciones y correlaciones - Detección de valores atípicos - Selección de características relevantes\n\n\nCódigo\nset.seed(42)\nn &lt;- 200\ndatos &lt;- data.frame(\n  edad = rnorm(n, mean = 35, sd = 10),\n  ingresos = rnorm(n, mean = 45000, sd = 15000),\n  compras = rpois(n, lambda = 4)\n)\ndatos$compras &lt;- pmax(0, datos$compras)\n\npar(mfrow = c(1, 2))\n\n# Distribución de ingresos\nhist(datos$ingresos, breaks = 20, col = \"steelblue\",\n     main = \"Distribución de ingresos\",\n     xlab = \"Ingresos ($)\", ylab = \"Frecuencia\")\n\n# Relación ingresos vs compras\nplot(datos$ingresos, datos$compras, pch = 19, col = rgb(0.2, 0.4, 0.8, 0.5),\n     main = \"Ingresos vs. compras\",\n     xlab = \"Ingresos ($)\", ylab = \"Número de compras\")\nabline(lm(compras ~ ingresos, data = datos), col = \"red\", lwd = 2)\n\n\n\n\n\n\n\n\nFigura 4.1: Análisis exploratorio: distribución de ingresos y relación con compras\n\n\n\n\n\n\n\n4.2.4 Fase 4: Modelado\nEn esta fase se construyen, entrenan y evalúan los modelos predictivos.\nActividades clave: - Seleccionar el algoritmo adecuado - Dividir los datos en entrenamiento y prueba - Entrenar el modelo - Evaluar el rendimiento con métricas - Ajustar hiperparámetros\n\n\nCódigo\nset.seed(42)\nn &lt;- 300\ndatos &lt;- data.frame(\n  x1 = rnorm(n),\n  x2 = rnorm(n),\n  y = NA\n)\ndatos$y &lt;- 2 * datos$x1 + 1.5 * datos$x2 + rnorm(n, 0, 0.5)\n\n# División 70/30\ntrain_idx &lt;- sample(1:n, size = 0.7 * n)\ntrain &lt;- datos[train_idx, ]\ntest &lt;- datos[-train_idx, ]\n\n# Modelo de regresión lineal\nmodelo &lt;- lm(y ~ x1 + x2, data = train)\n\n# Predicciones\npred &lt;- predict(modelo, newdata = test)\n\n# Métricas\nrmse &lt;- sqrt(mean((test$y - pred)^2))\nr2 &lt;- 1 - sum((test$y - pred)^2) / sum((test$y - mean(test$y))^2)\n\ncat(\"RMSE:\", round(rmse, 4), \"\\n\")\n\n\nRMSE: 0.4806 \n\n\nCódigo\ncat(\"R²:  \", round(r2, 4), \"\\n\")\n\n\nR²:   0.9542 \n\n\n\n\n4.2.5 Fase 5: Despliegue y control\nEn esta fase se pone el modelo en producción y se monitorea su rendimiento.\nActividades clave: - Integrar el modelo en el sistema productivo - Monitorear el rendimiento en producción - Actualizar el modelo periódicamente - Documentar el proceso y los resultados\n\n\nCódigo\nset.seed(42)\nmeses &lt;- 1:12\nrendimiento &lt;- 0.85 - 0.005 * meses + rnorm(12, 0, 0.02)\n\nplot(meses, rendimiento, type = \"b\", pch = 19, col = \"steelblue\",\n     main = \"Monitoreo del rendimiento del modelo\",\n     xlab = \"Mes\", ylab = \"Precisión\", ylim = c(0.7, 0.95))\nabline(h = 0.80, col = \"red\", lty = 2, lwd = 2)\ntext(6, 0.78, \"Umbral de reentrenamiento\", col = \"red\")\n\n\n\n\n\n\n\n\nFigura 4.2: Monitoreo del rendimiento del modelo a lo largo del tiempo",
+    "text": "4.2 Fases del proceso de análisis predictivo\nEl proceso de análisis predictivo se organiza en cinco fases principales:\n\n\n\nFases del proceso de análisis predictivo\n\n\n\n4.2.1 Fase 1: Definir el proyecto\nEn esta fase se establecen los objetivos del análisis predictivo, las preguntas que se quieren responder y los criterios de éxito.\nActividades clave: - Identificar el problema de negocio o de investigación - Definir las variables objetivo (qué se quiere predecir) - Establecer métricas de evaluación - Determinar los recursos y el cronograma\nEjemplo: Un retailer quiere predecir qué clientes abandonarán en los próximos 3 meses. La variable objetivo es “abandono sí/no”, y la métrica de evaluación es la precisión de la predicción.\n\n\n4.2.2 Fase 2: Recolectar datos\nEn esta fase se identifican, obtienen y preparan los datos necesarios para el análisis.\nActividades clave: - Identificar fuentes de datos (bases de datos, APIs, archivos) - Extraer los datos relevantes - Limpiar y transformar los datos - Documentar la procedencia y calidad de los datos\n\n\nCódigo\n# Datos crudos con valores faltantes\ndatos_crudos &lt;- data.frame(\n  cliente_id = 1:10,\n  edad = c(25, 32, NA, 45, 28, 35, NA, 50, 22, 40),\n  ingresos = c(30000, 45000, 50000, NA, 28000, 60000, 52000, 75000, 25000, 48000),\n  compras = c(2, 5, 3, 8, 1, 6, 4, 10, 2, 5)\n)\n\ncat(\"Datos crudos:\\n\")\n\n\nDatos crudos:\n\n\nCódigo\nprint(datos_crudos)\n\n\n   cliente_id edad ingresos compras\n1           1   25    30000       2\n2           2   32    45000       5\n3           3   NA    50000       3\n4           4   45       NA       8\n5           5   28    28000       1\n6           6   35    60000       6\n7           7   NA    52000       4\n8           8   50    75000      10\n9           9   22    25000       2\n10         10   40    48000       5\n\n\nCódigo\n# Limpieza: eliminar filas con NA\ndatos_limpios &lt;- na.omit(datos_crudos)\ncat(\"\\nDatos limpios (sin NA):\\n\")\n\n\n\nDatos limpios (sin NA):\n\n\nCódigo\nprint(datos_limpios)\n\n\n   cliente_id edad ingresos compras\n1           1   25    30000       2\n2           2   32    45000       5\n5           5   28    28000       1\n6           6   35    60000       6\n8           8   50    75000      10\n9           9   22    25000       2\n10         10   40    48000       5\n\n\nCódigo\n# Estadísticas descriptivas\ncat(\"\\nResumen estadístico:\\n\")\n\n\n\nResumen estadístico:\n\n\nCódigo\nprint(summary(datos_limpios[, c(\"edad\", \"ingresos\", \"compras\")]))\n\n\n      edad          ingresos        compras      \n Min.   :22.00   Min.   :25000   Min.   : 1.000  \n 1st Qu.:26.50   1st Qu.:29000   1st Qu.: 2.000  \n Median :32.00   Median :45000   Median : 5.000  \n Mean   :33.14   Mean   :44429   Mean   : 4.429  \n 3rd Qu.:37.50   3rd Qu.:54000   3rd Qu.: 5.500  \n Max.   :50.00   Max.   :75000   Max.   :10.000  \n\n\n\n\n4.2.3 Fase 3: Análisis de datos\nEn esta fase se exploran los datos para identificar patrones, relaciones y anomalías.\nActividades clave: - Análisis exploratorio de datos (EDA) - Visualización de distribuciones y correlaciones - Detección de valores atípicos - Selección de características relevantes\n\n\nCódigo\nset.seed(42)\nn &lt;- 200\ndatos &lt;- data.frame(\n  edad = rnorm(n, mean = 35, sd = 10),\n  ingresos = rnorm(n, mean = 45000, sd = 15000),\n  compras = rpois(n, lambda = 4)\n)\ndatos$compras &lt;- pmax(0, datos$compras)\n\npar(mfrow = c(1, 2))\n\n# Distribución de ingresos\nhist(datos$ingresos, breaks = 20, col = \"steelblue\",\n     main = \"Distribución de ingresos\",\n     xlab = \"Ingresos ($)\", ylab = \"Frecuencia\")\n\n# Relación ingresos vs compras\nplot(datos$ingresos, datos$compras, pch = 19, col = rgb(0.2, 0.4, 0.8, 0.5),\n     main = \"Ingresos vs. compras\",\n     xlab = \"Ingresos ($)\", ylab = \"Número de compras\")\nabline(lm(compras ~ ingresos, data = datos), col = \"red\", lwd = 2)\n\n\n\n\n\n\n\n\nFigura 4.1: Análisis exploratorio: distribución de ingresos y relación con compras\n\n\n\n\n\n\n\n4.2.4 Fase 4: Modelado\nEn esta fase se construyen, entrenan y evalúan los modelos predictivos.\nActividades clave: - Seleccionar el algoritmo adecuado - Dividir los datos en entrenamiento y prueba - Entrenar el modelo - Evaluar el rendimiento con métricas - Ajustar hiperparámetros\n\n\nCódigo\nset.seed(42)\nn &lt;- 300\ndatos &lt;- data.frame(\n  x1 = rnorm(n),\n  x2 = rnorm(n),\n  y = NA\n)\ndatos$y &lt;- 2 * datos$x1 + 1.5 * datos$x2 + rnorm(n, 0, 0.5)\n\n# División 70/30\ntrain_idx &lt;- sample(1:n, size = 0.7 * n)\ntrain &lt;- datos[train_idx, ]\ntest &lt;- datos[-train_idx, ]\n\n# Modelo de regresión lineal\nmodelo &lt;- lm(y ~ x1 + x2, data = train)\n\n# Predicciones\npred &lt;- predict(modelo, newdata = test)\n\n# Métricas\nrmse &lt;- sqrt(mean((test$y - pred)^2))\nr2 &lt;- 1 - sum((test$y - pred)^2) / sum((test$y - mean(test$y))^2)\n\ncat(\"RMSE:\", round(rmse, 4), \"\\n\")\n\n\nRMSE: 0.4806 \n\n\nCódigo\ncat(\"R²:  \", round(r2, 4), \"\\n\")\n\n\nR²:   0.9542 \n\n\n\n\n4.2.5 Fase 5: Despliegue y control\nEn esta fase se pone el modelo en producción y se monitorea su rendimiento.\nActividades clave: - Integrar el modelo en el sistema productivo - Monitorear el rendimiento en producción - Actualizar el modelo periódicamente - Documentar el proceso y los resultados\n\n\nCódigo\nset.seed(42)\nmeses &lt;- 1:12\nrendimiento &lt;- 0.85 - 0.005 * meses + rnorm(12, 0, 0.02)\n\nplot(meses, rendimiento, type = \"b\", pch = 19, col = \"steelblue\",\n     main = \"Monitoreo del rendimiento del modelo\",\n     xlab = \"Mes\", ylab = \"Precisión\", ylim = c(0.7, 0.95))\nabline(h = 0.80, col = \"red\", lty = 2, lwd = 2)\ntext(6, 0.78, \"Umbral de reentrenamiento\", col = \"red\")\n\n\n\n\n\n\n\n\nFigura 4.2: Monitoreo del rendimiento del modelo a lo largo del tiempo",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Proceso de análisis predictivo</span>"
@@ -538,7 +516,7 @@
     "href": "01-unidad1/04-proceso-analisis-predictivo.html#roles-del-proceso-predictivo",
     "title": "4  Proceso de análisis predictivo",
     "section": "4.3 Roles del proceso predictivo",
-    "text": "4.3 Roles del proceso predictivo\nEl proceso de análisis predictivo involucra varios roles con responsabilidades específicas.\n\n4.3.1 Analista de negocio\nResponsabilidades: - Traducir los objetivos de negocio en preguntas analíticas - Definir las métricas de éxito - Comunicar los resultados a los stakeholders - Priorizar los proyectos según el impacto\n\n\n4.3.2 Estadista / Minero de datos\nResponsabilidades: - Explorar y limpiar los datos - Seleccionar y entrenar los modelos - Evaluar el rendimiento de los modelos - Interpretar los resultados estadísticos\n\n\n4.3.3 Analista de TI\nResponsabilidades: - Gestionar la infraestructura de datos - Integrar los modelos en los sistemas productivos - Asegurar la calidad y disponibilidad de los datos - Implementar pipelines de datos\n\n\n4.3.4 Administrador de proyecto\nResponsabilidades: - Coordinar el equipo y los recursos - Gestionar el cronograma y los riesgos - Comunicar el progreso a los stakeholders - Asegurar la entrega de resultados\n\n\n4.3.5 Ejemplo de colaboración entre roles\n\n\nCódigo\n# Diagrama simple de roles y sus interacciones\nroles &lt;- data.frame(\n  x = c(1, 2, 3, 4),\n  y = c(2, 2, 2, 2),\n  rol = c(\"Analista\\nde negocio\", \"Estadista/\\nMinero de datos\",\n          \"Analista\\nde TI\", \"Admin.\\nde proyecto\")\n)\n\nplot(roles$x, roles$y, pch = 19, cex = 3, col = c(\"steelblue\", \"coral\", \"darkgreen\", \"purple\"),\n     xlim = c(0.5, 4.5), ylim = c(1.5, 2.5), axes = FALSE,\n     xlab = \"\", ylab = \"\", main = \"Roles del proceso predictivo\")\ntext(roles$x, roles$y - 0.15, labels = roles$rol, cex = 0.8)\n\n# Flechas de interacción\narrows(1.2, 2, 1.8, 2, length = 0.1, lwd = 2)\narrows(2.2, 2, 2.8, 2, length = 0.1, lwd = 2)\narrows(3.2, 2, 3.8, 2, length = 0.1, lwd = 2)\n\n\n\n\n\n\n\n\nFigura 4.3: Flujo de colaboración entre roles en un proyecto predictivo",
+    "text": "4.3 Roles del proceso predictivo\nEl proceso de análisis predictivo involucra varios roles con responsabilidades específicas.\n\n4.3.1 Analista de negocio\nResponsabilidades: - Traducir los objetivos de negocio en preguntas analíticas - Definir las métricas de éxito - Comunicar los resultados a los stakeholders - Priorizar los proyectos según el impacto\n\n\n4.3.2 Estadista / Minero de datos\nResponsabilidades: - Explorar y limpiar los datos - Seleccionar y entrenar los modelos - Evaluar el rendimiento de los modelos - Interpretar los resultados estadísticos\n\n\n4.3.3 Analista de TI\nResponsabilidades: - Gestionar la infraestructura de datos - Integrar los modelos en los sistemas productivos - Asegurar la calidad y disponibilidad de los datos - Implementar pipelines de datos\n\n\n4.3.4 Administrador de proyecto\nResponsabilidades: - Coordinar el equipo y los recursos - Gestionar el cronograma y los riesgos - Comunicar el progreso a los stakeholders - Asegurar la entrega de resultados\n\n\n4.3.5 Ejemplo de colaboración entre roles\n\n\nCódigo\nroles &lt;- data.frame(\n  x = c(1, 2, 3, 4),\n  y = c(2, 2, 2, 2),\n  rol = c(\"Analista\\nde negocio\", \"Estadista/\\nMinero de datos\",\n          \"Analista\\nde TI\", \"Admin.\\nde proyecto\")\n)\n\nplot(roles$x, roles$y, pch = 19, cex = 3, col = c(\"steelblue\", \"coral\", \"darkgreen\", \"purple\"),\n     xlim = c(0.5, 4.5), ylim = c(1.5, 2.5), axes = FALSE,\n     xlab = \"\", ylab = \"\", main = \"Roles del proceso predictivo\")\ntext(roles$x, roles$y - 0.15, labels = roles$rol, cex = 0.8)\n\narrows(1.2, 2, 1.8, 2, length = 0.1, lwd = 2)\narrows(2.2, 2, 2.8, 2, length = 0.1, lwd = 2)\narrows(3.2, 2, 3.8, 2, length = 0.1, lwd = 2)\n\n\n\n\n\n\n\n\nFigura 4.3: Flujo de colaboración entre roles en un proyecto predictivo",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Proceso de análisis predictivo</span>"
@@ -560,7 +538,7 @@
     "href": "01-unidad1/04-proceso-analisis-predictivo.html#ejercicios",
     "title": "4  Proceso de análisis predictivo",
     "section": "4.5 Ejercicios",
-    "text": "4.5 Ejercicios\n\nDescribe un problema de tu entorno (académico o laboral) que podría abordarse con análisis predictivo. Identifica la variable objetivo, las variables predictoras y la métrica de evaluación.\nSimula un conjunto de datos con valores faltantes y atípicos. Limpia los datos y documenta cada paso del proceso de limpieza.\nExplica por qué es importante dividir los datos en entrenamiento y prueba. ¿Qué sucede si entrenamos y evaluamos con los mismos datos?\nInvestiga un caso real de aplicación de análisis predictivo en una empresa o institución y describe las cinco fases del proceso en ese caso.",
+    "text": "4.5 Ejercicios",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Proceso de análisis predictivo</span>"
@@ -582,7 +560,7 @@
     "href": "01-unidad1/05-tipos-sistemas-prediccion.html#qué-es-un-sistema-de-predicción",
     "title": "5  Tipos de sistemas de predicción",
     "section": "",
-    "text": "NotaIntuición\n\n\n\nPiensa en un sistema de predicción como una “máquina de adivinar” que recibe datos de entrada y produce una estimación. La forma en que la máquina procesa los datos (determinística o aleatoriamente, con variables continuas o discretas) determina el tipo del sistema.",
+    "text": "NotaIntuición\n\n\n\nPiensa en un sistema de predicción como una “máquina de adivinar” que recibe datos de entrada y produce una estimación. La forma en que la máquina procesa los datos (determinística o aleatoriamente, con variables continuas o discretas) determina el tipo de sistema.",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tipos de sistemas de predicción</span>"
@@ -670,7 +648,7 @@
     "href": "01-unidad1/05-tipos-sistemas-prediccion.html#ejercicios",
     "title": "5  Tipos de sistemas de predicción",
     "section": "5.9 Ejercicios",
-    "text": "5.9 Ejercicios\n\nClasifica los siguientes sistemas como determinísticos o aleatorios: (a) el cálculo del pago mensual de un préstamo, (b) el número de clientes que visitan una tienda en un día, (c) la trayectoria de un satélite, (d) el tiempo de espera en una fila.\nClasifica los siguientes sistemas como continuos o discretos: (a) la temperatura ambiente, (b) el número de estudiantes en un aula, (c) el precio de una acción, (d) el número de fallas de un servidor en un mes.\nGenera 1000 muestras de un sistema aleatorio discreto (por ejemplo, lanzamiento de un dado) y describe su distribución. ¿Qué tipo de distribución sigue?\nExplica con tus palabras la diferencia entre un sistema determinístico y uno aleatorio. Da un ejemplo de cada uno en el contexto de tu formación profesional.",
+    "text": "5.9 Ejercicios",
     "crumbs": [
       "Unidad I. Conceptos Básicos de Sistemas Predictivos",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tipos de sistemas de predicción</span>"
@@ -769,7 +747,7 @@
     "href": "02-unidad2/01-formulacion-probabilista.html#ejercicios",
     "title": "6  Formulación probabilista",
     "section": "6.8 Ejercicios",
-    "text": "6.8 Ejercicios\n\nSimula 10000 lanzamientos de dos dados y calcula \\(P(\\text{dado1} = 3 \\cap \\text{dado2} = 4)\\), \\(P(\\text{dado1} = 3)\\) y \\(P(\\text{dado1} = 3 | \\text{dado2} = 4)\\). Compara con los valores teóricos.\nDemuestra con código que \\(P(A \\cap B) = P(A | B) \\cdot P(B)\\) usando los datos del ejercicio anterior.\nSimula el lanzamiento de dos monedas y verifica si los eventos “cara en moneda 1” y “cara en moneda 2” son independientes.\nEn el ejemplo del diagnóstico médico, calcula \\(P(D | T)\\) manualmente usando el Teorema de Bayes y compara con el resultado del código.",
+    "text": "6.8 Ejercicios",
     "crumbs": [
       "Unidad II. Métodos Probabilísticos de Predicción",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Formulación probabilista</span>"
@@ -778,110 +756,954 @@
   {
     "objectID": "02-unidad2/02-teorema-bayes.html",
     "href": "02-unidad2/02-teorema-bayes.html",
-    "title": "7  02-teorema-bayes",
+    "title": "7  Teorema de Bayes",
     "section": "",
-    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "text": "7.1 ¿Qué es el Teorema de Bayes?\nEl Teorema de Bayes es una fórmula fundamental de la probabilidad que permite actualizar nuestras creencias sobre un evento a la luz de nueva evidencia. Es la base de la inferencia bayesiana y de muchos sistemas predictivos.\n\\[P(A | B) = \\frac{P(B | A) \\cdot P(A)}{P(B)}\\]\nDonde: - \\(P(A | B)\\) es la probabilidad posterior: lo que creemos sobre \\(A\\) después de observar \\(B\\) - \\(P(B | A)\\) es la verosimilitud: la probabilidad de observar \\(B\\) si \\(A\\) es cierto - \\(P(A)\\) es la probabilidad previa: lo que creemos sobre \\(A\\) antes de observar \\(B\\) - \\(P(B)\\) es la evidencia: la probabilidad de observar \\(B\\)",
     "crumbs": [
       "Unidad II. Métodos Probabilísticos de Predicción",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>02-teorema-bayes</span>"
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Teorema de Bayes</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/02-teorema-bayes.html#qué-es-el-teorema-de-bayes",
+    "href": "02-unidad2/02-teorema-bayes.html#qué-es-el-teorema-de-bayes",
+    "title": "7  Teorema de Bayes",
+    "section": "",
+    "text": "NotaIntuición\n\n\n\nPiensa en el Teorema de Bayes como una “máquina de actualizar creencias”. Tienes una creencia inicial (prior), observas nueva evidencia (verosimilitud), y actualizas tu creencia (posterior). Es la forma matemática de aprender de la experiencia.",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Teorema de Bayes</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/02-teorema-bayes.html#ejemplo-clásico-diagnóstico-médico",
+    "href": "02-unidad2/02-teorema-bayes.html#ejemplo-clásico-diagnóstico-médico",
+    "title": "7  Teorema de Bayes",
+    "section": "7.2 Ejemplo clásico: diagnóstico médico",
+    "text": "7.2 Ejemplo clásico: diagnóstico médico\nSupongamos que: - \\(D\\): el paciente tiene una enfermedad (prevalencia \\(P(D) = 0.01\\)) - \\(T\\): la prueba da positivo (sensibilidad \\(P(T | D) = 0.95\\), especificidad \\(P(T^c | D^c) = 0.90\\))\n\n\nCódigo\n# Parámetros\np_D &lt;- 0.01           # prevalencia\np_T_dado_D &lt;- 0.95    # sensibilidad\np_Tc_dado_Dc &lt;- 0.90  # especificidad\n\n# Probabilidad de falso positivo\np_T_dado_Dc &lt;- 1 - p_Tc_dado_Dc\n\n# Probabilidad de positivo (evidencia)\np_T &lt;- p_T_dado_D * p_D + p_T_dado_Dc * (1 - p_D)\n\n# Probabilidad posterior: P(D | T)\np_D_dado_T &lt;- (p_T_dado_D * p_D) / p_T\n\ncat(\"P(D) =\", p_D, \"\\n\")\n\n\nP(D) = 0.01 \n\n\nCódigo\ncat(\"P(T | D) =\", p_T_dado_D, \"\\n\")\n\n\nP(T | D) = 0.95 \n\n\nCódigo\ncat(\"P(T | D^c) =\", p_T_dado_Dc, \"\\n\")\n\n\nP(T | D^c) = 0.1 \n\n\nCódigo\ncat(\"P(T) =\", p_T, \"\\n\")\n\n\nP(T) = 0.1085 \n\n\nCódigo\ncat(\"\\nP(D | T) =\", p_D_dado_T, \"\\n\")\n\n\n\nP(D | T) = 0.0875576 \n\n\n\n7.2.1 Interpretación del resultado\nAunque la prueba tiene una sensibilidad del 95%, la probabilidad de tener la enfermedad dado un resultado positivo es solo 8.76%. Esto se debe a que la enfermedad es muy rara (1% de prevalencia), y los falsos positivos (10% de los sanos) son más numerosos que los verdaderos positivos.\n\n\n7.2.2 Visualización del Teorema de Bayes\n\n\n\nÁrbol de probabilidad para el diagnóstico médico",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Teorema de Bayes</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/02-teorema-bayes.html#formulación-general-del-teorema-de-bayes",
+    "href": "02-unidad2/02-teorema-bayes.html#formulación-general-del-teorema-de-bayes",
+    "title": "7  Teorema de Bayes",
+    "section": "7.3 Formulación general del Teorema de Bayes",
+    "text": "7.3 Formulación general del Teorema de Bayes\nPara un conjunto de hipótesis mutuamente excluyentes \\(H_1, H_2, \\dots, H_n\\) que cubren todo el espacio muestral:\n\\[P(H_i | E) = \\frac{P(E | H_i) \\cdot P(H_i)}{\\sum_{j=1}^n P(E | H_j) \\cdot P(H_j)}\\]\nDonde \\(E\\) es la evidencia observada.\n\n7.3.1 Ejemplo con código\n\n\nCódigo\n# Tres hipótesis: H1, H2, H3 con priors\npriors &lt;- c(0.2, 0.5, 0.3)\n\n# Verosimilitudes: P(E | H_i)\nverosimilitudes &lt;- c(0.8, 0.4, 0.1)\n\n# Evidencia total\nevidencia &lt;- sum(priors * verosimilitudes)\n\n# Posteriores\nposteriores &lt;- (priors * verosimilitudes) / evidencia\n\ncat(\"Priors:        \", priors, \"\\n\")\n\n\nPriors:         0.2 0.5 0.3 \n\n\nCódigo\ncat(\"Verosimilitudes:\", verosimilitudes, \"\\n\")\n\n\nVerosimilitudes: 0.8 0.4 0.1 \n\n\nCódigo\ncat(\"Evidencia:     \", evidencia, \"\\n\")\n\n\nEvidencia:      0.39 \n\n\nCódigo\ncat(\"Posteriores:   \", posteriores, \"\\n\")\n\n\nPosteriores:    0.4102564 0.5128205 0.07692308 \n\n\nCódigo\n# Visualización\npar(mfrow = c(1, 2))\nbarplot(priors, names.arg = c(\"H1\", \"H2\", \"H3\"),\n        main = \"Priors\", ylab = \"Probabilidad\", col = \"steelblue\")\nbarplot(posteriores, names.arg = c(\"H1\", \"H2\", \"H3\"),\n        main = \"Posteriores\", ylab = \"Probabilidad\", col = \"coral\")\n\n\n\n\n\n\n\n\nFigura 7.1: Teorema de Bayes con múltiples hipótesis",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Teorema de Bayes</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/02-teorema-bayes.html#aplicaciones-del-teorema-de-bayes",
+    "href": "02-unidad2/02-teorema-bayes.html#aplicaciones-del-teorema-de-bayes",
+    "title": "7  Teorema de Bayes",
+    "section": "7.4 Aplicaciones del Teorema de Bayes",
+    "text": "7.4 Aplicaciones del Teorema de Bayes\n\n7.4.1 Filtros de spam\nUn filtro de spam utiliza el Teorema de Bayes para calcular la probabilidad de que un correo sea spam dado que contiene ciertas palabras.\n\n\nCódigo\n# P(spam) = 0.3\n# P(\"gratis\" | spam) = 0.8\n# P(\"gratis\" | no spam) = 0.1\n\np_spam &lt;- 0.3\np_gratis_dado_spam &lt;- 0.8\np_gratis_dado_no_spam &lt;- 0.1\n\n# Evidencia\np_gratis &lt;- p_gratis_dado_spam * p_spam + p_gratis_dado_no_spam * (1 - p_spam)\n\n# Posterior\np_spam_dado_gratis &lt;- (p_gratis_dado_spam * p_spam) / p_gratis\n\ncat(\"P(spam) =\", p_spam, \"\\n\")\n\n\nP(spam) = 0.3 \n\n\nCódigo\ncat(\"P(gratis | spam) =\", p_gratis_dado_spam, \"\\n\")\n\n\nP(gratis | spam) = 0.8 \n\n\nCódigo\ncat(\"P(gratis | no spam) =\", p_gratis_dado_no_spam, \"\\n\")\n\n\nP(gratis | no spam) = 0.1 \n\n\nCódigo\ncat(\"P(gratis) =\", p_gratis, \"\\n\")\n\n\nP(gratis) = 0.31 \n\n\nCódigo\ncat(\"\\nP(spam | gratis) =\", p_spam_dado_gratis, \"\\n\")\n\n\n\nP(spam | gratis) = 0.7741935 \n\n\n\n\n7.4.2 Actualización secuencial de creencias\nEl Teorema de Bayes se puede aplicar de forma secuencial: cada nueva evidencia actualiza la creencia anterior.\n\n\nCódigo\n# Creencia inicial\np &lt;- 0.5\n\n# Secuencia de evidencias\nevidencias &lt;- c(0.8, 0.7, 0.9, 0.6, 0.85)\n\n# Actualización secuencial\nposteriores &lt;- numeric(length(evidencias))\nfor (i in seq_along(evidencias)) {\n  p &lt;- (evidencias[i] * p) / (evidencias[i] * p + (1 - evidencias[i]) * (1 - p))\n  posteriores[i] &lt;- p\n}\n\nplot(1:length(evidencias), posteriores, type = \"b\", pch = 19,\n     col = \"steelblue\", ylim = c(0, 1),\n     main = \"Actualización secuencial de creencias\",\n     xlab = \"Evidencia\", ylab = \"Probabilidad posterior\")\nabline(h = 0.5, col = \"red\", lty = 2)\n\n\n\n\n\n\n\n\nFigura 7.2: Actualización secuencial de creencias con Teorema de Bayes",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Teorema de Bayes</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/02-teorema-bayes.html#redes-bayesianas-introducción",
+    "href": "02-unidad2/02-teorema-bayes.html#redes-bayesianas-introducción",
+    "title": "7  Teorema de Bayes",
+    "section": "7.5 Redes bayesianas: introducción",
+    "text": "7.5 Redes bayesianas: introducción\nUna red bayesiana es un grafo dirigido acíclico (DAG) que representa las dependencias condicionales entre un conjunto de variables. Cada nodo es una variable, y cada arco representa una dependencia probabilística.\n\n7.5.1 Componentes de una red bayesiana\n\nNodos: variables aleatorias\nArcos dirigidos: dependencias condicionales\nTablas de probabilidad condicional (CPT): para cada nodo, la probabilidad de sus valores dado el valor de sus padres\n\n\n\n7.5.2 Ejemplo: red bayesiana simple\n\n\n\nRed bayesiana simple: lluvia, aspersor y pasto mojado\n\n\n\n\n7.5.3 Interpretación\n\nLluvia y Aspersor son variables independientes (no hay arco entre ellas)\nPasto mojado depende de ambas: \\(P(\\text{Pasto mojado} | \\text{Lluvia}, \\text{Aspersor})\\)\n\n\n\n7.5.4 Ejemplo con código\n\n\nCódigo\n# Probabilidades\np_lluvia &lt;- 0.2\np_aspersor &lt;- 0.1\n\n# P(pasto mojado | lluvia, aspersor)\np_mojado &lt;- function(lluvia, aspersor) {\n  if (lluvia & aspersor) return(0.99)\n  if (lluvia & !aspersor) return(0.8)\n  if (!lluvia & aspersor) return(0.9)\n  return(0.01)\n}\n\n# Simulación\nset.seed(42)\nn &lt;- 10000\nlluvia &lt;- rbinom(n, 1, p_lluvia)\naspersor &lt;- rbinom(n, 1, p_aspersor)\n\npasto &lt;- numeric(n)\nfor (i in 1:n) {\n  pasto[i] &lt;- rbinom(1, 1, p_mojado(lluvia[i], aspersor[i]))\n}\n\ncat(\"P(pasto mojado) =\", mean(pasto), \"\\n\")\n\n\nP(pasto mojado) = 0.2389 \n\n\nCódigo\ncat(\"P(pasto mojado | lluvia) =\", mean(pasto[lluvia == 1]), \"\\n\")\n\n\nP(pasto mojado | lluvia) = 0.8163163 \n\n\nCódigo\ncat(\"P(pasto mojado | aspersor) =\", mean(pasto[aspersor == 1]), \"\\n\")\n\n\nP(pasto mojado | aspersor) = 0.9074074 \n\n\nCódigo\ncat(\"P(pasto mojado | lluvia y aspersor) =\", mean(pasto[lluvia == 1 & aspersor == 1]), \"\\n\")\n\n\nP(pasto mojado | lluvia y aspersor) = 1",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Teorema de Bayes</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/02-teorema-bayes.html#resumen",
+    "href": "02-unidad2/02-teorema-bayes.html#resumen",
+    "title": "7  Teorema de Bayes",
+    "section": "7.6 Resumen",
+    "text": "7.6 Resumen\n\n\n\n\n\n\n\nConcepto\nFórmula / Definición\n\n\n\n\nTeorema de Bayes\n\\(P(A | B) = \\frac{P(B | A) \\cdot P(A)}{P(B)}\\)\n\n\nProbabilidad posterior\n\\(P(A | B)\\): lo que creemos después de observar \\(B\\)\n\n\nVerosimilitud\n\\(P(B | A)\\): probabilidad de observar \\(B\\) si \\(A\\) es cierto\n\n\nPrior\n\\(P(A)\\): lo que creemos antes de observar \\(B\\)\n\n\nEvidencia\n\\(P(B)\\): probabilidad de observar \\(B\\)",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Teorema de Bayes</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/02-teorema-bayes.html#ejercicios",
+    "href": "02-unidad2/02-teorema-bayes.html#ejercicios",
+    "title": "7  Teorema de Bayes",
+    "section": "7.7 Ejercicios",
+    "text": "7.7 Ejercicios",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Teorema de Bayes</span>"
     ]
   },
   {
     "objectID": "02-unidad2/03-redes-bayesianas.html",
     "href": "02-unidad2/03-redes-bayesianas.html",
-    "title": "8  03-redes-bayesianas",
+    "title": "8  Redes bayesianas",
     "section": "",
-    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "text": "8.1 ¿Qué es una red bayesiana?\nUna red bayesiana es un modelo probabilístico gráfico que representa un conjunto de variables aleatorias y sus dependencias condicionales mediante un grafo dirigido acíclico (DAG). Cada nodo representa una variable, y cada arco representa una dependencia probabilística.",
     "crumbs": [
       "Unidad II. Métodos Probabilísticos de Predicción",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>03-redes-bayesianas</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/03-redes-bayesianas.html#qué-es-una-red-bayesiana",
+    "href": "02-unidad2/03-redes-bayesianas.html#qué-es-una-red-bayesiana",
+    "title": "8  Redes bayesianas",
+    "section": "",
+    "text": "NotaIntuición\n\n\n\nPiensa en una red bayesiana como un “mapa de causas y efectos”. Si sabes que llovió, puedes inferir que el pasto está mojado. Si sabes que el aspersor se encendió, también puedes inferir que el pasto está mojado. La red captura estas relaciones de una forma compacta y permite razonar sobre ellas.",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/03-redes-bayesianas.html#representación-gráfica",
+    "href": "02-unidad2/03-redes-bayesianas.html#representación-gráfica",
+    "title": "8  Redes bayesianas",
+    "section": "8.2 Representación gráfica",
+    "text": "8.2 Representación gráfica\n\n8.2.1 Componentes de una red bayesiana\n\nNodos: variables aleatorias (discretas o continuas)\nArcos dirigidos: dependencias condicionales entre variables\nTablas de probabilidad condicional (CPT): para cada nodo, la distribución de probabilidad dado el valor de sus padres\n\n\n\n8.2.2 Propiedades del grafo\n\nAciclicidad: no hay ciclos dirigidos\nD-separación: dos nodos son independientes dado un conjunto de nodos observados si todos los caminos entre ellos están bloqueados\nMarkov blanket: el conjunto de padres, hijos y padres de los hijos de un nodo\n\n\n\n8.2.3 Ejemplo: red bayesiana simple\n\n\n\nRed bayesiana: lluvia, aspersor y pasto mojado\n\n\nEn esta red: - Lluvia y Aspersor son variables independientes (no hay arco entre ellas) - Pasto mojado depende de ambas: \\(P(\\text{Pasto mojado} | \\text{Lluvia}, \\text{Aspersor})\\)",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/03-redes-bayesianas.html#método-general-de-inferencia",
+    "href": "02-unidad2/03-redes-bayesianas.html#método-general-de-inferencia",
+    "title": "8  Redes bayesianas",
+    "section": "8.3 Método general de inferencia",
+    "text": "8.3 Método general de inferencia\nLa inferencia en una red bayesiana consiste en calcular la probabilidad de una variable (o conjunto de variables) dado un conjunto de evidencias observadas.\n\n8.3.1 Tipos de inferencia\n\n\n\n\n\n\n\n\nTipo\nDescripción\nEjemplo\n\n\n\n\nDiagnóstica\nDe efectos a causas\nPasto mojado → ¿llovió?\n\n\nPredictiva\nDe causas a efectos\nLluvia → ¿pasto mojado?\n\n\nIntercausal\nEntre causas de un efecto\nPasto mojado → ¿lluvia o aspersor?\n\n\nMixta\nCombinación de las anteriores\nMúltiples evidencias\n\n\n\n\n\n8.3.2 Ejemplo con código\n\n\nCódigo\n# Probabilidades\np_lluvia &lt;- 0.2\np_aspersor &lt;- 0.1\n\n# P(pasto mojado | lluvia, aspersor)\np_mojado &lt;- function(lluvia, aspersor) {\n  if (lluvia & aspersor) return(0.99)\n  if (lluvia & !aspersor) return(0.8)\n  if (!lluvia & aspersor) return(0.9)\n  return(0.01)\n}\n\n# Simulación\nset.seed(42)\nn &lt;- 10000\nlluvia &lt;- rbinom(n, 1, p_lluvia)\naspersor &lt;- rbinom(n, 1, p_aspersor)\n\npasto &lt;- numeric(n)\nfor (i in 1:n) {\n  pasto[i] &lt;- rbinom(1, 1, p_mojado(lluvia[i], aspersor[i]))\n}\n\n# Inferencia diagnóstica: P(lluvia | pasto mojado)\np_lluvia_dado_mojado &lt;- mean(lluvia[pasto == 1])\ncat(\"P(lluvia | pasto mojado) =\", p_lluvia_dado_mojado, \"\\n\")\n\n\nP(lluvia | pasto mojado) = 0.6827124 \n\n\nCódigo\n# Inferencia predictiva: P(pasto mojado | lluvia)\np_mojado_dado_lluvia &lt;- mean(pasto[lluvia == 1])\ncat(\"P(pasto mojado | lluvia) =\", p_mojado_dado_lluvia, \"\\n\")\n\n\nP(pasto mojado | lluvia) = 0.8163163 \n\n\nCódigo\n# Inferencia intercausal: P(lluvia | pasto mojado, aspersor)\np_lluvia_dado_mojado_aspersor &lt;- mean(lluvia[pasto == 1 & aspersor == 1])\ncat(\"P(lluvia | pasto mojado, aspersor) =\", p_lluvia_dado_mojado_aspersor, \"\\n\")\n\n\nP(lluvia | pasto mojado, aspersor) = 0.2188209",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/03-redes-bayesianas.html#tipos-de-redes-bayesianas",
+    "href": "02-unidad2/03-redes-bayesianas.html#tipos-de-redes-bayesianas",
+    "title": "8  Redes bayesianas",
+    "section": "8.4 Tipos de redes bayesianas",
+    "text": "8.4 Tipos de redes bayesianas\n\n8.4.1 Naive Bayes\nEl Naive Bayes es una red bayesiana con una estructura muy simple: una variable de clase (la variable objetivo) y múltiples variables de características que son condicionalmente independientes dado la clase.\n\n\n\nEstructura de un clasificador Naive Bayes\n\n\nLa suposición de independencia condicional simplifica el cálculo:\n\\[P(C | X_1, \\dots, X_n) \\propto P(C) \\prod_{i=1}^n P(X_i | C)\\]\n\n\nCódigo\n# Datos de entrenamiento\nfrutas &lt;- data.frame(\n  color = c(\"rojo\", \"rojo\", \"amarillo\", \"amarillo\", \"rojo\", \"amarillo\"),\n  forma = c(\"redonda\", \"redonda\", \"redonda\", \"alargada\", \"alargada\", \"redonda\"),\n  sabor = c(\"dulce\", \"dulce\", \"dulce\", \"dulce\", \"acido\", \"dulce\"),\n  clase = c(\"manzana\", \"manzana\", \"platano\", \"platano\", \"manzana\", \"platano\")\n)\n\n# Probabilidades\np_manzana &lt;- mean(frutas$clase == \"manzana\")\np_platano &lt;- mean(frutas$clase == \"platano\")\n\ncat(\"P(manzana) =\", p_manzana, \"\\n\")\n\n\nP(manzana) = 0.5 \n\n\nCódigo\ncat(\"P(platano) =\", p_platano, \"\\n\")\n\n\nP(platano) = 0.5 \n\n\nCódigo\n# Naive Bayes para un nuevo caso: rojo, redonda, dulce\np_rojo_manzana &lt;- mean(frutas$color[frutas$clase == \"manzana\"] == \"rojo\")\np_redonda_manzana &lt;- mean(frutas$forma[frutas$clase == \"manzana\"] == \"redonda\")\np_dulce_manzana &lt;- mean(frutas$sabor[frutas$clase == \"manzana\"] == \"dulce\")\n\np_rojo_platano &lt;- mean(frutas$color[frutas$clase == \"platano\"] == \"rojo\")\np_redonda_platano &lt;- mean(frutas$forma[frutas$clase == \"platano\"] == \"redonda\")\np_dulce_platano &lt;- mean(frutas$sabor[frutas$clase == \"platano\"] == \"dulce\")\n\nscore_manzana &lt;- p_manzana * p_rojo_manzana * p_redonda_manzana * p_dulce_manzana\nscore_platano &lt;- p_platano * p_rojo_platano * p_redonda_platano * p_dulce_platano\n\ncat(\"\\nScore manzana =\", score_manzana, \"\\n\")\n\n\n\nScore manzana = 0.2222222 \n\n\nCódigo\ncat(\"Score platano =\", score_platano, \"\\n\")\n\n\nScore platano = 0 \n\n\nCódigo\ncat(\"Predicción:\", ifelse(score_manzana &gt; score_platano, \"manzana\", \"platano\"), \"\\n\")\n\n\nPredicción: manzana \n\n\n\n\n8.4.2 Redes bayesianas dinámicas\nLas redes bayesianas dinámicas (DBN) modelan sistemas que evolucionan en el tiempo. Son una extensión de las redes bayesianas que incluye variables en diferentes instantes de tiempo.\n\n\n\nRed bayesiana dinámica con dos instantes de tiempo\n\n\n\n\n8.4.3 Redes bayesianas gaussianas\nLas redes bayesianas gaussianas (GBN) son un tipo de red bayesiana donde las variables son continuas y siguen distribuciones normales. Cada variable es una función lineal de sus padres más un ruido gaussiano.\n\\[X_i = \\sum_{j \\in \\text{padres}(i)} \\beta_{ij} X_j + \\epsilon_i, \\quad \\epsilon_i \\sim \\mathcal{N}(0, \\sigma_i^2)\\]\n\n\nCódigo\nset.seed(42)\nn &lt;- 1000\n\n# X1 ~ N(0, 1)\nx1 &lt;- rnorm(n, 0, 1)\n\n# X2 = 0.7 * X1 + ruido\nx2 &lt;- 0.7 * x1 + rnorm(n, 0, 0.5)\n\n# X3 = 0.5 * X1 + 0.3 * X2 + ruido\nx3 &lt;- 0.5 * x1 + 0.3 * x2 + rnorm(n, 0, 0.5)\n\n# Matriz de correlación\ndatos &lt;- data.frame(x1 = x1, x2 = x2, x3 = x3)\ncat(\"Matriz de correlación:\\n\")\n\n\nMatriz de correlación:\n\n\nCódigo\nprint(round(cor(datos), 3))\n\n\n      x1    x2    x3\nx1 1.000 0.820 0.797\nx2 0.820 1.000 0.743\nx3 0.797 0.743 1.000\n\n\nCódigo\n# Visualización\npairs(datos, main = \"Red bayesiana gaussiana\")\n\n\n\n\n\n\n\n\nFigura 8.1: Red bayesiana gaussiana: ejemplo con tres variables",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/03-redes-bayesianas.html#cadenas-de-markov",
+    "href": "02-unidad2/03-redes-bayesianas.html#cadenas-de-markov",
+    "title": "8  Redes bayesianas",
+    "section": "8.5 Cadenas de Markov",
+    "text": "8.5 Cadenas de Markov\nUna cadena de Markov es un caso especial de red bayesiana donde las variables forman una secuencia temporal y cada variable depende solo de la anterior (propiedad de Markov).\n\\[P(X_t | X_{t-1}, \\dots, X_1) = P(X_t | X_{t-1})\\]\n\n\n\nCadena de Markov de primer orden\n\n\n\n8.5.1 Ejemplo con código\n\n\nCódigo\n# Matriz de transición: soleado -&gt; {soleado, nublado, lluvioso}\nP &lt;- matrix(c(\n  0.7, 0.2, 0.1,\n  0.3, 0.4, 0.3,\n  0.2, 0.3, 0.5\n), nrow = 3, byrow = TRUE)\n\nrownames(P) &lt;- c(\"soleado\", \"nublado\", \"lluvioso\")\ncolnames(P) &lt;- c(\"soleado\", \"nublado\", \"lluvioso\")\n\ncat(\"Matriz de transición:\\n\")\n\n\nMatriz de transición:\n\n\nCódigo\nprint(P)\n\n\n         soleado nublado lluvioso\nsoleado      0.7     0.2      0.1\nnublado      0.3     0.4      0.3\nlluvioso     0.2     0.3      0.5\n\n\nCódigo\n# Simulación de la cadena\nset.seed(42)\nn &lt;- 100\nestados &lt;- character(n)\nestados[1] &lt;- \"soleado\"\n\nfor (i in 2:n) {\n  estados[i] &lt;- sample(colnames(P), 1, prob = P[estados[i-1], ])\n}\n\n# Frecuencias\nbarplot(table(estados) / n, main = \"Distribución estacionaria\",\n        ylab = \"Frecuencia relativa\", col = c(\"steelblue\", \"coral\", \"gray\"))\n\n\n\n\n\n\n\n\nFigura 8.2: Cadena de Markov: modelo del clima",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/03-redes-bayesianas.html#resumen",
+    "href": "02-unidad2/03-redes-bayesianas.html#resumen",
+    "title": "8  Redes bayesianas",
+    "section": "8.6 Resumen",
+    "text": "8.6 Resumen\n\n\n\n\n\n\n\n\nTipo de red bayesiana\nCaracterística\nUso típico\n\n\n\n\nNaive Bayes\nIndependencia condicional dado la clase\nClasificación\n\n\nDinámica (DBN)\nVariables en el tiempo\nSeries temporales\n\n\nGaussiana (GBN)\nVariables continuas, relaciones lineales\nModelado continuo\n\n\nCadena de Markov\nDependencia solo del estado anterior\nProcesos secuenciales",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/03-redes-bayesianas.html#ejercicios",
+    "href": "02-unidad2/03-redes-bayesianas.html#ejercicios",
+    "title": "8  Redes bayesianas",
+    "section": "8.7 Ejercicios",
+    "text": "8.7 Ejercicios",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Redes bayesianas</span>"
     ]
   },
   {
     "objectID": "02-unidad2/04-inferencia-redes-bayesianas.html",
     "href": "02-unidad2/04-inferencia-redes-bayesianas.html",
-    "title": "9  04-inferencia-redes-bayesianas",
+    "title": "9  Inferencia en redes bayesianas",
     "section": "",
-    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "text": "9.1 ¿Qué es la inferencia en redes bayesianas?\nLa inferencia en una red bayesiana es el proceso de calcular la probabilidad de una variable (o conjunto de variables) dado un conjunto de evidencias observadas. Es el paso crucial que permite usar la red para hacer predicciones, diagnóstico o toma de decisiones.",
     "crumbs": [
       "Unidad II. Métodos Probabilísticos de Predicción",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>04-inferencia-redes-bayesianas</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Inferencia en redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/04-inferencia-redes-bayesianas.html#qué-es-la-inferencia-en-redes-bayesianas",
+    "href": "02-unidad2/04-inferencia-redes-bayesianas.html#qué-es-la-inferencia-en-redes-bayesianas",
+    "title": "9  Inferencia en redes bayesianas",
+    "section": "",
+    "text": "NotaIntuición\n\n\n\nPiensa en una red bayesiana como un “mapa de conocimiento”. La inferencia es el proceso de “consultar el mapa”: dada la información que tienes (evidencias), ¿qué puedes concluir sobre las variables que te interesan? Por ejemplo, si observas que el pasto está mojado, ¿cuál es la probabilidad de que haya llovido?",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Inferencia en redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/04-inferencia-redes-bayesianas.html#complejidad-de-la-inferencia",
+    "href": "02-unidad2/04-inferencia-redes-bayesianas.html#complejidad-de-la-inferencia",
+    "title": "9  Inferencia en redes bayesianas",
+    "section": "9.2 Complejidad de la inferencia",
+    "text": "9.2 Complejidad de la inferencia\nLa inferencia exacta en redes bayesianas es NP-hard en general. Para redes con estructura de árbol, la inferencia exacta es eficiente (O(n)). Para redes con ciclos, la inferencia exacta puede ser intratable, y se recurre a métodos aproximados.\n\n\n\nTipo de red\nInferencia exacta\nInferencia aproximada\n\n\n\n\nÁrbol\nEficiente (Belief Propagation)\nNo necesaria\n\n\nPoliárbol\nEficiente\nNo necesaria\n\n\nRed general\nIntratable en general\nNecesaria",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Inferencia en redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/04-inferencia-redes-bayesianas.html#belief-propagation-bp",
+    "href": "02-unidad2/04-inferencia-redes-bayesianas.html#belief-propagation-bp",
+    "title": "9  Inferencia en redes bayesianas",
+    "section": "9.3 Belief Propagation (BP)",
+    "text": "9.3 Belief Propagation (BP)\nBelief Propagation (también conocido como paso de mensajes) es un algoritmo de inferencia exacta para redes con estructura de árbol. Propaga mensajes entre nodos para calcular las marginales.\n\n9.3.1 Principio\nCada nodo envía mensajes a sus vecinos. El mensaje de un nodo \\(i\\) a un nodo \\(j\\) contiene información sobre las creencias de \\(i\\) excluyendo la influencia de \\(j\\).\n\\[m_{i \\to j}(x_j) = \\sum_{x_i} \\phi_i(x_i) \\psi_{ij}(x_i, x_j) \\prod_{k \\in N(i) \\setminus j} m_{k \\to i}(x_i)\\]\n\n\n9.3.2 Ejemplo con código\n\n\nCódigo\n# Red simple: A -&gt; B -&gt; C\n# P(A) = 0.3\n# P(B | A) = [0.8, 0.2; 0.1, 0.9]  (filas: A=0, A=1; columnas: B=0, B=1)\n# P(C | B) = [0.7, 0.3; 0.2, 0.8]\n\np_A &lt;- c(0.7, 0.3)\np_B_dado_A &lt;- matrix(c(0.8, 0.2, 0.1, 0.9), nrow = 2, byrow = TRUE)\np_C_dado_B &lt;- matrix(c(0.7, 0.3, 0.2, 0.8), nrow = 2, byrow = TRUE)\n\n# Marginal de B (sin evidencia)\np_B &lt;- p_B_dado_A %*% p_A\ncat(\"P(B) =\", p_B, \"\\n\")\n\n\nP(B) = 0.62 0.34 \n\n\nCódigo\n# Marginal de B dado C = 1 (observamos C = 1)\np_C_dado_B_1 &lt;- p_C_dado_B[, 2]\n# P(B | C=1) ∝ P(C=1 | B) * P(B)\np_B_dado_C1 &lt;- p_C_dado_B_1 * p_B\np_B_dado_C1 &lt;- p_B_dado_C1 / sum(p_B_dado_C1)\ncat(\"P(B | C=1) =\", p_B_dado_C1, \"\\n\")\n\n\nP(B | C=1) = 0.4061135 0.5938865",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Inferencia en redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/04-inferencia-redes-bayesianas.html#loopy-belief-propagation-loopy-bp",
+    "href": "02-unidad2/04-inferencia-redes-bayesianas.html#loopy-belief-propagation-loopy-bp",
+    "title": "9  Inferencia en redes bayesianas",
+    "section": "9.4 Loopy Belief Propagation (Loopy BP)",
+    "text": "9.4 Loopy Belief Propagation (Loopy BP)\nLoopy Belief Propagation es una extensión de Belief Propagation para redes con ciclos. Aunque no garantiza convergencia ni exactitud, en la práctica funciona bien en muchas aplicaciones.\n\n9.4.1 Principio\nSe aplica el mismo algoritmo de paso de mensajes, pero en redes con ciclos los mensajes pueden circular indefinidamente. Se itera hasta que los mensajes convergen o se alcanza un número máximo de iteraciones.\n\n\n\nRed bayesiana con ciclo para Loopy Belief Propagation\n\n\n\n\nCódigo\n# Red con ciclo: A -&gt; B -&gt; C -&gt; A\n# Simulación de Loopy BP con iteraciones\n\n# Inicialización\nm_AB &lt;- c(0.5, 0.5)\nm_BC &lt;- c(0.5, 0.5)\nm_CA &lt;- c(0.5, 0.5)\n\n# Matrices de transición\nP_B_dado_A &lt;- matrix(c(0.8, 0.2, 0.1, 0.9), nrow = 2, byrow = TRUE)\nP_C_dado_B &lt;- matrix(c(0.7, 0.3, 0.2, 0.8), nrow = 2, byrow = TRUE)\nP_A_dado_C &lt;- matrix(c(0.6, 0.4, 0.3, 0.7), nrow = 2, byrow = TRUE)\n\n# Iteraciones\nfor (iter in 1:10) {\n  # Mensaje A -&gt; B\n  m_AB_new &lt;- P_B_dado_A %*% m_CA\n  m_AB_new &lt;- m_AB_new / sum(m_AB_new)\n\n  # Mensaje B -&gt; C\n  m_BC_new &lt;- P_C_dado_B %*% m_AB_new\n  m_BC_new &lt;- m_BC_new / sum(m_BC_new)\n\n  # Mensaje C -&gt; A\n  m_CA_new &lt;- P_A_dado_C %*% m_BC_new\n  m_CA_new &lt;- m_CA_new / sum(m_CA_new)\n\n  m_AB &lt;- m_AB_new\n  m_BC &lt;- m_BC_new\n  m_CA &lt;- m_CA_new\n}\n\ncat(\"Mensaje A -&gt; B después de 10 iteraciones:\", m_AB, \"\\n\")\n\n\nMensaje A -&gt; B después de 10 iteraciones: 0.5 0.5 \n\n\nCódigo\ncat(\"Mensaje B -&gt; C después de 10 iteraciones:\", m_BC, \"\\n\")\n\n\nMensaje B -&gt; C después de 10 iteraciones: 0.5 0.5 \n\n\nCódigo\ncat(\"Mensaje C -&gt; A después de 10 iteraciones:\", m_CA, \"\\n\")\n\n\nMensaje C -&gt; A después de 10 iteraciones: 0.5 0.5",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Inferencia en redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/04-inferencia-redes-bayesianas.html#gibbs-sampling",
+    "href": "02-unidad2/04-inferencia-redes-bayesianas.html#gibbs-sampling",
+    "title": "9  Inferencia en redes bayesianas",
+    "section": "9.5 Gibbs Sampling",
+    "text": "9.5 Gibbs Sampling\nGibbs Sampling es un método de inferencia aproximada basado en cadenas de Markov. Se muestrea iterativamente cada variable dado el valor actual de las demás, y se usa la frecuencia de las muestras para aproximar la distribución posterior.\n\n9.5.1 Principio\n\nInicializar todas las variables con valores arbitrarios\nPara cada variable \\(X_i\\), muestrear un nuevo valor dado el valor actual de las demás variables\nRepetir hasta convergencia\nUsar las muestras para aproximar la distribución\n\n\n\nCódigo\n# Red simple: A -&gt; B -&gt; C\n# P(A) = 0.3\n# P(B | A) = [0.8, 0.2; 0.1, 0.9]\n# P(C | B) = [0.7, 0.3; 0.2, 0.8]\n\np_A &lt;- c(0.7, 0.3)\np_B_dado_A &lt;- matrix(c(0.8, 0.2, 0.1, 0.9), nrow = 2, byrow = TRUE)\np_C_dado_B &lt;- matrix(c(0.7, 0.3, 0.2, 0.8), nrow = 2, byrow = TRUE)\n\n# Gibbs Sampling\nset.seed(42)\nn_iter &lt;- 10000\nA &lt;- numeric(n_iter)\nB &lt;- numeric(n_iter)\nC &lt;- numeric(n_iter)\n\n# Inicialización\nA[1] &lt;- 0; B[1] &lt;- 0; C[1] &lt;- 1  # Observamos C = 1\n\n# Iteraciones\nfor (i in 2:n_iter) {\n  # Muestrear A | B\n  p_A_dado_B &lt;- p_B_dado_A[, B[i-1] + 1] * p_A\n  p_A_dado_B &lt;- p_A_dado_B / sum(p_A_dado_B)\n  A[i] &lt;- sample(0:1, 1, prob = p_A_dado_B)\n\n  # Muestrear B | A, C\n  p_B_dado_A_C &lt;- p_B_dado_A[A[i] + 1, ] * p_C_dado_B[, C[i-1] + 1]\n  p_B_dado_A_C &lt;- p_B_dado_A_C / sum(p_B_dado_A_C)\n  B[i] &lt;- sample(0:1, 1, prob = p_B_dado_A_C)\n\n  # C está fijo en 1 (evidencia)\n  C[i] &lt;- 1\n}\n\n# Marginal aproximada de B\ncat(\"P(B | C=1) aproximada con Gibbs:\", mean(B), \"\\n\")\n\n\nP(B | C=1) aproximada con Gibbs: 0.6572",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Inferencia en redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/04-inferencia-redes-bayesianas.html#mean-field",
+    "href": "02-unidad2/04-inferencia-redes-bayesianas.html#mean-field",
+    "title": "9  Inferencia en redes bayesianas",
+    "section": "9.6 Mean Field",
+    "text": "9.6 Mean Field\nMean Field es un método de inferencia aproximada que aproxima la distribución posterior por una distribución factorizada (sin dependencias entre variables).\n\n9.6.1 Principio\nSe aproxima \\(P(X | E)\\) por \\(Q(X) = \\prod_i Q_i(X_i)\\), y se optimiza \\(Q\\) para minimizar la divergencia KL entre \\(Q\\) y \\(P\\).\n\n\nCódigo\n# Red simple: A -&gt; B\n# P(A) = 0.3\n# P(B | A) = [0.8, 0.2; 0.1, 0.9]\n# Observamos B = 1\n\np_A &lt;- c(0.7, 0.3)\np_B_dado_A &lt;- matrix(c(0.8, 0.2, 0.1, 0.9), nrow = 2, byrow = TRUE)\n\n# Mean Field: Q(A) se actualiza iterativamente\nq_A &lt;- c(0.5, 0.5)\n\nfor (iter in 1:20) {\n  # Actualizar Q(A) usando la distribución actual de B\n  # En este caso, B está fijo en 1\n  log_q_A &lt;- log(p_A) + log(p_B_dado_A[, 2])\n  q_A_new &lt;- exp(log_q_A - max(log_q_A))\n  q_A_new &lt;- q_A_new / sum(q_A_new)\n  q_A &lt;- q_A_new\n}\n\ncat(\"Q(A) después de Mean Field:\", q_A, \"\\n\")\n\n\nQ(A) después de Mean Field: 0.3414634 0.6585366 \n\n\nCódigo\ncat(\"P(A | B=1) exacta:\", (p_B_dado_A[, 2] * p_A) / sum(p_B_dado_A[, 2] * p_A), \"\\n\")\n\n\nP(A | B=1) exacta: 0.3414634 0.6585366",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Inferencia en redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/04-inferencia-redes-bayesianas.html#structured-mean-field",
+    "href": "02-unidad2/04-inferencia-redes-bayesianas.html#structured-mean-field",
+    "title": "9  Inferencia en redes bayesianas",
+    "section": "9.7 Structured Mean Field",
+    "text": "9.7 Structured Mean Field\nStructured Mean Field es una extensión de Mean Field que permite dependencias entre algunas variables, pero no todas. Se usa cuando la distribución posterior tiene una estructura conocida (por ejemplo, cadenas de Markov).\n\n9.7.1 Principio\nSe aproxima \\(P(X | E)\\) por \\(Q(X) = \\prod_c Q_c(X_c)\\), donde cada \\(X_c\\) es un “cluster” de variables que pueden tener dependencias internas.\n\n\nCódigo\n# Ejemplo conceptual: red con dos clusters\n# Cluster 1: A, B (dependencia interna)\n# Cluster 2: C, D (dependencia interna)\n\n# Simulación de Structured Mean Field\n# (Ejemplo simplificado para ilustrar el concepto)\n\ncat(\"Structured Mean Field permite dependencias dentro de cada cluster.\\n\")\n\n\nStructured Mean Field permite dependencias dentro de cada cluster.\n\n\nCódigo\ncat(\"Cluster 1: A, B\\n\")\n\n\nCluster 1: A, B\n\n\nCódigo\ncat(\"Cluster 2: C, D\\n\")\n\n\nCluster 2: C, D\n\n\nCódigo\ncat(\"La aproximación es Q(A,B) * Q(C,D), no Q(A) * Q(B) * Q(C) * Q(D).\\n\")\n\n\nLa aproximación es Q(A,B) * Q(C,D), no Q(A) * Q(B) * Q(C) * Q(D).",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Inferencia en redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/04-inferencia-redes-bayesianas.html#comparación-de-métodos",
+    "href": "02-unidad2/04-inferencia-redes-bayesianas.html#comparación-de-métodos",
+    "title": "9  Inferencia en redes bayesianas",
+    "section": "9.8 Comparación de métodos",
+    "text": "9.8 Comparación de métodos\n\n\n\n\n\n\n\n\n\n\nMétodo\nTipo\nExactitud\nComplejidad\nUso\n\n\n\n\nBelief Propagation\nExacto (árboles)\nExacto\nO(n)\nRedes en árbol\n\n\nLoopy BP\nAproximado\nBuena en práctica\nO(n * iter)\nRedes con ciclos\n\n\nGibbs Sampling\nAproximado (MCMC)\nConverge a exacto\nO(n * iter)\nRedes generales\n\n\nMean Field\nAproximado (variacional)\nRápido pero menos preciso\nO(n * iter)\nRedes grandes\n\n\nStructured Mean Field\nAproximado (variacional)\nMejor que Mean Field\nO(n * iter)\nRedes con estructura",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Inferencia en redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/04-inferencia-redes-bayesianas.html#ejemplo-integrador-inferencia-en-una-red-bayesiana",
+    "href": "02-unidad2/04-inferencia-redes-bayesianas.html#ejemplo-integrador-inferencia-en-una-red-bayesiana",
+    "title": "9  Inferencia en redes bayesianas",
+    "section": "9.9 Ejemplo integrador: inferencia en una red bayesiana",
+    "text": "9.9 Ejemplo integrador: inferencia en una red bayesiana\n\n\nCódigo\n# Red: A -&gt; B -&gt; C -&gt; D\n# P(A) = 0.3\n# P(B | A) = [0.8, 0.2; 0.1, 0.9]\n# P(C | B) = [0.7, 0.3; 0.2, 0.8]\n# P(D | C) = [0.6, 0.4; 0.3, 0.7]\n# Observamos D = 1\n\np_A &lt;- c(0.7, 0.3)\np_B_dado_A &lt;- matrix(c(0.8, 0.2, 0.1, 0.9), nrow = 2, byrow = TRUE)\np_C_dado_B &lt;- matrix(c(0.7, 0.3, 0.2, 0.8), nrow = 2, byrow = TRUE)\np_D_dado_C &lt;- matrix(c(0.6, 0.4, 0.3, 0.7), nrow = 2, byrow = TRUE)\n\n# Inferencia exacta (enumeración)\np_D1 &lt;- 0\nfor (a in 0:1) {\n  for (b in 0:1) {\n    for (c in 0:1) {\n      p_D1 &lt;- p_D1 + p_A[a+1] * p_B_dado_A[a+1, b+1] * p_C_dado_B[b+1, c+1] * p_D_dado_C[c+1, 2]\n    }\n  }\n}\n\np_A_dado_D1 &lt;- 0\nfor (b in 0:1) {\n  for (c in 0:1) {\n    p_A_dado_D1 &lt;- p_A_dado_D1 + p_A[2] * p_B_dado_A[2, b+1] * p_C_dado_B[b+1, c+1] * p_D_dado_C[c+1, 2]\n  }\n}\np_A_dado_D1 &lt;- p_A_dado_D1 / p_D1\n\ncat(\"P(A=1 | D=1) exacta:\", p_A_dado_D1, \"\\n\")\n\n\nP(A=1 | D=1) exacta: 0.3399819 \n\n\nCódigo\ncat(\"P(D=1):\", p_D1, \"\\n\")\n\n\nP(D=1): 0.5515 \n\n\nCódigo\n# Comparación con Gibbs Sampling\nset.seed(42)\nn_iter &lt;- 10000\nA &lt;- numeric(n_iter)\nB &lt;- numeric(n_iter)\nC &lt;- numeric(n_iter)\n\nA[1] &lt;- 0; B[1] &lt;- 0; C[1] &lt;- 0\n\nfor (i in 2:n_iter) {\n  # Muestrear A | B\n  p_A_dado_B &lt;- p_B_dado_A[, B[i-1] + 1] * p_A\n  p_A_dado_B &lt;- p_A_dado_B / sum(p_A_dado_B)\n  A[i] &lt;- sample(0:1, 1, prob = p_A_dado_B)\n\n  # Muestrear B | A, C\n  p_B_dado_A_C &lt;- p_B_dado_A[A[i] + 1, ] * p_C_dado_B[, C[i-1] + 1]\n  p_B_dado_A_C &lt;- p_B_dado_A_C / sum(p_B_dado_A_C)\n  B[i] &lt;- sample(0:1, 1, prob = p_B_dado_A_C)\n\n  # Muestrear C | B, D\n  p_C_dado_B_D &lt;- p_C_dado_B[B[i] + 1, ] * p_D_dado_C[, 2]\n  p_C_dado_B_D &lt;- p_C_dado_B_D / sum(p_C_dado_B_D)\n  C[i] &lt;- sample(0:1, 1, prob = p_C_dado_B_D)\n}\n\ncat(\"P(A=1 | D=1) aproximada con Gibbs:\", mean(A), \"\\n\")\n\n\nP(A=1 | D=1) aproximada con Gibbs: 0.3337",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Inferencia en redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/04-inferencia-redes-bayesianas.html#resumen",
+    "href": "02-unidad2/04-inferencia-redes-bayesianas.html#resumen",
+    "title": "9  Inferencia en redes bayesianas",
+    "section": "9.10 Resumen",
+    "text": "9.10 Resumen\n\n\n\n\n\n\n\n\nMétodo\nTipo\nCuándo usar\n\n\n\n\nBelief Propagation\nExacto\nRedes en árbol\n\n\nLoopy BP\nAproximado\nRedes con ciclos, buena aproximación\n\n\nGibbs Sampling\nAproximado (MCMC)\nRedes generales, precisión alta\n\n\nMean Field\nAproximado (variacional)\nRedes grandes, velocidad\n\n\nStructured Mean Field\nAproximado (variacional)\nRedes con estructura conocida",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Inferencia en redes bayesianas</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/04-inferencia-redes-bayesianas.html#ejercicios",
+    "href": "02-unidad2/04-inferencia-redes-bayesianas.html#ejercicios",
+    "title": "9  Inferencia en redes bayesianas",
+    "section": "9.11 Ejercicios",
+    "text": "9.11 Ejercicios",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Inferencia en redes bayesianas</span>"
     ]
   },
   {
     "objectID": "02-unidad2/05-cadenas-markov.html",
     "href": "02-unidad2/05-cadenas-markov.html",
-    "title": "10  05-cadenas-markov",
+    "title": "10  Cadenas de Markov",
     "section": "",
-    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "text": "10.1 ¿Qué es una cadena de Markov?\nUna cadena de Markov es un proceso estocástico que modela una secuencia de estados donde la probabilidad de transición a un nuevo estado depende únicamente del estado actual, no de los estados anteriores. Esta es la propiedad de Markov.\n\\[P(X_t | X_{t-1}, X_{t-2}, \\dots, X_1) = P(X_t | X_{t-1})\\]",
     "crumbs": [
       "Unidad II. Métodos Probabilísticos de Predicción",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>05-cadenas-markov</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cadenas de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/05-cadenas-markov.html#qué-es-una-cadena-de-markov",
+    "href": "02-unidad2/05-cadenas-markov.html#qué-es-una-cadena-de-markov",
+    "title": "10  Cadenas de Markov",
+    "section": "",
+    "text": "NotaIntuición\n\n\n\nPiensa en una cadena de Markov como un “sistema sin memoria”. Si estás en un estado, lo que ocurra a continuación solo depende de dónde estás ahora, no de cómo llegaste ahí. Por ejemplo, el clima de mañana depende (en un modelo simplificado) del clima de hoy, no del de la semana pasada.",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cadenas de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/05-cadenas-markov.html#componentes-de-una-cadena-de-markov",
+    "href": "02-unidad2/05-cadenas-markov.html#componentes-de-una-cadena-de-markov",
+    "title": "10  Cadenas de Markov",
+    "section": "10.2 Componentes de una cadena de Markov",
+    "text": "10.2 Componentes de una cadena de Markov\n\n10.2.1 Estados\nLos estados son los valores posibles que puede tomar la variable aleatoria en cada instante de tiempo. El conjunto de estados se llama espacio de estados \\(S\\).\n\n\n10.2.2 Matriz de transición\nLa matriz de transición \\(P\\) contiene las probabilidades de pasar de un estado \\(i\\) a un estado \\(j\\) en un paso:\n\\[P_{ij} = P(X_{t+1} = j | X_t = i)\\]\nPropiedades: - Cada fila suma 1: \\(\\sum_j P_{ij} = 1\\) - Todas las entradas son no negativas: \\(P_{ij} \\geq 0\\)\n\n\n\nCadena de Markov de primer orden\n\n\n\n\n10.2.3 Distribución inicial\nLa distribución inicial \\(\\pi^{(0)}\\) es la distribución de probabilidad del estado en el instante inicial.",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cadenas de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/05-cadenas-markov.html#ejemplo-modelo-del-clima",
+    "href": "02-unidad2/05-cadenas-markov.html#ejemplo-modelo-del-clima",
+    "title": "10  Cadenas de Markov",
+    "section": "10.3 Ejemplo: modelo del clima",
+    "text": "10.3 Ejemplo: modelo del clima\n\n\nCódigo\n# Matriz de transición: soleado -&gt; {soleado, nublado, lluvioso}\nP &lt;- matrix(c(\n  0.7, 0.2, 0.1,\n  0.3, 0.4, 0.3,\n  0.2, 0.3, 0.5\n), nrow = 3, byrow = TRUE)\n\nrownames(P) &lt;- c(\"soleado\", \"nublado\", \"lluvioso\")\ncolnames(P) &lt;- c(\"soleado\", \"nublado\", \"lluvioso\")\n\ncat(\"Matriz de transición:\\n\")\n\n\nMatriz de transición:\n\n\nCódigo\nprint(P)\n\n\n         soleado nublado lluvioso\nsoleado      0.7     0.2      0.1\nnublado      0.3     0.4      0.3\nlluvioso     0.2     0.3      0.5\n\n\nCódigo\ncat(\"\\nVerificación: cada fila suma 1\\n\")\n\n\n\nVerificación: cada fila suma 1\n\n\nCódigo\nprint(rowSums(P))\n\n\n soleado  nublado lluvioso \n       1        1        1 \n\n\n\n10.3.1 Simulación de la cadena\n\n\nCódigo\n# Simulación de la cadena\nset.seed(42)\nn &lt;- 100\nestados &lt;- character(n)\nestados[1] &lt;- \"soleado\"\n\nfor (i in 2:n) {\n  estados[i] &lt;- sample(colnames(P), 1, prob = P[estados[i-1], ])\n}\n\n# Frecuencias\nbarplot(table(estados) / n, main = \"Distribución empírica después de 100 pasos\",\n        ylab = \"Frecuencia relativa\", col = c(\"steelblue\", \"coral\", \"gray\"))\n\n\n\n\n\n\n\n\nFigura 10.1: Simulación de la cadena de Markov del clima",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cadenas de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/05-cadenas-markov.html#propiedades-de-las-cadenas-de-markov",
+    "href": "02-unidad2/05-cadenas-markov.html#propiedades-de-las-cadenas-de-markov",
+    "title": "10  Cadenas de Markov",
+    "section": "10.4 Propiedades de las cadenas de Markov",
+    "text": "10.4 Propiedades de las cadenas de Markov\n\n10.4.1 Distribución estacionaria\nLa distribución estacionaria \\(\\pi\\) es una distribución que no cambia después de una transición:\n\\[\\pi = \\pi P\\]\nEs decir, \\(\\pi\\) es el vector propio izquierdo de \\(P\\) con valor propio 1.\n\n\nCódigo\n# Cálculo de la distribución estacionaria\n# Método: iteración de potencia\npi &lt;- rep(1/3, 3)\nfor (i in 1:1000) {\n  pi &lt;- pi %*% P\n}\ncat(\"Distribución estacionaria (iteración):\", pi, \"\\n\")\n\n\nDistribución estacionaria (iteración): 0.4565217 0.2826087 0.2608696 \n\n\nCódigo\n# Verificación\ncat(\"πP =\", pi %*% P, \"\\n\")\n\n\nπP = 0.4565217 0.2826087 0.2608696 \n\n\nCódigo\ncat(\"¿Es estacionaria? =\", all(abs(pi %*% P - pi) &lt; 1e-6), \"\\n\")\n\n\n¿Es estacionaria? = TRUE \n\n\nCódigo\n# Visualización\nbarplot(as.numeric(pi), names.arg = colnames(P),\n        main = \"Distribución estacionaria\",\n        ylab = \"Probabilidad\", col = c(\"steelblue\", \"coral\", \"gray\"))\n\n\n\n\n\n\n\n\nFigura 10.2: Distribución estacionaria de la cadena de Markov\n\n\n\n\n\n\n\n10.4.2 Convergencia\nBajo ciertas condiciones (irreducibilidad y aperiodicidad), la distribución de la cadena converge a la distribución estacionaria independientemente de la distribución inicial.\n\n\nCódigo\n# Diferentes distribuciones iniciales\niniciales &lt;- list(\n  c(1, 0, 0),\n  c(0, 1, 0),\n  c(0, 0, 1)\n)\n\n# Convergencia\npar(mfrow = c(1, 3))\nfor (k in 1:3) {\n  pi &lt;- iniciales[[k]]\n  historia &lt;- matrix(0, nrow = 50, ncol = 3)\n  for (i in 1:50) {\n    pi &lt;- pi %*% P\n    historia[i, ] &lt;- pi\n  }\n  matplot(1:50, historia, type = \"l\", lty = 1, lwd = 2,\n          main = paste(\"Inicial:\", c(\"soleado\", \"nublado\", \"lluvioso\")[k]),\n          xlab = \"Paso\", ylab = \"Probabilidad\")\n  legend(\"topright\", legend = colnames(P), col = 1:3, lty = 1, cex = 0.7)\n}\n\n\n\n\n\n\n\n\nFigura 10.3: Convergencia a la distribución estacionaria\n\n\n\n\n\n\n\n10.4.3 Estados absorbentes\nUn estado absorbente es un estado del que no se puede salir: \\(P_{ii} = 1\\).\n\n\nCódigo\n# Matriz con estado absorbente (estado 3)\nP_abs &lt;- matrix(c(\n  0.5, 0.5, 0.0,\n  0.3, 0.4, 0.3,\n  0.0, 0.0, 1.0\n), nrow = 3, byrow = TRUE)\n\nrownames(P_abs) &lt;- c(\"A\", \"B\", \"C\")\ncolnames(P_abs) &lt;- c(\"A\", \"B\", \"C\")\n\ncat(\"Matriz con estado absorbente (C):\\n\")\n\n\nMatriz con estado absorbente (C):\n\n\nCódigo\nprint(P_abs)\n\n\n    A   B   C\nA 0.5 0.5 0.0\nB 0.3 0.4 0.3\nC 0.0 0.0 1.0\n\n\nCódigo\n# Simulación\nset.seed(42)\nn &lt;- 100\nestados &lt;- character(n)\nestados[1] &lt;- \"A\"\n\nfor (i in 2:n) {\n  estados[i] &lt;- sample(colnames(P_abs), 1, prob = P_abs[estados[i-1], ])\n}\n\nbarplot(table(estados) / n, main = \"Distribución con estado absorbente\",\n        ylab = \"Frecuencia relativa\", col = c(\"steelblue\", \"coral\", \"gray\"))\n\n\n\n\n\n\n\n\nFigura 10.4: Cadena de Markov con estado absorbente",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cadenas de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/05-cadenas-markov.html#aplicaciones-de-las-cadenas-de-markov",
+    "href": "02-unidad2/05-cadenas-markov.html#aplicaciones-de-las-cadenas-de-markov",
+    "title": "10  Cadenas de Markov",
+    "section": "10.5 Aplicaciones de las cadenas de Markov",
+    "text": "10.5 Aplicaciones de las cadenas de Markov\n\n10.5.1 Modelado de texto\nLas cadenas de Markov se usan para modelar secuencias de palabras o caracteres.\n\n\nCódigo\n# Texto de ejemplo\ntexto &lt;- \"el gato come pescado el gato duerme el perro come el gato\"\n\n# Tokenizar\npalabras &lt;- strsplit(texto, \" \")[[1]]\n\n# Construir matriz de transición\nestados_unicos &lt;- unique(palabras)\nn_estados &lt;- length(estados_unicos)\nP_texto &lt;- matrix(0, nrow = n_estados, ncol = n_estados)\nrownames(P_texto) &lt;- estados_unicos\ncolnames(P_texto) &lt;- estados_unicos\n\nfor (i in 1:(length(palabras) - 1)) {\n  P_texto[palabras[i], palabras[i+1]] &lt;- P_texto[palabras[i], palabras[i+1]] + 1\n}\n\n# Normalizar\nfor (i in 1:n_estados) {\n  if (sum(P_texto[i, ]) &gt; 0) {\n    P_texto[i, ] &lt;- P_texto[i, ] / sum(P_texto[i, ])\n  }\n}\n\ncat(\"Matriz de transición de palabras:\\n\")\n\n\nMatriz de transición de palabras:\n\n\nCódigo\nprint(round(P_texto, 2))\n\n\n         el gato come pescado duerme perro\nel      0.0 0.75  0.0     0.0    0.0  0.25\ngato    0.0 0.00  0.5     0.0    0.5  0.00\ncome    0.5 0.00  0.0     0.5    0.0  0.00\npescado 1.0 0.00  0.0     0.0    0.0  0.00\nduerme  1.0 0.00  0.0     0.0    0.0  0.00\nperro   0.0 0.00  1.0     0.0    0.0  0.00\n\n\n\n\n10.5.2 Predicción de series temporales\nLas cadenas de Markov se usan para predecir el próximo estado de una serie temporal discreta.\n\n\nCódigo\n# Serie temporal simulada\nset.seed(42)\nn &lt;- 200\nserie &lt;- numeric(n)\nserie[1] &lt;- 1\n\n# Matriz de transición\nP_serie &lt;- matrix(c(\n  0.7, 0.3,\n  0.4, 0.6\n), nrow = 2, byrow = TRUE)\n\nfor (i in 2:n) {\n  serie[i] &lt;- sample(1:2, 1, prob = P_serie[serie[i-1], ])\n}\n\n# Visualización\nplot(1:n, serie, type = \"l\", col = \"steelblue\",\n     main = \"Serie temporal generada por cadena de Markov\",\n     xlab = \"Tiempo\", ylab = \"Estado\")\n\n\n\n\n\n\n\n\nFigura 10.5: Predicción de series temporales con cadenas de Markov",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cadenas de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/05-cadenas-markov.html#resumen",
+    "href": "02-unidad2/05-cadenas-markov.html#resumen",
+    "title": "10  Cadenas de Markov",
+    "section": "10.6 Resumen",
+    "text": "10.6 Resumen\n\n\n\n\n\n\n\nConcepto\nDefinición\n\n\n\n\nCadena de Markov\nProceso estocástico con propiedad de Markov\n\n\nMatriz de transición\n\\(P_{ij} = P(X_{t+1} = j | X_t = i)\\)\n\n\nDistribución estacionaria\n\\(\\pi = \\pi P\\)\n\n\nEstado absorbente\n\\(P_{ii} = 1\\)\n\n\nPropiedad de Markov\n\\(P(X_t | X_{t-1}, \\dots, X_1) = P(X_t | X_{t-1})\\)",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cadenas de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/05-cadenas-markov.html#ejercicios",
+    "href": "02-unidad2/05-cadenas-markov.html#ejercicios",
+    "title": "10  Cadenas de Markov",
+    "section": "10.7 Ejercicios",
+    "text": "10.7 Ejercicios",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cadenas de Markov</span>"
     ]
   },
   {
     "objectID": "02-unidad2/06-modelos-ocultos-markov.html",
     "href": "02-unidad2/06-modelos-ocultos-markov.html",
-    "title": "11  06-modelos-ocultos-markov",
+    "title": "11  Modelos ocultos de Markov",
     "section": "",
-    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "text": "11.1 ¿Qué es un Modelo Oculto de Markov?\nUn Modelo Oculto de Markov (HMM, Hidden Markov Model) es un modelo probabilístico donde el sistema tiene estados ocultos (no observables) que evolucionan según una cadena de Markov, y en cada instante se genera una observación que depende del estado oculto.",
     "crumbs": [
       "Unidad II. Métodos Probabilísticos de Predicción",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>06-modelos-ocultos-markov</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Modelos ocultos de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/06-modelos-ocultos-markov.html#qué-es-un-modelo-oculto-de-markov",
+    "href": "02-unidad2/06-modelos-ocultos-markov.html#qué-es-un-modelo-oculto-de-markov",
+    "title": "11  Modelos ocultos de Markov",
+    "section": "",
+    "text": "NotaIntuición\n\n\n\nPiensa en un HMM como una “caja negra” que tiene estados internos que no puedes ver directamente. Solo puedes observar las salidas que produce. Por ejemplo, en el reconocimiento de voz, los estados ocultos son los fonemas (que no ves), y las observaciones son las ondas de sonido (que sí ves). El HMM te permite inferir los estados ocultos a partir de las observaciones.",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Modelos ocultos de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/06-modelos-ocultos-markov.html#componentes-de-un-hmm",
+    "href": "02-unidad2/06-modelos-ocultos-markov.html#componentes-de-un-hmm",
+    "title": "11  Modelos ocultos de Markov",
+    "section": "11.2 Componentes de un HMM",
+    "text": "11.2 Componentes de un HMM\nUn HMM se define por:\n\nEstados ocultos \\(S = \\{s_1, \\dots, s_N\\}\\)\nObservaciones \\(O = \\{o_1, \\dots, o_M\\}\\)\nMatriz de transición \\(A_{ij} = P(X_{t+1} = s_j | X_t = s_i)\\)\nMatriz de emisión \\(B_i(o) = P(O_t = o | X_t = s_i)\\)\nDistribución inicial \\(\\pi_i = P(X_1 = s_i)\\)\n\n\n\n\nModelo Oculto de Markov: estados ocultos y observaciones",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Modelos ocultos de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/06-modelos-ocultos-markov.html#diferencia-entre-cadena-de-markov-y-hmm",
+    "href": "02-unidad2/06-modelos-ocultos-markov.html#diferencia-entre-cadena-de-markov-y-hmm",
+    "title": "11  Modelos ocultos de Markov",
+    "section": "11.3 Diferencia entre cadena de Markov y HMM",
+    "text": "11.3 Diferencia entre cadena de Markov y HMM\n\n\n\n\n\n\n\n\nCaracterística\nCadena de Markov\nHMM\n\n\n\n\nEstados\nObservables\nOcultos\n\n\nObservaciones\nNo hay (o son los mismos estados)\nDependen del estado oculto\n\n\nObjetivo\nPredecir el próximo estado\nInferir estados ocultos y predecir observaciones",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Modelos ocultos de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/06-modelos-ocultos-markov.html#ejemplo-modelo-del-clima-con-observaciones",
+    "href": "02-unidad2/06-modelos-ocultos-markov.html#ejemplo-modelo-del-clima-con-observaciones",
+    "title": "11  Modelos ocultos de Markov",
+    "section": "11.4 Ejemplo: modelo del clima con observaciones",
+    "text": "11.4 Ejemplo: modelo del clima con observaciones\n\n\nCódigo\n# Estados ocultos: soleado, lluvioso\n# Observaciones: caminar, quedarse en casa\n# Matriz de transición\nA &lt;- matrix(c(\n  0.7, 0.3,  # soleado -&gt; soleado, lluvioso\n  0.4, 0.6   # lluvioso -&gt; soleado, lluvioso\n), nrow = 2, byrow = TRUE)\n\nrownames(A) &lt;- c(\"soleado\", \"lluvioso\")\ncolnames(A) &lt;- c(\"soleado\", \"lluvioso\")\n\n# Matriz de emisión\nB &lt;- matrix(c(\n  0.6, 0.4,  # soleado -&gt; caminar, quedarse\n  0.2, 0.8   # lluvioso -&gt; caminar, quedarse\n), nrow = 2, byrow = TRUE)\n\nrownames(B) &lt;- c(\"soleado\", \"lluvioso\")\ncolnames(B) &lt;- c(\"caminar\", \"quedarse\")\n\n# Distribución inicial\npi &lt;- c(0.6, 0.4)\n\ncat(\"Matriz de transición:\\n\")\n\n\nMatriz de transición:\n\n\nCódigo\nprint(A)\n\n\n         soleado lluvioso\nsoleado      0.7      0.3\nlluvioso     0.4      0.6\n\n\nCódigo\ncat(\"\\nMatriz de emisión:\\n\")\n\n\n\nMatriz de emisión:\n\n\nCódigo\nprint(B)\n\n\n         caminar quedarse\nsoleado      0.6      0.4\nlluvioso     0.2      0.8\n\n\nCódigo\ncat(\"\\nDistribución inicial:\\n\")\n\n\n\nDistribución inicial:\n\n\nCódigo\nprint(pi)\n\n\n[1] 0.6 0.4",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Modelos ocultos de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/06-modelos-ocultos-markov.html#algoritmo-de-avance-forward",
+    "href": "02-unidad2/06-modelos-ocultos-markov.html#algoritmo-de-avance-forward",
+    "title": "11  Modelos ocultos de Markov",
+    "section": "11.5 Algoritmo de avance (Forward)",
+    "text": "11.5 Algoritmo de avance (Forward)\nEl algoritmo de avance calcula la probabilidad de una secuencia de observaciones dada la secuencia de estados ocultos, y se usa para calcular la probabilidad de las observaciones.\n\\[P(O_1, \\dots, O_t) = \\sum_{i} \\alpha_t(i)\\]\nDonde \\(\\alpha_t(i)\\) es la probabilidad de las observaciones hasta el instante \\(t\\) y estar en el estado \\(i\\) en el instante \\(t\\).\n\n11.5.1 Ejemplo con código\n\n\nCódigo\n# Función del algoritmo de avance\nforward &lt;- function(observaciones, A, B, pi) {\n  n_estados &lt;- nrow(A)\n  T &lt;- length(observaciones)\n  alpha &lt;- matrix(0, nrow = T, ncol = n_estados)\n\n  # Inicialización\n  alpha[1, ] &lt;- pi * B[, observaciones[1]]\n\n  # Recursión\n  for (t in 2:T) {\n    for (j in 1:n_estados) {\n      alpha[t, j] &lt;- sum(alpha[t-1, ] * A[, j]) * B[j, observaciones[t]]\n    }\n  }\n\n  return(alpha)\n}\n\n# Observaciones: caminar, caminar, quedarse\nobs &lt;- c(1, 1, 2)  # 1=caminar, 2=quedarse\n\nalpha &lt;- forward(obs, A, B, pi)\ncat(\"Matriz alpha:\\n\")\n\n\nMatriz alpha:\n\n\nCódigo\nprint(alpha)\n\n\n         [,1]     [,2]\n[1,] 0.360000 0.080000\n[2,] 0.170400 0.031200\n[3,] 0.052704 0.055872\n\n\nCódigo\ncat(\"\\nP(observaciones):\", sum(alpha[length(obs), ]), \"\\n\")\n\n\n\nP(observaciones): 0.108576",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Modelos ocultos de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/06-modelos-ocultos-markov.html#algoritmo-de-viterbi-decodificación",
+    "href": "02-unidad2/06-modelos-ocultos-markov.html#algoritmo-de-viterbi-decodificación",
+    "title": "11  Modelos ocultos de Markov",
+    "section": "11.6 Algoritmo de Viterbi (decodificación)",
+    "text": "11.6 Algoritmo de Viterbi (decodificación)\nEl algoritmo de Viterbi encuentra la secuencia de estados ocultos más probable dada una secuencia de observaciones.\n\\[X^* = \\arg\\max_X P(X | O)\\]\n\n11.6.1 Ejemplo con código\n\n\nCódigo\n# Función del algoritmo de Viterbi\nviterbi &lt;- function(observaciones, A, B, pi) {\n  n_estados &lt;- nrow(A)\n  T &lt;- length(observaciones)\n  delta &lt;- matrix(0, nrow = T, ncol = n_estados)\n  psi &lt;- matrix(0, nrow = T, ncol = n_estados)\n\n  # Inicialización\n  delta[1, ] &lt;- pi * B[, observaciones[1]]\n\n  # Recursión\n  for (t in 2:T) {\n    for (j in 1:n_estados) {\n      prob &lt;- delta[t-1, ] * A[, j]\n      psi[t, j] &lt;- which.max(prob)\n      delta[t, j] &lt;- max(prob) * B[j, observaciones[t]]\n    }\n  }\n\n  # Backtracking\n  estados &lt;- integer(T)\n  estados[T] &lt;- which.max(delta[T, ])\n  for (t in (T-1):1) {\n    estados[t] &lt;- psi[t+1, estados[t+1]]\n  }\n\n  return(list(estados = estados, delta = delta))\n}\n\n# Observaciones: caminar, caminar, quedarse\nobs &lt;- c(1, 1, 2)\n\nresultado &lt;- viterbi(obs, A, B, pi)\ncat(\"Secuencia de estados ocultos más probable:\\n\")\n\n\nSecuencia de estados ocultos más probable:\n\n\nCódigo\nprint(rownames(A)[resultado$estados])\n\n\n[1] \"soleado\" \"soleado\" \"soleado\"\n\n\nCódigo\ncat(\"\\nObservaciones:\\n\")\n\n\n\nObservaciones:\n\n\nCódigo\nprint(colnames(B)[obs])\n\n\n[1] \"caminar\"  \"caminar\"  \"quedarse\"",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Modelos ocultos de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/06-modelos-ocultos-markov.html#algoritmo-de-avance-retroceso-forward-backward",
+    "href": "02-unidad2/06-modelos-ocultos-markov.html#algoritmo-de-avance-retroceso-forward-backward",
+    "title": "11  Modelos ocultos de Markov",
+    "section": "11.7 Algoritmo de avance-retroceso (Forward-Backward)",
+    "text": "11.7 Algoritmo de avance-retroceso (Forward-Backward)\nEl algoritmo de avance-retroceso calcula la probabilidad posterior de cada estado en cada instante, dado todas las observaciones.\n\\[\\gamma_t(i) = P(X_t = s_i | O_1, \\dots, O_T)\\]\n\n11.7.1 Ejemplo con código\n\n\nCódigo\n# Función del algoritmo de avance-retroceso\nforward_backward &lt;- function(observaciones, A, B, pi) {\n  n_estados &lt;- nrow(A)\n  T &lt;- length(observaciones)\n\n  # Forward\n  alpha &lt;- matrix(0, nrow = T, ncol = n_estados)\n  alpha[1, ] &lt;- pi * B[, observaciones[1]]\n  for (t in 2:T) {\n    for (j in 1:n_estados) {\n      alpha[t, j] &lt;- sum(alpha[t-1, ] * A[, j]) * B[j, observaciones[t]]\n    }\n  }\n\n  # Backward\n  beta &lt;- matrix(0, nrow = T, ncol = n_estados)\n  beta[T, ] &lt;- 1\n  for (t in (T-1):1) {\n    for (i in 1:n_estados) {\n      beta[t, i] &lt;- sum(A[i, ] * B[, observaciones[t+1]] * beta[t+1, ])\n    }\n  }\n\n  # Gamma\n  gamma &lt;- alpha * beta\n  gamma &lt;- gamma / rowSums(gamma)\n\n  return(list(alpha = alpha, beta = beta, gamma = gamma))\n}\n\n# Observaciones: caminar, caminar, quedarse\nobs &lt;- c(1, 1, 2)\n\nresultado &lt;- forward_backward(obs, A, B, pi)\ncat(\"Probabilidades posteriores (gamma):\\n\")\n\n\nProbabilidades posteriores (gamma):\n\n\nCódigo\nprint(resultado$gamma)\n\n\n          [,1]      [,2]\n[1,] 0.8514589 0.1485411\n[2,] 0.8160920 0.1839080\n[3,] 0.4854111 0.5145889\n\n\nCódigo\ncat(\"\\nEstado más probable en cada instante:\\n\")\n\n\n\nEstado más probable en cada instante:\n\n\nCódigo\nprint(rownames(A)[apply(resultado$gamma, 1, which.max)])\n\n\n[1] \"soleado\"  \"soleado\"  \"lluvioso\"",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Modelos ocultos de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/06-modelos-ocultos-markov.html#entrenamiento-algoritmo-de-avance-retroceso-baum-welch",
+    "href": "02-unidad2/06-modelos-ocultos-markov.html#entrenamiento-algoritmo-de-avance-retroceso-baum-welch",
+    "title": "11  Modelos ocultos de Markov",
+    "section": "11.8 Entrenamiento: algoritmo de avance-retroceso (Baum-Welch)",
+    "text": "11.8 Entrenamiento: algoritmo de avance-retroceso (Baum-Welch)\nEl algoritmo de Baum-Welch (o avance-retroceso) entrena los parámetros del HMM (A, B, pi) a partir de datos observados.\n\n11.8.1 Ejemplo con código\n\n\nCódigo\n# Función simplificada de Baum-Welch\nbaum_welch &lt;- function(observaciones, n_estados, n_iter = 10) {\n  n_obs &lt;- max(observaciones)\n  T &lt;- length(observaciones)\n\n  # Inicialización aleatoria\n  set.seed(42)\n  A &lt;- matrix(runif(n_estados^2), nrow = n_estados)\n  A &lt;- A / rowSums(A)\n\n  B &lt;- matrix(runif(n_estados * n_obs), nrow = n_estados)\n  B &lt;- B / rowSums(B)\n\n  pi &lt;- runif(n_estados)\n  pi &lt;- pi / sum(pi)\n\n  for (iter in 1:n_iter) {\n    # Forward\n    alpha &lt;- matrix(0, nrow = T, ncol = n_estados)\n    alpha[1, ] &lt;- pi * B[, observaciones[1]]\n    for (t in 2:T) {\n      for (j in 1:n_estados) {\n        alpha[t, j] &lt;- sum(alpha[t-1, ] * A[, j]) * B[j, observaciones[t]]\n      }\n    }\n\n    # Backward\n    beta &lt;- matrix(0, nrow = T, ncol = n_estados)\n    beta[T, ] &lt;- 1\n    for (t in (T-1):1) {\n      for (i in 1:n_estados) {\n        beta[t, i] &lt;- sum(A[i, ] * B[, observaciones[t+1]] * beta[t+1, ])\n      }\n    }\n\n    # Gamma\n    gamma &lt;- alpha * beta\n    gamma &lt;- gamma / rowSums(gamma)\n\n    # Xi\n    xi &lt;- array(0, dim = c(T-1, n_estados, n_estados))\n    for (t in 1:(T-1)) {\n      for (i in 1:n_estados) {\n        for (j in 1:n_estados) {\n          xi[t, i, j] &lt;- alpha[t, i] * A[i, j] * B[j, observaciones[t+1]] * beta[t+1, j]\n        }\n      }\n      xi[t, , ] &lt;- xi[t, , ] / sum(xi[t, , ])\n    }\n\n    # Actualización\n    pi &lt;- gamma[1, ]\n    A &lt;- apply(xi, c(2, 3), sum)\n    A &lt;- A / rowSums(A)\n\n    for (j in 1:n_estados) {\n      for (k in 1:n_obs) {\n        B[j, k] &lt;- sum(gamma[observaciones == k, j]) / sum(gamma[, j])\n      }\n    }\n  }\n\n  return(list(A = A, B = B, pi = pi))\n}\n\n# Datos de ejemplo\nobs &lt;- c(1, 1, 2, 2, 1, 2, 1, 1, 2, 2)\n\nresultado &lt;- baum_welch(obs, n_estados = 2, n_iter = 20)\ncat(\"Matriz de transición estimada:\\n\")\n\n\nMatriz de transición estimada:\n\n\nCódigo\nprint(round(resultado$A, 3))\n\n\n      [,1]  [,2]\n[1,] 0.964 0.036\n[2,] 0.731 0.269\n\n\nCódigo\ncat(\"\\nMatriz de emisión estimada:\\n\")\n\n\n\nMatriz de emisión estimada:\n\n\nCódigo\nprint(round(resultado$B, 3))\n\n\n      [,1]  [,2]\n[1,] 0.396 0.604\n[2,] 1.000 0.000\n\n\nCódigo\ncat(\"\\nDistribución inicial estimada:\\n\")\n\n\n\nDistribución inicial estimada:\n\n\nCódigo\nprint(round(resultado$pi, 3))\n\n\n[1] 0 1",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Modelos ocultos de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/06-modelos-ocultos-markov.html#aplicaciones-de-los-hmm",
+    "href": "02-unidad2/06-modelos-ocultos-markov.html#aplicaciones-de-los-hmm",
+    "title": "11  Modelos ocultos de Markov",
+    "section": "11.9 Aplicaciones de los HMM",
+    "text": "11.9 Aplicaciones de los HMM\n\n11.9.1 Reconocimiento de voz\nLos HMM se usan para modelar fonemas y palabras en reconocimiento de voz.\n\n\n11.9.2 Procesamiento de lenguaje natural\nLos HMM se usan para etiquetado de partes de la oración (POS tagging) y reconocimiento de entidades nombradas.\n\n\n11.9.3 Bioinformática\nLos HMM se usan para modelar secuencias de ADN y proteínas.\n\n\nCódigo\n# Ejemplo conceptual de etiquetado POS\n# Estados: sustantivo, verbo, adjetivo\n# Observaciones: palabras\n\n# Matriz de transición (simplificada)\nA_pos &lt;- matrix(c(\n  0.5, 0.3, 0.2,\n  0.2, 0.6, 0.2,\n  0.3, 0.2, 0.5\n), nrow = 3, byrow = TRUE)\nrownames(A_pos) &lt;- c(\"sustantivo\", \"verbo\", \"adjetivo\")\ncolnames(A_pos) &lt;- c(\"sustantivo\", \"verbo\", \"adjetivo\")\n\ncat(\"Matriz de transición de categorías gramaticales:\\n\")\n\n\nMatriz de transición de categorías gramaticales:\n\n\nCódigo\nprint(A_pos)\n\n\n           sustantivo verbo adjetivo\nsustantivo        0.5   0.3      0.2\nverbo             0.2   0.6      0.2\nadjetivo          0.3   0.2      0.5",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Modelos ocultos de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/06-modelos-ocultos-markov.html#resumen",
+    "href": "02-unidad2/06-modelos-ocultos-markov.html#resumen",
+    "title": "11  Modelos ocultos de Markov",
+    "section": "11.10 Resumen",
+    "text": "11.10 Resumen\n\n\n\n\n\n\n\n\nAlgoritmo\nObjetivo\nFórmula principal\n\n\n\n\nAvance (Forward)\nCalcular \\(P(O)\\)\n\\(\\alpha_t(i) = \\sum_j \\alpha_{t-1}(j) A_{ji} B_i(O_t)\\)\n\n\nViterbi\nEncontrar \\(X^*\\) más probable\n\\(\\delta_t(j) = \\max_i \\delta_{t-1}(i) A_{ij} B_j(O_t)\\)\n\n\nAvance-retroceso\nCalcular \\(P(X_t | O)\\)\n\\(\\gamma_t(i) = \\frac{\\alpha_t(i) \\beta_t(i)}{\\sum_j \\alpha_t(j) \\beta_t(j)}\\)\n\n\nBaum-Welch\nEntrenar parámetros\nActualización iterativa de A, B, pi",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Modelos ocultos de Markov</span>"
+    ]
+  },
+  {
+    "objectID": "02-unidad2/06-modelos-ocultos-markov.html#ejercicios",
+    "href": "02-unidad2/06-modelos-ocultos-markov.html#ejercicios",
+    "title": "11  Modelos ocultos de Markov",
+    "section": "11.11 Ejercicios",
+    "text": "11.11 Ejercicios",
+    "crumbs": [
+      "Unidad II. Métodos Probabilísticos de Predicción",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Modelos ocultos de Markov</span>"
     ]
   },
   {
     "objectID": "03-unidad3/01-modelos-aplicacion.html",
     "href": "03-unidad3/01-modelos-aplicacion.html",
-    "title": "12  01-modelos-aplicacion",
+    "title": "12  Modelos de aplicación en sistemas predictivos",
     "section": "",
-    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "text": "12.1 ¿Qué son los modelos de aplicación?\nLos modelos de aplicación son modelos probabilísticos avanzados que se utilizan para resolver problemas específicos en sistemas predictivos. En esta unidad se estudian tres modelos fundamentales: Latent Dirichlet Allocation (LDA), Gaussian Mixture Model (GMM) y Author-Topic Model.",
     "crumbs": [
       "Unidad III. Aplicación de los Sistemas Predictivos",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>01-modelos-aplicacion</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Modelos de aplicación en sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/01-modelos-aplicacion.html#qué-son-los-modelos-de-aplicación",
+    "href": "03-unidad3/01-modelos-aplicacion.html#qué-son-los-modelos-de-aplicación",
+    "title": "12  Modelos de aplicación en sistemas predictivos",
+    "section": "",
+    "text": "NotaIntuición\n\n\n\nPiensa en estos modelos como “herramientas especializadas” para problemas concretos. LDA sirve para descubrir temas en documentos; GMM sirve para agrupar datos continuos; Author-Topic Model sirve para relacionar autores con temas. Cada uno tiene su propia estructura y aplicación.",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Modelos de aplicación en sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/01-modelos-aplicacion.html#latent-dirichlet-allocation-lda",
+    "href": "03-unidad3/01-modelos-aplicacion.html#latent-dirichlet-allocation-lda",
+    "title": "12  Modelos de aplicación en sistemas predictivos",
+    "section": "12.2 Latent Dirichlet Allocation (LDA)",
+    "text": "12.2 Latent Dirichlet Allocation (LDA)\n\n12.2.1 ¿Qué es LDA?\nLatent Dirichlet Allocation (LDA) es un modelo probabilístico generativo que permite descubrir los temas subyacentes en una colección de documentos. Cada documento se modela como una mezcla de temas, y cada tema como una distribución sobre palabras.\n\n\n12.2.2 Componentes de LDA\n\nDocumentos: colección de textos\nPalabras: vocabulario\nTemas: variables latentes (no observables)\nDistribución de temas por documento: \\(\\theta_d \\sim \\text{Dirichlet}(\\alpha)\\)\nDistribución de palabras por tema: \\(\\phi_k \\sim \\text{Dirichlet}(\\beta)\\)\n\n\n\n12.2.3 Proceso generativo\nPara cada documento \\(d\\): 1. Elegir una distribución de temas \\(\\theta_d \\sim \\text{Dirichlet}(\\alpha)\\) 2. Para cada palabra \\(w_{d,n}\\) en el documento: - Elegir un tema \\(z_{d,n} \\sim \\text{Multinomial}(\\theta_d)\\) - Elegir una palabra \\(w_{d,n} \\sim \\text{Multinomial}(\\phi_{z_{d,n}})\\)\n\n\n\nLatent Dirichlet Allocation: documentos, temas y palabras\n\n\n\n\n12.2.4 Ejemplo con código\n\n\nCódigo\n# Simulación de LDA simple\n# Documentos de ejemplo\ndocumentos &lt;- list(\n  c(\"gato\", \"come\", \"pescado\", \"gato\", \"duerme\"),\n  c(\"perro\", \"come\", \"carne\", \"perro\", \"corre\"),\n  c(\"gato\", \"duerme\", \"pescado\", \"gato\", \"come\"),\n  c(\"perro\", \"corre\", \"carne\", \"perro\", \"come\")\n)\n\n# Vocabulario\nvocabulario &lt;- unique(unlist(documentos))\ncat(\"Vocabulario:\", vocabulario, \"\\n\")\n\n\nVocabulario: gato come pescado duerme perro carne corre \n\n\nCódigo\n# Matriz documento-término\ndtm &lt;- matrix(0, nrow = length(documentos), ncol = length(vocabulario))\nrownames(dtm) &lt;- paste0(\"Doc\", 1:length(documentos))\ncolnames(dtm) &lt;- vocabulario\n\nfor (i in seq_along(documentos)) {\n  for (palabra in documentos[[i]]) {\n    dtm[i, palabra] &lt;- dtm[i, palabra] + 1\n  }\n}\n\ncat(\"\\nMatriz documento-término:\\n\")\n\n\n\nMatriz documento-término:\n\n\nCódigo\nprint(dtm)\n\n\n     gato come pescado duerme perro carne corre\nDoc1    2    1       1      1     0     0     0\nDoc2    0    1       0      0     2     1     1\nDoc3    2    1       1      1     0     0     0\nDoc4    0    1       0      0     2     1     1\n\n\n\n\n12.2.5 Aplicación de LDA\n\n\nCódigo\n# Simulación de distribución de temas (2 temas)\n# En la práctica, se usa un algoritmo como Gibbs Sampling o variational inference\nset.seed(42)\n\n# Distribución de temas por documento (simulada)\ntemas &lt;- matrix(c(\n  0.7, 0.3,  # Doc1: 70% tema 1, 30% tema 2\n  0.2, 0.8,  # Doc2: 20% tema 1, 80% tema 2\n  0.6, 0.4,  # Doc3: 60% tema 1, 40% tema 2\n  0.3, 0.7   # Doc4: 30% tema 1, 70% tema 2\n), nrow = 4, byrow = TRUE)\n\nrownames(temas) &lt;- paste0(\"Doc\", 1:4)\ncolnames(temas) &lt;- c(\"Tema 1 (gatos)\", \"Tema 2 (perros)\")\n\ncat(\"Distribución de temas por documento:\\n\")\n\n\nDistribución de temas por documento:\n\n\nCódigo\nprint(temas)\n\n\n     Tema 1 (gatos) Tema 2 (perros)\nDoc1            0.7             0.3\nDoc2            0.2             0.8\nDoc3            0.6             0.4\nDoc4            0.3             0.7\n\n\nCódigo\nbarplot(t(temas), beside = FALSE, col = c(\"steelblue\", \"coral\"),\n        main = \"Distribución de temas por documento\",\n        ylab = \"Proporción\", xlab = \"Documento\",\n        names.arg = rownames(temas))\nlegend(\"topright\", legend = colnames(temas), fill = c(\"steelblue\", \"coral\"))\n\n\n\n\n\n\n\n\nFigura 12.1: Aplicación de LDA: distribución de temas por documento",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Modelos de aplicación en sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/01-modelos-aplicacion.html#gaussian-mixture-model-gmm",
+    "href": "03-unidad3/01-modelos-aplicacion.html#gaussian-mixture-model-gmm",
+    "title": "12  Modelos de aplicación en sistemas predictivos",
+    "section": "12.3 Gaussian Mixture Model (GMM)",
+    "text": "12.3 Gaussian Mixture Model (GMM)\n\n12.3.1 ¿Qué es GMM?\nUn Gaussian Mixture Model (GMM) es un modelo probabilístico que representa una distribución como una mezcla de múltiples distribuciones gaussianas. Se usa para agrupar datos continuos y modelar distribuciones complejas.\n\n\n12.3.2 Componentes de GMM\n\nComponentes: \\(K\\) distribuciones gaussianas\nPesos de mezcla: \\(\\pi_k\\) (probabilidad de cada componente)\nMedias: \\(\\mu_k\\) (centro de cada componente)\nCovarianzas: \\(\\Sigma_k\\) (dispersión de cada componente)\n\n\n\n12.3.3 Fórmula\n\\[p(x) = \\sum_{k=1}^K \\pi_k \\mathcal{N}(x | \\mu_k, \\Sigma_k)\\]\n\n\n12.3.4 Ejemplo con código\n\n\nCódigo\nset.seed(42)\n\n# Datos simulados de dos componentes\nn &lt;- 500\ncomponente &lt;- sample(1:2, n, replace = TRUE, prob = c(0.6, 0.4))\n\ndatos &lt;- numeric(n)\ndatos[componente == 1] &lt;- rnorm(sum(componente == 1), mean = 0, sd = 1)\ndatos[componente == 2] &lt;- rnorm(sum(componente == 2), mean = 5, sd = 1.5)\n\n# Visualización\nhist(datos, breaks = 30, probability = TRUE,\n     col = \"steelblue\", border = \"white\",\n     main = \"GMM: mezcla de dos gaussianas\",\n     xlab = \"Valor\", ylab = \"Densidad\")\n\n# Curvas de las componentes\nx &lt;- seq(-4, 10, length.out = 200)\nlines(x, 0.6 * dnorm(x, mean = 0, sd = 1), col = \"coral\", lwd = 2)\nlines(x, 0.4 * dnorm(x, mean = 5, sd = 1.5), col = \"darkgreen\", lwd = 2)\nlegend(\"topright\", legend = c(\"Componente 1\", \"Componente 2\"),\n       col = c(\"coral\", \"darkgreen\"), lwd = 2)\n\n\n\n\n\n\n\n\nFigura 12.2: GMM: mezcla de dos distribuciones gaussianas\n\n\n\n\n\n\n\n12.3.5 Aplicación de GMM: clustering\n\n\nCódigo\nset.seed(42)\n\n# Datos bidimensionales de dos componentes\nn &lt;- 300\ncomponente &lt;- sample(1:2, n, replace = TRUE, prob = c(0.5, 0.5))\n\nx &lt;- numeric(n)\ny &lt;- numeric(n)\nx[componente == 1] &lt;- rnorm(sum(componente == 1), mean = 0, sd = 1)\ny[componente == 1] &lt;- rnorm(sum(componente == 1), mean = 0, sd = 1)\nx[componente == 2] &lt;- rnorm(sum(componente == 2), mean = 5, sd = 1)\ny[componente == 2] &lt;- rnorm(sum(componente == 2), mean = 5, sd = 1)\n\nplot(x, y, pch = 19, col = ifelse(componente == 1, \"steelblue\", \"coral\"),\n     main = \"GMM: clustering de datos\",\n     xlab = \"X\", ylab = \"Y\")\nlegend(\"topright\", legend = c(\"Componente 1\", \"Componente 2\"),\n       col = c(\"steelblue\", \"coral\"), pch = 19)\n\n\n\n\n\n\n\n\nFigura 12.3: GMM: clustering de datos en dos componentes",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Modelos de aplicación en sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/01-modelos-aplicacion.html#author-topic-model",
+    "href": "03-unidad3/01-modelos-aplicacion.html#author-topic-model",
+    "title": "12  Modelos de aplicación en sistemas predictivos",
+    "section": "12.4 Author-Topic Model",
+    "text": "12.4 Author-Topic Model\n\n12.4.1 ¿Qué es el Author-Topic Model?\nEl Author-Topic Model es una extensión de LDA que modela la relación entre autores y temas. Cada documento tiene un autor (o múltiples autores), y cada autor tiene una distribución de temas.\n\n\n12.4.2 Componentes del Author-Topic Model\n\nAutores: \\(A\\) autores\nTemas: \\(K\\) temas\nDocumentos: \\(D\\) documentos\nPalabras: vocabulario\nDistribución de temas por autor: \\(\\theta_a \\sim \\text{Dirichlet}(\\alpha)\\)\nDistribución de palabras por tema: \\(\\phi_k \\sim \\text{Dirichlet}(\\beta)\\)\n\n\n\n12.4.3 Proceso generativo\nPara cada documento \\(d\\) con autor \\(a_d\\): 1. Elegir un tema \\(z_{d,n} \\sim \\text{Multinomial}(\\theta_{a_d})\\) 2. Elegir una palabra \\(w_{d,n} \\sim \\text{Multinomial}(\\phi_{z_{d,n}})\\)\n\n\n12.4.4 Ejemplo con código\n\n\nCódigo\n# Simulación de Author-Topic Model\n# Autores y sus temas\nautores &lt;- c(\"Autor A\", \"Autor B\", \"Autor C\")\ntemas &lt;- c(\"Tema 1\", \"Tema 2\", \"Tema 3\")\n\n# Distribución de temas por autor (simulada)\ndist_autores &lt;- matrix(c(\n  0.7, 0.2, 0.1,  # Autor A: 70% Tema 1\n  0.1, 0.8, 0.1,  # Autor B: 80% Tema 2\n  0.2, 0.2, 0.6   # Autor C: 60% Tema 3\n), nrow = 3, byrow = TRUE)\n\nrownames(dist_autores) &lt;- autores\ncolnames(dist_autores) &lt;- temas\n\ncat(\"Distribución de temas por autor:\\n\")\n\n\nDistribución de temas por autor:\n\n\nCódigo\nprint(dist_autores)\n\n\n        Tema 1 Tema 2 Tema 3\nAutor A    0.7    0.2    0.1\nAutor B    0.1    0.8    0.1\nAutor C    0.2    0.2    0.6\n\n\nCódigo\nbarplot(t(dist_autores), beside = FALSE, col = c(\"steelblue\", \"coral\", \"darkgreen\"),\n        main = \"Distribución de temas por autor\",\n        ylab = \"Proporción\", xlab = \"Autor\",\n        names.arg = autores)\nlegend(\"topright\", legend = temas, fill = c(\"steelblue\", \"coral\", \"darkgreen\"))\n\n\n\n\n\n\n\n\nFigura 12.4: Author-Topic Model: relación entre autores y temas",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Modelos de aplicación en sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/01-modelos-aplicacion.html#comparación-de-los-modelos",
+    "href": "03-unidad3/01-modelos-aplicacion.html#comparación-de-los-modelos",
+    "title": "12  Modelos de aplicación en sistemas predictivos",
+    "section": "12.5 Comparación de los modelos",
+    "text": "12.5 Comparación de los modelos\n\n\n\n\n\n\n\n\n\nModelo\nTipo de datos\nObjetivo\nVariables latentes\n\n\n\n\nLDA\nTexto (documentos)\nDescubrir temas\nTemas por documento\n\n\nGMM\nDatos continuos\nAgrupar datos\nComponentes gaussianas\n\n\nAuthor-Topic\nTexto con autores\nRelacionar autores y temas\nTemas por autor",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Modelos de aplicación en sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/01-modelos-aplicacion.html#resumen",
+    "href": "03-unidad3/01-modelos-aplicacion.html#resumen",
+    "title": "12  Modelos de aplicación en sistemas predictivos",
+    "section": "12.6 Resumen",
+    "text": "12.6 Resumen\n\n\n\nModelo\nAplicación principal\n\n\n\n\nLDA\nDescubrimiento de temas en documentos\n\n\nGMM\nClustering de datos continuos\n\n\nAuthor-Topic\nAnálisis de autores y temas",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Modelos de aplicación en sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/01-modelos-aplicacion.html#ejercicios",
+    "href": "03-unidad3/01-modelos-aplicacion.html#ejercicios",
+    "title": "12  Modelos de aplicación en sistemas predictivos",
+    "section": "12.7 Ejercicios",
+    "text": "12.7 Ejercicios",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Modelos de aplicación en sistemas predictivos</span>"
     ]
   },
   {
     "objectID": "03-unidad3/02-lda-gmm-author-topic.html",
     "href": "03-unidad3/02-lda-gmm-author-topic.html",
-    "title": "13  02-lda-gmm-author-topic",
+    "title": "13  LDA, GMM y Author-Topic Model",
     "section": "",
-    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "text": "13.1 Introducción\nEn el capítulo anterior se presentaron los tres modelos de aplicación de sistemas predictivos. En este capítulo se profundiza en cada uno de ellos, con implementaciones prácticas y comparaciones.",
     "crumbs": [
       "Unidad III. Aplicación de los Sistemas Predictivos",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>02-lda-gmm-author-topic</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>LDA, GMM y Author-Topic Model</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/02-lda-gmm-author-topic.html#introducción",
+    "href": "03-unidad3/02-lda-gmm-author-topic.html#introducción",
+    "title": "13  LDA, GMM y Author-Topic Model",
+    "section": "",
+    "text": "NotaIntuición\n\n\n\nCada modelo tiene su “especialidad”: LDA descubre temas en texto, GMM agrupa datos continuos, Author-Topic relaciona autores con temas. Piensa en ellos como herramientas de un taller: cada una sirve para un tipo de trabajo diferente.",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>LDA, GMM y Author-Topic Model</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/02-lda-gmm-author-topic.html#latent-dirichlet-allocation-lda",
+    "href": "03-unidad3/02-lda-gmm-author-topic.html#latent-dirichlet-allocation-lda",
+    "title": "13  LDA, GMM y Author-Topic Model",
+    "section": "13.2 Latent Dirichlet Allocation (LDA)",
+    "text": "13.2 Latent Dirichlet Allocation (LDA)\n\n13.2.1 Fundamento matemático\nLDA asume que cada documento es una mezcla de temas, y cada tema es una distribución sobre palabras. El proceso generativo es:\n\nPara cada tema \\(k\\), elegir \\(\\phi_k \\sim \\text{Dirichlet}(\\beta)\\)\nPara cada documento \\(d\\):\n\nElegir \\(\\theta_d \\sim \\text{Dirichlet}(\\alpha)\\)\nPara cada palabra \\(w_{d,n}\\):\n\nElegir \\(z_{d,n} \\sim \\text{Multinomial}(\\theta_d)\\)\nElegir \\(w_{d,n} \\sim \\text{Multinomial}(\\phi_{z_{d,n}})\\)\n\n\n\n\n\n13.2.2 Implementación con código\n\n\nCódigo\n# Implementación simplificada de LDA con Gibbs Sampling\nlda_gibbs &lt;- function(dtm, n_temas = 2, n_iter = 100, alpha = 0.1, beta = 0.1) {\n  n_docs &lt;- nrow(dtm)\n  n_palabras &lt;- ncol(dtm)\n  n_total &lt;- sum(dtm)\n\n  # Inicialización aleatoria de temas\n  set.seed(42)\n  temas &lt;- matrix(0, nrow = n_docs, ncol = n_palabras)\n  for (d in 1:n_docs) {\n    for (w in 1:n_palabras) {\n      if (dtm[d, w] &gt; 0) {\n        temas[d, w] &lt;- sample(1:n_temas, 1)\n      }\n    }\n  }\n\n  # Contadores\n  n_dk &lt;- matrix(0, nrow = n_docs, ncol = n_temas)\n  n_kw &lt;- matrix(0, nrow = n_temas, ncol = n_palabras)\n  n_k &lt;- numeric(n_temas)\n\n  for (d in 1:n_docs) {\n    for (w in 1:n_palabras) {\n      if (dtm[d, w] &gt; 0) {\n        k &lt;- temas[d, w]\n        n_dk[d, k] &lt;- n_dk[d, k] + dtm[d, w]\n        n_kw[k, w] &lt;- n_kw[k, w] + dtm[d, w]\n        n_k[k] &lt;- n_k[k] + dtm[d, w]\n      }\n    }\n  }\n\n  # Gibbs Sampling\n  for (iter in 1:n_iter) {\n    for (d in 1:n_docs) {\n      for (w in 1:n_palabras) {\n        if (dtm[d, w] &gt; 0) {\n          k_actual &lt;- temas[d, w]\n          n_dk[d, k_actual] &lt;- n_dk[d, k_actual] - dtm[d, w]\n          n_kw[k_actual, w] &lt;- n_kw[k_actual, w] - dtm[d, w]\n          n_k[k_actual] &lt;- n_k[k_actual] - dtm[d, w]\n\n          # Probabilidades\n          probs &lt;- numeric(n_temas)\n          for (k in 1:n_temas) {\n            probs[k] &lt;- (n_dk[d, k] + alpha) * (n_kw[k, w] + beta) / (n_k[k] + n_palabras * beta)\n          }\n          probs &lt;- probs / sum(probs)\n\n          # Muestrear nuevo tema\n          k_nuevo &lt;- sample(1:n_temas, 1, prob = probs)\n          temas[d, w] &lt;- k_nuevo\n          n_dk[d, k_nuevo] &lt;- n_dk[d, k_nuevo] + dtm[d, w]\n          n_kw[k_nuevo, w] &lt;- n_kw[k_nuevo, w] + dtm[d, w]\n          n_k[k_nuevo] &lt;- n_k[k_nuevo] + dtm[d, w]\n        }\n      }\n    }\n  }\n\n  # Distribuciones estimadas\n  theta &lt;- (n_dk + alpha) / rowSums(n_dk + alpha)\n  phi &lt;- (n_kw + beta) / rowSums(n_kw + beta)\n\n  return(list(theta = theta, phi = phi, temas = temas))\n}\n\n# Datos de ejemplo\ndocumentos &lt;- list(\n  c(\"gato\", \"come\", \"pescado\", \"gato\", \"duerme\"),\n  c(\"perro\", \"come\", \"carne\", \"perro\", \"corre\"),\n  c(\"gato\", \"duerme\", \"pescado\", \"gato\", \"come\"),\n  c(\"perro\", \"corre\", \"carne\", \"perro\", \"come\")\n)\n\n# Vocabulario\nvocabulario &lt;- unique(unlist(documentos))\ndtm &lt;- matrix(0, nrow = length(documentos), ncol = length(vocabulario))\nrownames(dtm) &lt;- paste0(\"Doc\", 1:length(documentos))\ncolnames(dtm) &lt;- vocabulario\n\nfor (i in seq_along(documentos)) {\n  for (palabra in documentos[[i]]) {\n    dtm[i, palabra] &lt;- dtm[i, palabra] + 1\n  }\n}\n\n# Ejecutar LDA\nresultado &lt;- lda_gibbs(dtm, n_temas = 2, n_iter = 50)\n\ncat(\"Distribución de temas por documento (theta):\\n\")\n\n\nDistribución de temas por documento (theta):\n\n\nCódigo\nprint(round(resultado$theta, 3))\n\n\n      [,1]  [,2]\n[1,] 0.981 0.019\n[2,] 0.019 0.981\n[3,] 0.981 0.019\n[4,] 0.019 0.981\n\n\nCódigo\ncat(\"\\nDistribución de palabras por tema (phi):\\n\")\n\n\n\nDistribución de palabras por tema (phi):\n\n\nCódigo\nprint(round(resultado$phi, 3))\n\n\n      [,1]  [,2]  [,3]  [,4]  [,5]  [,6]  [,7]\n[1,] 0.383 0.196 0.196 0.196 0.009 0.009 0.009\n[2,] 0.009 0.196 0.009 0.009 0.383 0.196 0.196\n\n\n\n\n13.2.3 Aplicación de LDA: análisis de reseñas\n\n\nCódigo\n# Reseñas de ejemplo\nresenas &lt;- list(\n  c(\"bueno\", \"calidad\", \"precio\", \"recomendado\"),\n  c(\"malo\", \"caro\", \"devolver\", \"calidad\"),\n  c(\"bueno\", \"precio\", \"rapido\", \"recomendado\"),\n  c(\"malo\", \"caro\", \"devolver\", \"lento\"),\n  c(\"bueno\", \"calidad\", \"rapido\", \"recomendado\")\n)\n\n# Vocabulario\nvocab_resenas &lt;- unique(unlist(resenas))\ndtm_resenas &lt;- matrix(0, nrow = length(resenas), ncol = length(vocab_resenas))\nrownames(dtm_resenas) &lt;- paste0(\"Resena\", 1:length(resenas))\ncolnames(dtm_resenas) &lt;- vocab_resenas\n\nfor (i in seq_along(resenas)) {\n  for (palabra in resenas[[i]]) {\n    dtm_resenas[i, palabra] &lt;- dtm_resenas[i, palabra] + 1\n  }\n}\n\n# Ejecutar LDA\nresultado_resenas &lt;- lda_gibbs(dtm_resenas, n_temas = 2, n_iter = 50)\n\ncat(\"Distribución de temas por reseña (theta):\\n\")\n\n\nDistribución de temas por reseña (theta):\n\n\nCódigo\nprint(round(resultado_resenas$theta, 3))\n\n\n      [,1]  [,2]\n[1,] 0.024 0.976\n[2,] 0.976 0.024\n[3,] 0.024 0.976\n[4,] 0.976 0.024\n[5,] 0.024 0.976\n\n\nCódigo\ncat(\"\\nDistribución de palabras por tema (phi):\\n\")\n\n\n\nDistribución de palabras por tema (phi):\n\n\nCódigo\nprint(round(resultado_resenas$phi, 3))\n\n\n      [,1]  [,2]  [,3]  [,4]  [,5]  [,6]  [,7]  [,8]  [,9]\n[1,] 0.011 0.124 0.011 0.011 0.236 0.236 0.236 0.011 0.124\n[2,] 0.240 0.163 0.163 0.240 0.008 0.008 0.008 0.163 0.008",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>LDA, GMM y Author-Topic Model</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/02-lda-gmm-author-topic.html#gaussian-mixture-model-gmm",
+    "href": "03-unidad3/02-lda-gmm-author-topic.html#gaussian-mixture-model-gmm",
+    "title": "13  LDA, GMM y Author-Topic Model",
+    "section": "13.3 Gaussian Mixture Model (GMM)",
+    "text": "13.3 Gaussian Mixture Model (GMM)\n\n13.3.1 Fundamento matemático\nGMM asume que los datos provienen de una mezcla de \\(K\\) distribuciones gaussianas:\n\\[p(x) = \\sum_{k=1}^K \\pi_k \\mathcal{N}(x | \\mu_k, \\Sigma_k)\\]\nDonde \\(\\pi_k\\) son los pesos de mezcla, \\(\\mu_k\\) las medias y \\(\\Sigma_k\\) las covarianzas.\n\n\n\nGaussian Mixture Model: mezcla de componentes gaussianas\n\n\n\n\n13.3.2 Implementación con código\n\n\nCódigo\n# Implementación simplificada de GMM con EM (1D)\ngmm_em &lt;- function(datos, n_componentes = 2, n_iter = 50) {\n  n &lt;- length(datos)\n\n  # Inicialización\n  set.seed(42)\n  mu &lt;- quantile(datos, probs = seq(0.1, 0.9, length.out = n_componentes))\n  sigma &lt;- rep(sd(datos) / n_componentes, n_componentes)\n  pi &lt;- rep(1 / n_componentes, n_componentes)\n\n  for (iter in 1:n_iter) {\n    # E-step: calcular responsabilidades\n    resp &lt;- matrix(0, nrow = n, ncol = n_componentes)\n    for (k in 1:n_componentes) {\n      resp[, k] &lt;- pi[k] * dnorm(datos, mean = mu[k], sd = sigma[k])\n    }\n    resp &lt;- resp / rowSums(resp)\n\n    # M-step: actualizar parámetros\n    nk &lt;- colSums(resp)\n    pi &lt;- nk / n\n    mu &lt;- colSums(resp * datos) / nk\n    sigma &lt;- sqrt(colSums(resp * (datos - matrix(mu, nrow = n, ncol = n_componentes, byrow = TRUE))^2) / nk)\n  }\n\n  return(list(mu = mu, sigma = sigma, pi = pi, resp = resp))\n}\n\n# Datos simulados\nset.seed(42)\ndatos &lt;- c(rnorm(300, mean = 0, sd = 1), rnorm(200, mean = 5, sd = 1.5))\n\n# Ejecutar GMM\nresultado_gmm &lt;- gmm_em(datos, n_componentes = 2, n_iter = 50)\n\ncat(\"Medias estimadas:\", round(resultado_gmm$mu, 3), \"\\n\")\n\n\nMedias estimadas: -0.023 4.917 \n\n\nCódigo\ncat(\"Desviaciones estándar estimadas:\", round(resultado_gmm$sigma, 3), \"\\n\")\n\n\nDesviaciones estándar estimadas: 0.989 1.449 \n\n\nCódigo\ncat(\"Pesos de mezcla:\", round(resultado_gmm$pi, 3), \"\\n\")\n\n\nPesos de mezcla: 0.598 0.402 \n\n\n\n\n13.3.3 Aplicación de GMM: clustering\n\n\nCódigo\nset.seed(42)\n\n# Datos bidimensionales de dos componentes\nn &lt;- 400\ncomponente &lt;- sample(1:2, n, replace = TRUE, prob = c(0.6, 0.4))\n\nx &lt;- numeric(n)\ny &lt;- numeric(n)\nx[componente == 1] &lt;- rnorm(sum(componente == 1), mean = 0, sd = 1)\ny[componente == 1] &lt;- rnorm(sum(componente == 1), mean = 0, sd = 1)\nx[componente == 2] &lt;- rnorm(sum(componente == 2), mean = 5, sd = 1.5)\ny[componente == 2] &lt;- rnorm(sum(componente == 2), mean = 5, sd = 1.5)\n\n# Visualización\nplot(x, y, pch = 19, col = ifelse(componente == 1, rgb(0.2, 0.4, 0.8, 0.5), rgb(0.8, 0.3, 0.3, 0.5)),\n     main = \"GMM: clustering de datos bidimensionales\",\n     xlab = \"X\", ylab = \"Y\")\nlegend(\"topright\", legend = c(\"Componente 1\", \"Componente 2\"),\n       col = c(\"steelblue\", \"coral\"), pch = 19)\n\n\n\n\n\n\n\n\nFigura 13.1: GMM: clustering de datos bidimensionales",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>LDA, GMM y Author-Topic Model</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/02-lda-gmm-author-topic.html#author-topic-model",
+    "href": "03-unidad3/02-lda-gmm-author-topic.html#author-topic-model",
+    "title": "13  LDA, GMM y Author-Topic Model",
+    "section": "13.4 Author-Topic Model",
+    "text": "13.4 Author-Topic Model\n\n13.4.1 Fundamento matemático\nEl Author-Topic Model extiende LDA para modelar la relación entre autores y temas. Cada autor tiene una distribución de temas, y cada documento de un autor se genera a partir de esa distribución.\n\n\n\nAuthor-Topic Model: autores, temas y palabras\n\n\n\n\n13.4.2 Implementación con código\n\n\nCódigo\n# Implementación simplificada del Author-Topic Model\nauthor_topic_gibbs &lt;- function(dtm, autores, n_temas = 2, n_iter = 50, alpha = 0.1, beta = 0.1) {\n  n_docs &lt;- nrow(dtm)\n  n_palabras &lt;- ncol(dtm)\n  n_autores &lt;- length(unique(autores))\n\n  # Mapear autores a índices\n  autores_idx &lt;- as.integer(factor(autores))\n\n  # Inicialización\n  set.seed(42)\n  temas &lt;- matrix(0, nrow = n_docs, ncol = n_palabras)\n  for (d in 1:n_docs) {\n    for (w in 1:n_palabras) {\n      if (dtm[d, w] &gt; 0) {\n        temas[d, w] &lt;- sample(1:n_temas, 1)\n      }\n    }\n  }\n\n  # Contadores\n  n_ak &lt;- matrix(0, nrow = n_autores, ncol = n_temas)\n  n_kw &lt;- matrix(0, nrow = n_temas, ncol = n_palabras)\n  n_k &lt;- numeric(n_temas)\n\n  for (d in 1:n_docs) {\n    a &lt;- autores_idx[d]\n    for (w in 1:n_palabras) {\n      if (dtm[d, w] &gt; 0) {\n        k &lt;- temas[d, w]\n        n_ak[a, k] &lt;- n_ak[a, k] + dtm[d, w]\n        n_kw[k, w] &lt;- n_kw[k, w] + dtm[d, w]\n        n_k[k] &lt;- n_k[k] + dtm[d, w]\n      }\n    }\n  }\n\n  # Gibbs Sampling\n  for (iter in 1:n_iter) {\n    for (d in 1:n_docs) {\n      a &lt;- autores_idx[d]\n      for (w in 1:n_palabras) {\n        if (dtm[d, w] &gt; 0) {\n          k_actual &lt;- temas[d, w]\n          n_ak[a, k_actual] &lt;- n_ak[a, k_actual] - dtm[d, w]\n          n_kw[k_actual, w] &lt;- n_kw[k_actual, w] - dtm[d, w]\n          n_k[k_actual] &lt;- n_k[k_actual] - dtm[d, w]\n\n          probs &lt;- numeric(n_temas)\n          for (k in 1:n_temas) {\n            probs[k] &lt;- (n_ak[a, k] + alpha) * (n_kw[k, w] + beta) / (n_k[k] + n_palabras * beta)\n          }\n          probs &lt;- probs / sum(probs)\n\n          k_nuevo &lt;- sample(1:n_temas, 1, prob = probs)\n          temas[d, w] &lt;- k_nuevo\n          n_ak[a, k_nuevo] &lt;- n_ak[a, k_nuevo] + dtm[d, w]\n          n_kw[k_nuevo, w] &lt;- n_kw[k_nuevo, w] + dtm[d, w]\n          n_k[k_nuevo] &lt;- n_k[k_nuevo] + dtm[d, w]\n        }\n      }\n    }\n  }\n\n  # Distribuciones estimadas\n  theta &lt;- (n_ak + alpha) / rowSums(n_ak + alpha)\n  phi &lt;- (n_kw + beta) / rowSums(n_kw + beta)\n\n  return(list(theta = theta, phi = phi, temas = temas))\n}\n\n# Datos de ejemplo con autores\ndocumentos &lt;- list(\n  c(\"gato\", \"come\", \"pescado\", \"gato\", \"duerme\"),\n  c(\"perro\", \"come\", \"carne\", \"perro\", \"corre\"),\n  c(\"gato\", \"duerme\", \"pescado\", \"gato\", \"come\"),\n  c(\"perro\", \"corre\", \"carne\", \"perro\", \"come\")\n)\n\nautores &lt;- c(\"Autor A\", \"Autor A\", \"Autor B\", \"Autor B\")\n\n# Vocabulario\nvocabulario &lt;- unique(unlist(documentos))\ndtm &lt;- matrix(0, nrow = length(documentos), ncol = length(vocabulario))\nrownames(dtm) &lt;- paste0(\"Doc\", 1:length(documentos))\ncolnames(dtm) &lt;- vocabulario\n\nfor (i in seq_along(documentos)) {\n  for (palabra in documentos[[i]]) {\n    dtm[i, palabra] &lt;- dtm[i, palabra] + 1\n  }\n}\n\n# Ejecutar Author-Topic Model\nresultado_at &lt;- author_topic_gibbs(dtm, autores, n_temas = 2, n_iter = 50)\n\ncat(\"Distribución de temas por autor (theta):\\n\")\n\n\nDistribución de temas por autor (theta):\n\n\nCódigo\nprint(round(resultado_at$theta, 3))\n\n\n     [,1] [,2]\n[1,] 0.99 0.01\n[2,] 0.99 0.01\n\n\nCódigo\ncat(\"\\nDistribución de palabras por tema (phi):\\n\")\n\n\n\nDistribución de palabras por tema (phi):\n\n\nCódigo\nprint(round(resultado_at$phi, 3))\n\n\n      [,1]  [,2]  [,3]  [,4]  [,5]  [,6]  [,7]\n[1,] 0.198 0.198 0.101 0.101 0.198 0.101 0.101\n[2,] 0.143 0.143 0.143 0.143 0.143 0.143 0.143",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>LDA, GMM y Author-Topic Model</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/02-lda-gmm-author-topic.html#comparación-de-los-tres-modelos",
+    "href": "03-unidad3/02-lda-gmm-author-topic.html#comparación-de-los-tres-modelos",
+    "title": "13  LDA, GMM y Author-Topic Model",
+    "section": "13.5 Comparación de los tres modelos",
+    "text": "13.5 Comparación de los tres modelos\n\n\n\n\n\n\n\n\n\nCaracterística\nLDA\nGMM\nAuthor-Topic\n\n\n\n\nTipo de datos\nTexto\nContinuos\nTexto con autores\n\n\nVariables latentes\nTemas por documento\nComponentes gaussianas\nTemas por autor\n\n\nObjetivo\nDescubrir temas\nAgrupar datos\nRelacionar autores y temas\n\n\nAlgoritmo\nGibbs Sampling / Variacional\nEM\nGibbs Sampling\n\n\nAplicación\nAnálisis de textos\nClustering\nAnálisis bibliométrico",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>LDA, GMM y Author-Topic Model</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/02-lda-gmm-author-topic.html#resumen",
+    "href": "03-unidad3/02-lda-gmm-author-topic.html#resumen",
+    "title": "13  LDA, GMM y Author-Topic Model",
+    "section": "13.6 Resumen",
+    "text": "13.6 Resumen\n\n\n\n\n\n\n\n\nModelo\nFundamento\nAplicación\n\n\n\n\nLDA\nMezcla de temas por documento\nDescubrimiento de temas\n\n\nGMM\nMezcla de gaussianas\nClustering de datos continuos\n\n\nAuthor-Topic\nMezcla de temas por autor\nAnálisis de autores y temas",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>LDA, GMM y Author-Topic Model</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/02-lda-gmm-author-topic.html#ejercicios",
+    "href": "03-unidad3/02-lda-gmm-author-topic.html#ejercicios",
+    "title": "13  LDA, GMM y Author-Topic Model",
+    "section": "13.7 Ejercicios",
+    "text": "13.7 Ejercicios",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>LDA, GMM y Author-Topic Model</span>"
     ]
   },
   {
     "objectID": "03-unidad3/03-herramientas-sistemas-predictivos.html",
     "href": "03-unidad3/03-herramientas-sistemas-predictivos.html",
-    "title": "14  03-herramientas-sistemas-predictivos",
+    "title": "14  Herramientas de sistemas predictivos",
     "section": "",
-    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "text": "14.1 ¿Qué son las herramientas de sistemas predictivos?\nLas herramientas de sistemas predictivos son el conjunto de tecnologías (lenguajes, bibliotecas, plataformas, software y sistemas de almacenamiento) que permiten construir, desplegar y mantener sistemas predictivos en producción.",
     "crumbs": [
       "Unidad III. Aplicación de los Sistemas Predictivos",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>03-herramientas-sistemas-predictivos</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Herramientas de sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/03-herramientas-sistemas-predictivos.html#qué-son-las-herramientas-de-sistemas-predictivos",
+    "href": "03-unidad3/03-herramientas-sistemas-predictivos.html#qué-son-las-herramientas-de-sistemas-predictivos",
+    "title": "14  Herramientas de sistemas predictivos",
+    "section": "",
+    "text": "NotaIntuición\n\n\n\nPiensa en las herramientas como el “taller” donde construyes tus sistemas predictivos. Los lenguajes de programación son las herramientas manuales; las bibliotecas son las piezas prefabricadas; las plataformas son las máquinas; el software estadístico son los instrumentos de precisión; y el almacenamiento es el almacén donde guardas los materiales.",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Herramientas de sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/03-herramientas-sistemas-predictivos.html#lenguajes-de-programación",
+    "href": "03-unidad3/03-herramientas-sistemas-predictivos.html#lenguajes-de-programación",
+    "title": "14  Herramientas de sistemas predictivos",
+    "section": "14.2 Lenguajes de programación",
+    "text": "14.2 Lenguajes de programación\n\n14.2.1 R\nR es un lenguaje especializado en estadística y análisis de datos. Es ideal para prototipado rápido y análisis exploratorio.\nVentajas: - Ecosistema estadístico maduro (CRAN) - Sintaxis concisa para análisis de datos - Visualización de alta calidad (ggplot2)\nDesventajas: - Rendimiento inferior a Python para grandes volúmenes - Menos versátil para producción\n\n\nCódigo\n# Ejemplo de análisis de datos con R base\nset.seed(42)\ndatos &lt;- data.frame(\n  grupo = rep(c(\"A\", \"B\"), each = 50),\n  valor = c(rnorm(50, mean = 10, sd = 2), rnorm(50, mean = 15, sd = 3))\n)\n\n# Estadísticas por grupo\naggregate(valor ~ grupo, data = datos, FUN = mean)\n\n\n  grupo     valor\n1     A  9.928656\n2     B 15.302104\n\n\nCódigo\n# Visualización\nboxplot(valor ~ grupo, data = datos, col = c(\"steelblue\", \"coral\"),\n        main = \"Comparación de grupos\", xlab = \"Grupo\", ylab = \"Valor\")\n\n\n\n\n\n\n\n\nFigura 14.1: R: análisis de datos con R base\n\n\n\n\n\n\n\n14.2.2 Python\nPython es un lenguaje versátil con un ecosistema científico muy desarrollado. Es ideal para producción y para integrar modelos con sistemas existentes.\nVentajas: - Ecosistema científico completo (NumPy, pandas, scikit-learn) - Versátil para producción (APIs, servicios web) - Gran comunidad y documentación\nDesventajas: - Sintaxis más verbose que R para análisis estadístico - Requiere más configuración para análisis exploratorio\n\n\n14.2.3 Comparación R vs Python\n\n\n\n\n\n\n\n\nCaracterística\nR\nPython\n\n\n\n\nEnfoque principal\nEstadística y análisis de datos\nPropósito general\n\n\nEcosistema estadístico\nCRAN (muy maduro)\nscipy, statsmodels\n\n\nAprendizaje automático\ncaret, mlr\nscikit-learn, TensorFlow\n\n\nVisualización\nggplot2\nmatplotlib, seaborn\n\n\nProducción\nPlumber, Shiny\nFlask, FastAPI\n\n\nVelocidad\nMenor\nMayor",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Herramientas de sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/03-herramientas-sistemas-predictivos.html#bibliotecas-para-minería-de-datos",
+    "href": "03-unidad3/03-herramientas-sistemas-predictivos.html#bibliotecas-para-minería-de-datos",
+    "title": "14  Herramientas de sistemas predictivos",
+    "section": "14.3 Bibliotecas para minería de datos",
+    "text": "14.3 Bibliotecas para minería de datos\n\n14.3.1 R\n\n\n\nBiblioteca\nUso\n\n\n\n\ndplyr\nManipulación de datos\n\n\ntidyr\nLimpieza de datos\n\n\ncaret\nModelado predictivo\n\n\nmlr3\nAprendizaje automático\n\n\nrandomForest\nBosques aleatorios\n\n\nxgboost\nGradient boosting\n\n\n\n\n\n14.3.2 Python\n\n\n\nBiblioteca\nUso\n\n\n\n\npandas\nManipulación de datos\n\n\nscikit-learn\nAprendizaje automático\n\n\nxgboost\nGradient boosting\n\n\nlightgbm\nGradient boosting\n\n\ntensorflow\nDeep learning\n\n\npytorch\nDeep learning\n\n\n\n\n\nCódigo\n# Ejemplo de uso de bibliotecas en R\n# (Sin instalar paquetes, solo demostración conceptual)\n\ncat(\"Bibliotecas de R para minería de datos:\\n\")\n\n\nBibliotecas de R para minería de datos:\n\n\nCódigo\ncat(\"- dplyr: manipulación de datos\\n\")\n\n\n- dplyr: manipulación de datos\n\n\nCódigo\ncat(\"- caret: modelado predictivo\\n\")\n\n\n- caret: modelado predictivo\n\n\nCódigo\ncat(\"- randomForest: bosques aleatorios\\n\")\n\n\n- randomForest: bosques aleatorios\n\n\nCódigo\ncat(\"- xgboost: gradient boosting\\n\\n\")\n\n\n- xgboost: gradient boosting\n\n\nCódigo\ncat(\"Bibliotecas de Python para minería de datos:\\n\")\n\n\nBibliotecas de Python para minería de datos:\n\n\nCódigo\ncat(\"- pandas: manipulación de datos\\n\")\n\n\n- pandas: manipulación de datos\n\n\nCódigo\ncat(\"- scikit-learn: aprendizaje automático\\n\")\n\n\n- scikit-learn: aprendizaje automático\n\n\nCódigo\ncat(\"- xgboost: gradient boosting\\n\")\n\n\n- xgboost: gradient boosting\n\n\nCódigo\ncat(\"- tensorflow: deep learning\\n\")\n\n\n- tensorflow: deep learning",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Herramientas de sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/03-herramientas-sistemas-predictivos.html#plataformas-para-análisis-de-datos",
+    "href": "03-unidad3/03-herramientas-sistemas-predictivos.html#plataformas-para-análisis-de-datos",
+    "title": "14  Herramientas de sistemas predictivos",
+    "section": "14.4 Plataformas para análisis de datos",
+    "text": "14.4 Plataformas para análisis de datos\n\n14.4.1 Plataformas locales\n\nJupyter Notebook: entorno interactivo para análisis de datos\nRStudio: IDE para R\nVS Code: editor con extensiones para R y Python\nNeovim: editor con plugins para R y Python\n\n\n\n14.4.2 Plataformas en la nube\n\nGoogle Colab: notebooks en la nube con GPU gratuita\nKaggle: plataforma de competiciones de ciencia de datos\nDatabricks: plataforma de análisis de datos a gran escala\nAWS SageMaker: plataforma de machine learning de AWS\n\n\n\n14.4.3 Plataformas de despliegue\n\nShiny: aplicaciones web interactivas con R\nStreamlit: aplicaciones web interactivas con Python\nFastAPI: APIs para modelos predictivos\nPlumber: APIs para modelos predictivos en R\n\n\n\nCódigo\n# Diagrama conceptual de plataformas\nplataformas &lt;- data.frame(\n  tipo = c(\"Local\", \"Local\", \"Nube\", \"Nube\", \"Despliegue\", \"Despliegue\"),\n  nombre = c(\"Jupyter\", \"RStudio\", \"Colab\", \"Databricks\", \"Shiny\", \"FastAPI\"),\n  lenguaje = c(\"Python\", \"R\", \"Python\", \"Python/R\", \"R\", \"Python\")\n)\n\nprint(plataformas)\n\n\n        tipo     nombre lenguaje\n1      Local    Jupyter   Python\n2      Local    RStudio        R\n3       Nube      Colab   Python\n4       Nube Databricks Python/R\n5 Despliegue      Shiny        R\n6 Despliegue    FastAPI   Python",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Herramientas de sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/03-herramientas-sistemas-predictivos.html#software-estadístico",
+    "href": "03-unidad3/03-herramientas-sistemas-predictivos.html#software-estadístico",
+    "title": "14  Herramientas de sistemas predictivos",
+    "section": "14.5 Software estadístico",
+    "text": "14.5 Software estadístico\n\n14.5.1 Software libre\n\nR: lenguaje y entorno estadístico\nPython (scipy, statsmodels): bibliotecas estadísticas\nOctave: alternativa libre a MATLAB\nScilab: alternativa libre a MATLAB\n\n\n\n14.5.2 Software propietario\n\nMATLAB: análisis numérico y estadístico\nSPSS: análisis estadístico en ciencias sociales\nSAS: análisis estadístico en empresas\nStata: análisis estadístico en economía\n\n\n\nCódigo\n# Comparación de software estadístico\nsoftware &lt;- data.frame(\n  nombre = c(\"R\", \"Python\", \"MATLAB\", \"SPSS\", \"SAS\", \"Stata\"),\n  licencia = c(\"Libre\", \"Libre\", \"Propietario\", \"Propietario\", \"Propietario\", \"Propietario\"),\n  uso_principal = c(\"Estadística general\", \"Ciencia de datos\", \"Ingeniería\", \"Ciencias sociales\", \"Empresas\", \"Economía\")\n)\n\nprint(software)\n\n\n  nombre    licencia       uso_principal\n1      R       Libre Estadística general\n2 Python       Libre    Ciencia de datos\n3 MATLAB Propietario          Ingeniería\n4   SPSS Propietario   Ciencias sociales\n5    SAS Propietario            Empresas\n6  Stata Propietario            Economía",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Herramientas de sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/03-herramientas-sistemas-predictivos.html#herramientas-de-almacenamiento",
+    "href": "03-unidad3/03-herramientas-sistemas-predictivos.html#herramientas-de-almacenamiento",
+    "title": "14  Herramientas de sistemas predictivos",
+    "section": "14.6 Herramientas de almacenamiento",
+    "text": "14.6 Herramientas de almacenamiento\n\n14.6.1 Batch\nEl procesamiento batch procesa grandes volúmenes de datos en lotes, generalmente de forma programada.\nHerramientas: - Hadoop: ecosistema de procesamiento batch - Spark: procesamiento distribuido - Apache Airflow: orquestación de flujos batch\n\n\n14.6.2 Streaming\nEl procesamiento streaming procesa datos en tiempo real, a medida que llegan.\nHerramientas: - Apache Kafka: plataforma de streaming de eventos - Apache Flink: procesamiento de streams - Apache Spark Streaming: extensión de Spark para streaming\n\n\nCódigo\n# Diagrama conceptual\ncat(\"Procesamiento Batch:\\n\")\n\n\nProcesamiento Batch:\n\n\nCódigo\ncat(\"- Procesa grandes volúmenes en lotes\\n\")\n\n\n- Procesa grandes volúmenes en lotes\n\n\nCódigo\ncat(\"- Ejemplo: Hadoop, Spark\\n\")\n\n\n- Ejemplo: Hadoop, Spark\n\n\nCódigo\ncat(\"- Latencia: alta (minutos a horas)\\n\")\n\n\n- Latencia: alta (minutos a horas)\n\n\nCódigo\ncat(\"- Caso de uso: análisis histórico\\n\\n\")\n\n\n- Caso de uso: análisis histórico\n\n\nCódigo\ncat(\"Procesamiento Streaming:\\n\")\n\n\nProcesamiento Streaming:\n\n\nCódigo\ncat(\"- Procesa datos en tiempo real\\n\")\n\n\n- Procesa datos en tiempo real\n\n\nCódigo\ncat(\"- Ejemplo: Kafka, Flink\\n\")\n\n\n- Ejemplo: Kafka, Flink\n\n\nCódigo\ncat(\"- Latencia: baja (milisegundos a segundos)\\n\")\n\n\n- Latencia: baja (milisegundos a segundos)\n\n\nCódigo\ncat(\"- Caso de uso: detección de fraude, monitoreo\\n\")\n\n\n- Caso de uso: detección de fraude, monitoreo",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Herramientas de sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/03-herramientas-sistemas-predictivos.html#ejemplo-integrador-pipeline-de-sistema-predictivo",
+    "href": "03-unidad3/03-herramientas-sistemas-predictivos.html#ejemplo-integrador-pipeline-de-sistema-predictivo",
+    "title": "14  Herramientas de sistemas predictivos",
+    "section": "14.7 Ejemplo integrador: pipeline de sistema predictivo",
+    "text": "14.7 Ejemplo integrador: pipeline de sistema predictivo\n\n\nCódigo\n# Pipeline conceptual\ncat(\"Pipeline de un sistema predictivo:\\n\")\n\n\nPipeline de un sistema predictivo:\n\n\nCódigo\ncat(\"1. Recolección de datos (Batch/Streaming)\\n\")\n\n\n1. Recolección de datos (Batch/Streaming)\n\n\nCódigo\ncat(\"2. Almacenamiento (Base de datos, Data Lake)\\n\")\n\n\n2. Almacenamiento (Base de datos, Data Lake)\n\n\nCódigo\ncat(\"3. Procesamiento (ETL, limpieza)\\n\")\n\n\n3. Procesamiento (ETL, limpieza)\n\n\nCódigo\ncat(\"4. Modelado (R, Python, scikit-learn)\\n\")\n\n\n4. Modelado (R, Python, scikit-learn)\n\n\nCódigo\ncat(\"5. Evaluación (métricas, validación)\\n\")\n\n\n5. Evaluación (métricas, validación)\n\n\nCódigo\ncat(\"6. Despliegue (API, Shiny, Streamlit)\\n\")\n\n\n6. Despliegue (API, Shiny, Streamlit)\n\n\nCódigo\ncat(\"7. Monitoreo (rendimiento, deriva)\\n\")\n\n\n7. Monitoreo (rendimiento, deriva)\n\n\n\n\n\nPipeline de un sistema predictivo",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Herramientas de sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/03-herramientas-sistemas-predictivos.html#resumen",
+    "href": "03-unidad3/03-herramientas-sistemas-predictivos.html#resumen",
+    "title": "14  Herramientas de sistemas predictivos",
+    "section": "14.8 Resumen",
+    "text": "14.8 Resumen\n\n\n\nCategoría\nHerramientas principales\n\n\n\n\nLenguajes\nR, Python\n\n\nBibliotecas\ndplyr, pandas, scikit-learn, caret\n\n\nPlataformas\nJupyter, RStudio, Colab, Databricks\n\n\nSoftware estadístico\nR, Python, MATLAB, SPSS, SAS\n\n\nAlmacenamiento\nHadoop, Spark (batch); Kafka, Flink (streaming)",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Herramientas de sistemas predictivos</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/03-herramientas-sistemas-predictivos.html#ejercicios",
+    "href": "03-unidad3/03-herramientas-sistemas-predictivos.html#ejercicios",
+    "title": "14  Herramientas de sistemas predictivos",
+    "section": "14.9 Ejercicios",
+    "text": "14.9 Ejercicios",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Herramientas de sistemas predictivos</span>"
     ]
   },
   {
     "objectID": "03-unidad3/04-caso-practico-integral.html",
     "href": "03-unidad3/04-caso-practico-integral.html",
-    "title": "15  04-caso-practico-integral",
+    "title": "15  Caso práctico integral",
     "section": "",
-    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "text": "15.1 Introducción\nEste capítulo integra todos los conceptos del libro en un caso práctico completo. Se aborda un problema de predicción de abandono de clientes (churn) en una empresa de telecomunicaciones, aplicando las cinco fases del proceso de análisis predictivo, los métodos probabilísticos y los modelos de aplicación.",
     "crumbs": [
       "Unidad III. Aplicación de los Sistemas Predictivos",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>04-caso-practico-integral</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Caso práctico integral</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/04-caso-practico-integral.html#introducción",
+    "href": "03-unidad3/04-caso-practico-integral.html#introducción",
+    "title": "15  Caso práctico integral",
+    "section": "",
+    "text": "NotaIntuición\n\n\n\nPiensa en este caso práctico como un “ensayo general” de todo lo aprendido. Vas a recorrer el proceso completo: desde definir el problema hasta desplegar el modelo, pasando por la recolección de datos, el análisis, el modelado y la evaluación. Es la oportunidad de integrar los conceptos de las tres unidades.",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Caso práctico integral</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/04-caso-practico-integral.html#fase-1-definir-el-proyecto",
+    "href": "03-unidad3/04-caso-practico-integral.html#fase-1-definir-el-proyecto",
+    "title": "15  Caso práctico integral",
+    "section": "15.2 Fase 1: Definir el proyecto",
+    "text": "15.2 Fase 1: Definir el proyecto\n\n15.2.1 Contexto del problema\nUna empresa de telecomunicaciones quiere predecir qué clientes abandonarán el servicio en los próximos 3 meses. El objetivo es identificar a los clientes en riesgo para tomar acciones de retención.\n\n\n15.2.2 Variable objetivo y métricas\n\nVariable objetivo: abandono del cliente (sí/no)\nVariables predictoras: uso del servicio, facturación, tiempo como cliente, quejas, etc.\nMétrica de evaluación: precisión, recall, F1-score, AUC-ROC\n\n\n\n15.2.3 Roles del proyecto\n\n\n\nRol\nResponsabilidad\n\n\n\n\nAnalista de negocio\nDefinir el problema y las métricas\n\n\nEstadista / Minero de datos\nExplorar datos y entrenar modelos\n\n\nAnalista de TI\nIntegrar el modelo en producción\n\n\nAdministrador de proyecto\nCoordinar el equipo y los recursos",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Caso práctico integral</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/04-caso-practico-integral.html#fase-2-recolectar-datos",
+    "href": "03-unidad3/04-caso-practico-integral.html#fase-2-recolectar-datos",
+    "title": "15  Caso práctico integral",
+    "section": "15.3 Fase 2: Recolectar datos",
+    "text": "15.3 Fase 2: Recolectar datos\n\n15.3.1 Simulación de datos\n\n\nCódigo\nset.seed(42)\nn &lt;- 1000\n\n# Simulación de datos de clientes\ndatos &lt;- data.frame(\n  cliente_id = 1:n,\n  tiempo_cliente = sample(1:60, n, replace = TRUE),\n  uso_mensual = rnorm(n, mean = 500, sd = 150),\n  facturacion = rnorm(n, mean = 800, sd = 200),\n  quejas = rpois(n, lambda = 0.5),\n  abandono = NA\n)\n\n# Generar abandono basado en las variables\nprob_abandono &lt;- plogis(-2 + 0.01 * datos$quejas - 0.005 * datos$tiempo_cliente + 0.001 * datos$facturacion)\ndatos$abandono &lt;- rbinom(n, 1, prob_abandono)\n\ncat(\"Distribución de abandono:\\n\")\n\n\nDistribución de abandono:\n\n\nCódigo\nprint(table(datos$abandono))\n\n\n\n  0   1 \n785 215 \n\n\nCódigo\ncat(\"\\nResumen estadístico:\\n\")\n\n\n\nResumen estadístico:\n\n\nCódigo\nprint(summary(datos[, c(\"tiempo_cliente\", \"uso_mensual\", \"facturacion\", \"quejas\")]))\n\n\n tiempo_cliente   uso_mensual      facturacion         quejas    \n Min.   : 1.00   Min.   : 55.87   Min.   : 127.0   Min.   :0.00  \n 1st Qu.:18.00   1st Qu.:396.67   1st Qu.: 676.4   1st Qu.:0.00  \n Median :32.00   Median :511.25   Median : 818.6   Median :0.00  \n Mean   :31.51   Mean   :506.14   Mean   : 812.7   Mean   :0.49  \n 3rd Qu.:45.00   3rd Qu.:612.53   3rd Qu.: 944.1   3rd Qu.:1.00  \n Max.   :60.00   Max.   :979.57   Max.   :1425.0   Max.   :4.00  \n\n\n\n\n15.3.2 Limpieza de datos\n\n\nCódigo\n# Verificar valores faltantes\ncat(\"Valores faltantes por columna:\\n\")\n\n\nValores faltantes por columna:\n\n\nCódigo\nprint(colSums(is.na(datos)))\n\n\n    cliente_id tiempo_cliente    uso_mensual    facturacion         quejas \n             0              0              0              0              0 \n      abandono \n             0 \n\n\nCódigo\n# Detectar atípicos en facturacion\nQ1 &lt;- quantile(datos$facturacion, 0.25)\nQ3 &lt;- quantile(datos$facturacion, 0.75)\nIQR &lt;- Q3 - Q1\nlimite_inferior &lt;- Q1 - 1.5 * IQR\nlimite_superior &lt;- Q3 + 1.5 * IQR\n\natipicos &lt;- datos$facturacion &lt; limite_inferior | datos$facturacion &gt; limite_superior\ncat(\"\\nNúmero de atípicos en facturacion:\", sum(atipicos), \"\\n\")\n\n\n\nNúmero de atípicos en facturacion: 5 \n\n\nCódigo\n# Visualización\nboxplot(datos$facturacion, main = \"Facturación: detección de atípicos\",\n        ylab = \"Facturación ($)\", col = \"steelblue\")\n\n\n\n\n\n\n\n\nFigura 15.1: Limpieza de datos: valores faltantes y atípicos",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Caso práctico integral</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/04-caso-practico-integral.html#fase-3-análisis-de-datos",
+    "href": "03-unidad3/04-caso-practico-integral.html#fase-3-análisis-de-datos",
+    "title": "15  Caso práctico integral",
+    "section": "15.4 Fase 3: Análisis de datos",
+    "text": "15.4 Fase 3: Análisis de datos\n\n15.4.1 Análisis exploratorio\n\n\nCódigo\npar(mfrow = c(1, 3))\n\n# Tiempo como cliente vs abandono\nboxplot(tiempo_cliente ~ abandono, data = datos,\n        main = \"Tiempo como cliente vs abandono\",\n        xlab = \"Abandono\", ylab = \"Meses\", col = c(\"steelblue\", \"coral\"))\n\n# Uso mensual vs abandono\nboxplot(uso_mensual ~ abandono, data = datos,\n        main = \"Uso mensual vs abandono\",\n        xlab = \"Abandono\", ylab = \"Uso mensual\", col = c(\"steelblue\", \"coral\"))\n\n# Quejas vs abandono\nboxplot(quejas ~ abandono, data = datos,\n        main = \"Quejas vs abandono\",\n        xlab = \"Abandono\", ylab = \"Quejas\", col = c(\"steelblue\", \"coral\"))\n\n\n\n\n\n\n\n\nFigura 15.2: Análisis exploratorio: relación de variables con abandono\n\n\n\n\n\n\n\n15.4.2 Matriz de correlación\n\n\nCódigo\n# Matriz de correlación\nvariables &lt;- datos[, c(\"tiempo_cliente\", \"uso_mensual\", \"facturacion\", \"quejas\", \"abandono\")]\ncor_matrix &lt;- cor(variables)\n\n# Visualización\nimage(1:ncol(cor_matrix), 1:nrow(cor_matrix), cor_matrix,\n      main = \"Matriz de correlación\",\n      xlab = \"\", ylab = \"\", axes = FALSE,\n      col = colorRampPalette(c(\"blue\", \"white\", \"red\"))(20))\naxis(1, 1:ncol(cor_matrix), colnames(cor_matrix), las = 2)\naxis(2, 1:nrow(cor_matrix), rownames(cor_matrix), las = 2)\n\n\n\n\n\n\n\n\nFigura 15.3: Matriz de correlación de variables",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Caso práctico integral</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/04-caso-practico-integral.html#fase-4-modelado",
+    "href": "03-unidad3/04-caso-practico-integral.html#fase-4-modelado",
+    "title": "15  Caso práctico integral",
+    "section": "15.5 Fase 4: Modelado",
+    "text": "15.5 Fase 4: Modelado\n\n15.5.1 División de datos\n\n\nCódigo\nset.seed(42)\n\n# División 70/30\ntrain_idx &lt;- sample(1:nrow(datos), size = 0.7 * nrow(datos))\ntrain &lt;- datos[train_idx, ]\ntest &lt;- datos[-train_idx, ]\n\ncat(\"Tamaño de entrenamiento:\", nrow(train), \"\\n\")\n\n\nTamaño de entrenamiento: 700 \n\n\nCódigo\ncat(\"Tamaño de prueba:\", nrow(test), \"\\n\")\n\n\nTamaño de prueba: 300 \n\n\nCódigo\ncat(\"\\nProporción de abandono en entrenamiento:\\n\")\n\n\n\nProporción de abandono en entrenamiento:\n\n\nCódigo\nprint(table(train$abandono) / nrow(train))\n\n\n\n        0         1 \n0.7928571 0.2071429 \n\n\nCódigo\ncat(\"\\nProporción de abandono en prueba:\\n\")\n\n\n\nProporción de abandono en prueba:\n\n\nCódigo\nprint(table(test$abandono) / nrow(test))\n\n\n\n        0         1 \n0.7666667 0.2333333 \n\n\n\n\n15.5.2 Modelo de regresión logística\n\n\nCódigo\n# Modelo de regresión logística\nmodelo &lt;- glm(abandono ~ tiempo_cliente + uso_mensual + facturacion + quejas,\n              data = train, family = binomial)\n\ncat(\"Resumen del modelo:\\n\")\n\n\nResumen del modelo:\n\n\nCódigo\nprint(summary(modelo))\n\n\n\nCall:\nglm(formula = abandono ~ tiempo_cliente + uso_mensual + facturacion + \n    quejas, family = binomial, data = train)\n\nCoefficients:\n                 Estimate Std. Error z value Pr(&gt;|z|)    \n(Intercept)    -2.567e+00  5.352e-01  -4.796 1.62e-06 ***\ntiempo_cliente -1.576e-02  5.629e-03  -2.800   0.0051 ** \nuso_mensual     3.121e-05  5.993e-04   0.052   0.9585    \nfacturacion     2.049e-03  4.841e-04   4.232 2.31e-05 ***\nquejas         -1.600e-02  1.305e-01  -0.123   0.9024    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n(Dispersion parameter for binomial family taken to be 1)\n\n    Null deviance: 714.21  on 699  degrees of freedom\nResidual deviance: 687.55  on 695  degrees of freedom\nAIC: 697.55\n\nNumber of Fisher Scoring iterations: 4\n\n\nCódigo\n# Predicciones\npred_prob &lt;- predict(modelo, newdata = test, type = \"response\")\npred_clase &lt;- ifelse(pred_prob &gt; 0.5, 1, 0)\n\n# Matriz de confusión\nconf_matrix &lt;- table(Predicción = pred_clase, Real = test$abandono)\ncat(\"\\nMatriz de confusión:\\n\")\n\n\n\nMatriz de confusión:\n\n\nCódigo\nprint(conf_matrix)\n\n\n          Real\nPredicción   0   1\n         0 230  69\n         1   0   1\n\n\n\n\n15.5.3 Evaluación del modelo\n\n\nCódigo\n# Métricas\naccuracy &lt;- sum(diag(conf_matrix)) / sum(conf_matrix)\nprecision &lt;- conf_matrix[2, 2] / sum(conf_matrix[, 2])\nrecall &lt;- conf_matrix[2, 2] / sum(conf_matrix[2, ])\nf1 &lt;- 2 * precision * recall / (precision + recall)\n\ncat(\"Accuracy:\", round(accuracy, 4), \"\\n\")\n\n\nAccuracy: 0.77 \n\n\nCódigo\ncat(\"Precisión:\", round(precision, 4), \"\\n\")\n\n\nPrecisión: 0.0143 \n\n\nCódigo\ncat(\"Recall:\", round(recall, 4), \"\\n\")\n\n\nRecall: 1 \n\n\nCódigo\ncat(\"F1-score:\", round(f1, 4), \"\\n\")\n\n\nF1-score: 0.0282 \n\n\nCódigo\n# Curva ROC\nlibrary(pROC)\n\n\nType 'citation(\"pROC\")' for a citation.\n\n\n\nAdjuntando el paquete: 'pROC'\n\n\nThe following objects are masked from 'package:stats':\n\n    cov, smooth, var\n\n\nCódigo\nroc_obj &lt;- roc(test$abandono, pred_prob)\n\n\nSetting levels: control = 0, case = 1\n\n\nSetting direction: controls &lt; cases\n\n\nCódigo\nplot(roc_obj, main = \"Curva ROC\", col = \"steelblue\", lwd = 2)\ncat(\"\\nAUC-ROC:\", round(auc(roc_obj), 4), \"\\n\")\n\n\n\nAUC-ROC: 0.6397 \n\n\n\n\n\n\n\n\nFigura 15.4: Evaluación del modelo: métricas de rendimiento\n\n\n\n\n\n\n\n15.5.4 Comparación con Naive Bayes\n\n\nCódigo\n# Naive Bayes simple\n# Calcular probabilidades condicionales\np_abandono &lt;- mean(train$abandono == 1)\np_no_abandono &lt;- 1 - p_abandono\n\n# Para cada variable, calcular la media y sd condicional\ncalcular_score &lt;- function(datos_test, clase) {\n  datos_clase &lt;- train[train$abandono == clase, ]\n  score &lt;- rep(1, nrow(datos_test))\n  for (var in c(\"tiempo_cliente\", \"uso_mensual\", \"facturacion\", \"quejas\")) {\n    media &lt;- mean(datos_clase[[var]])\n    sd &lt;- sd(datos_clase[[var]])\n    score &lt;- score * dnorm(datos_test[[var]], mean = media, sd = sd)\n  }\n  score * mean(train$abandono == clase)\n}\n\nscore_1 &lt;- calcular_score(test, 1)\nscore_0 &lt;- calcular_score(test, 0)\n\npred_nb &lt;- ifelse(score_1 &gt; score_0, 1, 0)\nconf_nb &lt;- table(Predicción = pred_nb, Real = test$abandono)\n\naccuracy_nb &lt;- sum(diag(conf_nb)) / sum(conf_nb)\ncat(\"Accuracy Naive Bayes:\", round(accuracy_nb, 4), \"\\n\")\n\n\nAccuracy Naive Bayes: 0.77 \n\n\nCódigo\ncat(\"Accuracy Regresión Logística:\", round(accuracy, 4), \"\\n\")\n\n\nAccuracy Regresión Logística: 0.77 \n\n\nCódigo\n# Comparación visual\nbarplot(c(accuracy, accuracy_nb), names.arg = c(\"Regresión Logística\", \"Naive Bayes\"),\n        main = \"Comparación de modelos\", ylab = \"Accuracy\", col = c(\"steelblue\", \"coral\"))\n\n\n\n\n\n\n\n\nFigura 15.5: Comparación: regresión logística vs Naive Bayes",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Caso práctico integral</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/04-caso-practico-integral.html#fase-5-despliegue-y-control",
+    "href": "03-unidad3/04-caso-practico-integral.html#fase-5-despliegue-y-control",
+    "title": "15  Caso práctico integral",
+    "section": "15.6 Fase 5: Despliegue y control",
+    "text": "15.6 Fase 5: Despliegue y control\n\n15.6.1 Monitoreo del modelo\n\n\nCódigo\nset.seed(42)\nmeses &lt;- 1:12\nrendimiento &lt;- accuracy - 0.005 * meses + rnorm(12, 0, 0.02)\n\nplot(meses, rendimiento, type = \"b\", pch = 19, col = \"steelblue\",\n     main = \"Monitoreo del rendimiento del modelo\",\n     xlab = \"Mes\", ylab = \"Accuracy\", ylim = c(0.6, 0.9))\nabline(h = 0.75, col = \"red\", lty = 2, lwd = 2)\ntext(6, 0.73, \"Umbral de reentrenamiento\", col = \"red\")\n\n\n\n\n\n\n\n\nFigura 15.6: Monitoreo del rendimiento del modelo a lo largo del tiempo\n\n\n\n\n\n\n\n15.6.2 Interpretación de resultados\nEl modelo de regresión logística muestra que:\n\nTiempo como cliente: a mayor tiempo, menor probabilidad de abandono\nQuejas: a mayor número de quejas, mayor probabilidad de abandono\nFacturación: a mayor facturación, mayor probabilidad de abandono\n\nEstos resultados son consistentes con la lógica del negocio: los clientes con más quejas y mayor facturación son más propensos a abandonar.",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Caso práctico integral</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/04-caso-practico-integral.html#resumen-del-caso-práctico",
+    "href": "03-unidad3/04-caso-practico-integral.html#resumen-del-caso-práctico",
+    "title": "15  Caso práctico integral",
+    "section": "15.7 Resumen del caso práctico",
+    "text": "15.7 Resumen del caso práctico\n\n\n\n\n\n\n\n\nFase\nActividad\nResultado\n\n\n\n\nDefinir proyecto\nIdentificar problema y métricas\nVariable objetivo: abandono\n\n\nRecolectar datos\nSimular datos de clientes\n1000 registros\n\n\nAnálisis de datos\nEDA y matriz de correlación\nPatrones identificados\n\n\nModelado\nRegresión logística y Naive Bayes\nAccuracy ~0.75\n\n\nDespliegue y control\nMonitoreo del rendimiento\nUmbral de reentrenamiento\n\n\n\n\n\n\nFlujo del caso práctico integral",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Caso práctico integral</span>"
+    ]
+  },
+  {
+    "objectID": "03-unidad3/04-caso-practico-integral.html#ejercicios",
+    "href": "03-unidad3/04-caso-practico-integral.html#ejercicios",
+    "title": "15  Caso práctico integral",
+    "section": "15.8 Ejercicios",
+    "text": "15.8 Ejercicios",
+    "crumbs": [
+      "Unidad III. Aplicación de los Sistemas Predictivos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Caso práctico integral</span>"
     ]
   },
   {
     "objectID": "99-referencias/referencias.html",
     "href": "99-referencias/referencias.html",
-    "title": "16  referencias",
+    "title": "Referencias",
     "section": "",
-    "text": "Advertencia\n\n\n\nCapítulo en construcción.",
+    "text": "Referencias bibliográficas",
     "crumbs": [
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>referencias</span>"
+      "Referencias"
+    ]
+  },
+  {
+    "objectID": "99-referencias/referencias.html#referencias-bibliográficas",
+    "href": "99-referencias/referencias.html#referencias-bibliográficas",
+    "title": "Referencias",
+    "section": "",
+    "text": "Autor\nAño\nTítulo\nLugar\nEditorial\nISBN\n\n\n\n\nVijay Kotu, Bala Deshpande\n2014\nPredictive Analytics and Data Mining: Concepts and Practice with RapidMiner\nUSA\nMorgan Kaufmann\n978-0128016503\n\n\nArthur Zhang\n2017\nAlgorithms, Data Science Data Mining, Statistics, Big Data, and Predictive Analysis to Improve Business Work, and Life\n\nCreateSpace Independent Publishing Platform\n978-1544603971\n\n\nAshish Kumar\n2016\nLearning Predictive Analytics with Python\n\nPackt Publishing\n978-1783983261\n\n\nEric Siegel\n2013\nPredictive Analytics: The Power to Predict Who Will Click, Buy, Lie, or Die\nUSA\nJohn Wiley & Sons\n978-1118416853\n\n\nEnrique Castillo, José Manuel Gutiérrez, Ali S. Hadi\n\nSistemas expertos y modelos de redes probabilísticas",
+    "crumbs": [
+      "Referencias"
+    ]
+  },
+  {
+    "objectID": "99-referencias/referencias.html#referencias-digitales",
+    "href": "99-referencias/referencias.html#referencias-digitales",
+    "title": "Referencias",
+    "section": "Referencias digitales",
+    "text": "Referencias digitales\n\n\n\n\n\n\n\n\n\nAutor\nFecha de recuperación\nTítulo\nVínculo\n\n\n\n\nAugusto Pereira González\n24 de junio del 2024\nAnálisis predictivo de datos mediante técnicas de regresión estadística\nhttp://eprints.ucm.es/11389/1/Analisis_Predictivo_de_Datos.pdf",
+    "crumbs": [
+      "Referencias"
+    ]
+  },
+  {
+    "objectID": "99-referencias/referencias.html#bibliografía-complementaria",
+    "href": "99-referencias/referencias.html#bibliografía-complementaria",
+    "title": "Referencias",
+    "section": "Bibliografía complementaria",
+    "text": "Bibliografía complementaria\n\nLibros de estadística y probabilidad\n\nCasella, G., & Berger, R. L. (2002). Statistical Inference (2nd ed.). Duxbury.\nRoss, S. M. (2014). Introduction to Probability Models (11th ed.). Academic Press.\nMurphy, K. P. (2012). Machine Learning: A Probabilistic Perspective. MIT Press.\n\n\n\nLibros de aprendizaje automático\n\nBishop, C. M. (2006). Pattern Recognition and Machine Learning. Springer.\nHastie, T., Tibshirani, R., & Friedman, J. (2009). The Elements of Statistical Learning (2nd ed.). Springer.\nJames, G., Witten, D., Hastie, T., & Tibshirani, R. (2013). An Introduction to Statistical Learning. Springer.\n\n\n\nLibros de análisis predictivo\n\nKuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer.\nShmueli, G., & Lichtendahl, K. C. (2016). Practical Time Series Forecasting with R. Axelrod Schnall.\nHyndman, R. J., & Athanasopoulos, G. (2021). Forecasting: Principles and Practice (3rd ed.). OTexts.\n\n\n\nLibros de redes bayesianas\n\nKoller, D., & Friedman, N. (2009). Probabilistic Graphical Models: Principles and Techniques. MIT Press.\nPearl, J. (1988). Probabilistic Reasoning in Intelligent Systems. Morgan Kaufmann.\nJensen, F. V., & Nielsen, T. D. (2007). Bayesian Networks and Decision Graphs (2nd ed.). Springer.\n\n\n\nLibros de modelos ocultos de Markov\n\nRabiner, L. R. (1989). A tutorial on hidden Markov models and selected applications in speech recognition. Proceedings of the IEEE, 77(2), 257-286.\nEphraim, Y., & Merhav, N. (2002). Hidden Markov processes. IEEE Transactions on Information Theory, 48(6), 1518-1569.\n\n\n\nLibros de LDA y modelos de temas\n\nBlei, D. M., Ng, A. Y., & Jordan, M. I. (2003). Latent Dirichlet Allocation. Journal of Machine Learning Research, 3, 993-1022.\nSteyvers, M., & Griffiths, T. (2007). Probabilistic topic models. In Handbook of Latent Semantic Analysis (pp. 427-448). Lawrence Erlbaum Associates.\n\n\n\nLibros de GMM\n\nMcLachlan, G. J., & Peel, D. (2000). Finite Mixture Models. Wiley.\nReynolds, D. A. (2009). Gaussian Mixture Models. In Encyclopedia of Biometrics (pp. 659-663). Springer.\n\n\n\nLibros de Author-Topic Model\n\nRosen-Zvi, M., Griffiths, T., Steyvers, M., & Smyth, P. (2004). The Author-Topic Model for authors and documents. In Proceedings of the 20th Conference on Uncertainty in Artificial Intelligence (pp. 487-494).\nNewman, D., & Baldwin, T. (2006). Exploiting topic-based author profiling. In Proceedings of the 20th Pacific Asia Conference on Language, Information and Computation.\n\n\n\nRecursos en línea\n\nQuarto: https://quarto.org/docs/\nR Project: https://www.r-project.org/\nCRAN: https://cran.r-project.org/\nPython: https://www.python.org/\nscikit-learn: https://scikit-learn.org/\nJupyter: https://jupyter.org/\nTikZ: https://www.ctan.org/pkg/pgf\nTikZJax: https://tikzjax.com/\n\n\n\nHerramientas de software\n\nR Foundation for Statistical Computing. (2024). R: A Language and Environment for Statistical Computing. https://www.r-project.org/\nPosit. (2024). Quarto: Open-source scientific and technical publishing system. https://quarto.org/\nPython Software Foundation. (2024). Python: A programming language. https://www.python.org/",
+    "crumbs": [
+      "Referencias"
     ]
   }
 ]
